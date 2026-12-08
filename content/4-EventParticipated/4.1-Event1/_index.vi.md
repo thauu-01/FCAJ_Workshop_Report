@@ -21,7 +21,7 @@ pre: " <b> 4.1. </b> "
 
 ## 1. Mục đích và Ý nghĩa của sự kiện
 
-Sự kiện Kickoff là phát súng mở màn chính thức cho hành trình **FCAJ Buildrathon 2026 Season 01** – một sân chơi thực chiến kéo dài 6 tháng đầy thử thách và đột phá dành riêng cho cộng đồng AI & Cloud tại Việt Nam.
+Sự kiện Kickoff là phát súng mở màn chính thức cho hành trình **FCAJ Buildrathon 2026 Season 01** - một sân chơi thực chiến kéo dài 6 tháng đầy thử thách và đột phá dành riêng cho cộng đồng AI & Cloud tại Việt Nam.
 
 Mục tiêu chính của buổi Kickoff bao gồm:
 1. **Khởi động sân chơi công nghệ:** Giới thiệu thể lệ, lộ trình thử thách 6 tháng và truyền cảm hứng đổi mới sáng tạo cho các đội thi.
@@ -46,7 +46,7 @@ Buổi tọa đàm với sự góp mặt của các chuyên gia công nghệ t�
 * Các chuyên gia đã trực tiếp "mổ xẻ" các bài test kỹ thuật mẫu của cuộc thi Buildrathon.
 * Hướng dẫn cách phân tích yêu cầu nghiệp vụ, xác định các trường hợp biên (edge cases) và cách tiếp cận "học thật, va chạm thật" với các công nghệ đám mây tiên tiến.
 
-### 2.3. Fast-track Career – Kết nối cùng CMC Global
+### 2.3. Fast-track Career - Kết nối cùng CMC Global
 * Cơ hội trao đổi trực tiếp với dàn HR và kỹ sư cấp cao của CMC Global ngay tại sự kiện.
 * Nắm bắt nhu cầu tuyển dụng thực tế đối với các vị trí Cloud Engineer, AI Engineer và những kỹ năng cốt lõi mà doanh nghiệp công nghệ hàng đầu tìm kiếm ở các ứng viên trẻ.
 

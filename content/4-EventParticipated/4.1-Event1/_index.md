@@ -21,7 +21,7 @@ pre: " <b> 4.1. </b> "
 
 ## 1. Objectives & Significance of the Event
 
-The Kickoff Event marked the official launch of the **FCAJ Buildrathon 2026 Season 01**—an intensive 6-month hands-on competitive arena designed to foster innovation, cloud-native engineering, and practical AI implementations across Vietnam's tech community.
+The Kickoff Event marked the official launch of the **FCAJ Buildrathon 2026 Season 01** - an intensive 6-month hands-on competitive arena designed to foster innovation, cloud-native engineering, and practical AI implementations across Vietnam's tech community.
 
 The core objectives of the event included:
 1. **Initiating the 6-Month Buildrathon:** Introducing program rules, challenge milestones, and evaluation criteria for builder teams.

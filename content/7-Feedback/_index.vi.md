@@ -62,7 +62,7 @@ Dưới đây là những chia sẻ, đánh giá khách quan và các ý kiến 
 
 1. **Đề xuất nâng cao trải nghiệm:**
    * Tổ chức các phiên phỏng vấn thử (Mock Interview 1-1) với các kỹ sư thâm niên để giúp sinh viên cọ xát tâm lý và hoàn thiện kỹ năng trả lời phỏng vấn kỹ thuật trước khi tốt nghiệp.
-   * Cung cấp thêm các bài kiểm tra mẫu (Practice Exam) định hướng chứng chỉ quốc tế như *AWS Certified Solutions Architect – Associate (SAA-C03)* để tạo đà cho các bạn thi lấy chứng chỉ ngay sau kỳ thực tập.
+   * Cung cấp thêm các bài kiểm tra mẫu (Practice Exam) định hướng chứng chỉ quốc tế như *AWS Certified Solutions Architect - Associate (SAA-C03)* để tạo đà cho các bạn thi lấy chứng chỉ ngay sau kỳ thực tập.
 
 2. **Kỳ vọng và mong muốn tiếp tục đồng hành:**
    * Sau khi hoàn thành kỳ thực tập, em rất mong muốn tiếp tục duy trì gắn kết với cộng đồng **AWS Study Group** và chương trình **FCAJ**.

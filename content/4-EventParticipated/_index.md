@@ -1,6 +1,6 @@
 ---
 title: "Events Participated"
-date: 2026-10-24
+date: 2026-11-21
 weight: 4
 chapter: false
 pre: " <b> 4. </b> "
@@ -39,3 +39,17 @@ Below are the key events I participated in during the internship:
   - Low-latency (~1.8s) Vietnamese Voice AI contact centers on AWS; centralized multi-account governance with AWS RAM & SCPs.
   - Automated IaC security scanning & AI Agent pentesting in CI/CD; cost-efficient Bedrock Agent Runtime using EC2 Spot MicroVMs.
   - Operating 24/7 autonomous agents (Kiro Crew) with Auto Compact context management and strict enterprise guardrails.
+
+---
+
+### [Event 3: AWS Student Community Day Vietnam 2026](4.3-Event3/)
+
+* **Event Name:** AWS Student Community Day Vietnam 2026
+* **Date & Time:** 09:00 - 11:30, Saturday, November 21, 2026
+* **Location:** AWS Vietnam Office, 26th Floor, Bitexco Financial Tower, No. 02 Hai Trieu, Saigon Ward, Ho Chi Minh City
+* **Co-Organizers:** Alliance of 4 University AWS Student Builder Groups (HUFLIT, HCMUTE, PTIT HCM, SGU) with FCAJ
+* **Role:** Attendee / Builder
+* **Highlights:**
+  - Candid insights on today's competitive IT job market (top 0.5% benchmark, real product ownership) and supporting young developers.
+  - Enterprise Cloud Security deep-dive covering human/AI misconfiguration risks and Network Security fundamentals.
+  - Presentations from 4 university AWS Student Builder Groups and interactive **Quiz Quest** participation covering Cloud & AWS knowledge.

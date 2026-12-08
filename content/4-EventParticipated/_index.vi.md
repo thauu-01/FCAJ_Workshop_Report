@@ -1,6 +1,6 @@
 ---
 title: "Các events đã tham gia"
-date: 2026-10-24
+date: 2026-11-21
 weight: 4
 chapter: false
 pre: " <b> 4. </b> "
@@ -39,3 +39,17 @@ Dưới đây là các sự kiện tiêu biểu mà em đã tham gia trong thờ
   - Khám phá giải pháp Voice AI tiếng Việt với độ trễ ~1.8s; quản trị tài nguyên an toàn với AWS RAM và SCPs.
   - Tự động hóa Pentest với Security Agent trên CI/CD; tối ưu chi phí Bedrock Agent bằng EC2 Spot MicroVMs.
   - Vận hành AI Agent Kiro Crew 24/7 với cơ chế Auto Compact ngữ cảnh và thiết lập Guardrails an ninh tuyệt đối.
+
+---
+
+### [Event 3: AWS Student Community Day Vietnam 2026](4.3-Event3/)
+
+* **Tên sự kiện:** AWS Student Community Day Vietnam 2026
+* **Thời gian:** 09:00 - 11:30, Thứ Bảy, ngày 21/11/2026
+* **Địa điểm:** Văn phòng AWS Việt Nam, Tầng 26, Tòa nhà Bitexco Financial Tower, Số 02 Hải Triều, Phường Sài Gòn, TP. Hồ Chí Minh
+* **Đơn vị đồng tổ chức:** Liên minh 4 cộng đồng AWS Student Builder Group (HUFLIT, HCMUTE, PTIT HCM, SGU) phối hợp cùng FCAJ
+* **Vai trò:** Người tham dự (Participant / Builder)
+* **Nội dung nổi bật:**
+  - Chia sẻ thực tế về thị trường tuyển dụng IT (yêu cầu top 0.5%, tư duy làm sản phẩm thật) và hành trình đồng hành cùng thế hệ nhà phát triển trẻ.
+  - Phiên chuyên đề Bảo mật Cloud doanh nghiệp: rủi ro từ yếu tố con người/AI cấu hình sai và vai trò tiên quyết của Network Security.
+  - Phần trình bày của 4 AWS Student Builder Group và tham gia minigame **Quiz Quest** kiểm tra kiến thức Cloud & AWS.

@@ -56,4 +56,4 @@ Về tác phong làm việc, em luôn nỗ lực hoàn thành tốt mọi nhiệ
   - *Kế hoạch:* Tiếp tục tham gia các buổi Tech Talk, chủ động đặt câu hỏi và đăng ký làm diễn giả/chia sẻ nội bộ trong các nhóm học tập tại trường và cộng đồng.
 * **Kinh nghiệm xử lý sự cố hệ thống phân tán quy mô lớn (Troubleshooting at Scale):**
   - *Hạn chế:* Kinh nghiệm xử lý các tình huống nghẽn cổ chai (bottleneck), giám sát phân tán (AWS X-Ray) và tối ưu hóa chi phí nâng cao (FinOps) cần được cọ xát thêm qua các dự án sản xuất thực tế.
-  - *Kế hoạch:* Tiếp tục nghiên cứu sâu các case study thực tế của AWS, thực hành các bài lab về High Availability, Multi-Region Disaster Recovery và chuẩn bị thi chứng chỉ quốc tế **AWS Certified Solutions Architect – Associate (SAA-C03)**.
+  - *Kế hoạch:* Tiếp tục nghiên cứu sâu các case study thực tế của AWS, thực hành các bài lab về High Availability, Multi-Region Disaster Recovery và chuẩn bị thi chứng chỉ quốc tế **AWS Certified Solutions Architect - Associate (SAA-C03)**.

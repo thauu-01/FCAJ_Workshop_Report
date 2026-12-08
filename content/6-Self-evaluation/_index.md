@@ -56,4 +56,4 @@ To objectively and comprehensively reflect upon my growth, I evaluate my perform
   - *Action Plan:* Continuously participate in community tech talks, proactively raise questions during panel sessions, and volunteer for internal knowledge-sharing sessions at university and developer clubs.
 * **Troubleshooting Distributed Systems at Scale:**
   - *Current Limitation:* Exposure to edge-case performance bottlenecks, distributed tracing (AWS X-Ray), and enterprise FinOps cost modeling requires further real-world production experience.
-  - *Action Plan:* Deepen research into real-world AWS enterprise case studies, conduct hands-on experiments on Multi-Region Disaster Recovery and High Availability, and pursue the **AWS Certified Solutions Architect – Associate (SAA-C03)** certification.
+  - *Action Plan:* Deepen research into real-world AWS enterprise case studies, conduct hands-on experiments on Multi-Region Disaster Recovery and High Availability, and pursue the **AWS Certified Solutions Architect - Associate (SAA-C03)** certification.

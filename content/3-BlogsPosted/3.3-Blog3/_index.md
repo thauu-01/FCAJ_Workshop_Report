@@ -14,7 +14,7 @@ In traditional backend architectures, web applications rely on persistent virtua
 
 The advent of the **Serverless Architecture** paradigm has revolutionized cloud-native backend development. Rather than provisioning and managing server instances, software engineers can dedicate 100% of their focus to core business logic. All underlying infrastructure provisioning, high-availability multi-AZ deployment, automatic scaling during unpredictable traffic spikes, and scaling down to zero during idle periods are handled natively by the cloud provider.
 
-The canonical serverless trio—**Amazon API Gateway + AWS Lambda + Amazon DynamoDB**—represents the industry-standard architecture for building robust, scalable CRUD (Create, Read, Update, Delete) REST APIs with minimal maintenance overhead and pay-as-you-go cost efficiency.
+The canonical serverless trio - **Amazon API Gateway + AWS Lambda + Amazon DynamoDB** - represents the industry-standard architecture for building robust, scalable CRUD (Create, Read, Update, Delete) REST APIs with minimal maintenance overhead and pay-as-you-go cost efficiency.
 
 ---
 

@@ -36,7 +36,7 @@ Below are my comprehensive reflections, objective evaluations, and constructive 
 * **Soft Skills:** The program honed my independent problem-solving mindset, technical documentation writing skills, time management, and ability to communicate effectively with industry professionals.
 
 #### 5. Community Culture & Team Spirit
-* The culture within FCAJ and the AWS Study Group is deeply rooted in the **"Pay It Forward"** philosophy—unconditional knowledge sharing without boundaries.
+* The culture within FCAJ and the AWS Study Group is deeply rooted in the **"Pay It Forward"** philosophy - unconditional knowledge sharing without boundaries.
 * Despite diverse backgrounds, interns supported each other collaboratively, sharing insights and debugging tips during complex labs without unhealthy competition.
 
 #### 6. Institutional Support & Networking Opportunities
@@ -48,7 +48,7 @@ Below are my comprehensive reflections, objective evaluations, and constructive 
 ### II. Core Feedback & Reflections
 
 * **What did you find most satisfying during your internship?**
-  > The opportunity to "learn by doing" on real AWS cloud infrastructure—designing complete production-ready solutions (such as the IoT Weather Platform proposal and the 3-Tier Enterprise Cloud project) and engaging directly with seasoned industry leaders at the AWS office.
+  > The opportunity to "learn by doing" on real AWS cloud infrastructure - designing complete production-ready solutions (such as the IoT Weather Platform proposal and the 3-Tier Enterprise Cloud project) and engaging directly with seasoned industry leaders at the AWS office.
 
 * **What do you think the program should improve for future cohorts?**
   > Adding occasional in-person collaborative sessions (such as an offline Hands-on Jam or Mini-Hackathon) at the office could foster stronger peer bonding and allow interns to practice real-time distributed troubleshooting under simulated pressure.
@@ -62,7 +62,7 @@ Below are my comprehensive reflections, objective evaluations, and constructive 
 
 1. **Recommendations for Future Cohorts:**
    * Introduce 1-on-1 technical mock interview sessions with senior engineers to prepare students for corporate hiring expectations prior to graduation.
-   * Provide curated practice exams aligned with international certifications such as the *AWS Certified Solutions Architect – Associate (SAA-C03)* to encourage immediate post-internship certification.
+   * Provide curated practice exams aligned with international certifications such as the *AWS Certified Solutions Architect - Associate (SAA-C03)* to encourage immediate post-internship certification.
 
 2. **Long-Term Aspirations:**
    * Following the conclusion of this internship, I look forward to maintaining an active presence in the **AWS Study Group** and the **FCAJ** community.
