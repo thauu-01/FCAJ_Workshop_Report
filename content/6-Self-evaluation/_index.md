@@ -12,9 +12,9 @@ Throughout my internship at **Amazon Web Services Vietnam Company Limited** (par
 
 Over the course of the 12-week internship, I successfully:
 * Completed the comprehensive 12-week hands-on training roadmap (**Worklog**), mastering core AWS services (IAM, VPC, EC2, S3, RDS, DynamoDB, Lambda, ECS Fargate, CloudFront, CloudWatch).
-* Designed and authored a detailed solution proposal (**Proposal**) for the *IoT Weather Platform for Lab Research* combining Serverless architecture, AWS IoT Core, and an S3 Data Lake.
+* Designed and authored a detailed solution proposal (**Proposal**) for *TravelShare on AWS* combining ECS Fargate, S3/CloudFront OAC, Event-Driven Lambda, Bedrock RAG, Location Service, and SQS FIFO.
 * Authored and published **three in-depth technical blog posts** within the AWS Study Group community, receiving high engagement and positive feedback.
-* Directly attended **two major industry technology events** at the AWS Vietnam Office (26th Floor, Bitexco Financial Tower): *Kickoff FCAJ Buildrathon 2026* and the *First Cloud AI Journey Meetup*.
+* Directly attended **three major industry technology events** at the AWS Vietnam Office (26th Floor, Bitexco Financial Tower): *Kickoff FCAJ Buildrathon 2026*, the *First Cloud AI Journey Meetup*, and *AWS Student Community Day Vietnam 2026*.
 * Executed and mastered the Hands-on Workshop on advanced network architecture security and private Amazon S3 connectivity via VPC Endpoints.
 
 Regarding professional work ethic, I have consistently strived to deliver all assigned milestones on time, adhered strictly to program guidelines and compliance standards, proactively sought feedback from technical mentors, and fostered collaborative discussions among peers.
@@ -52,7 +52,7 @@ To objectively and comprehensively reflect upon my growth, I evaluate my perform
 
 #### 2. Areas for Growth & Action Plan
 * **Technical Presentation & Public Speaking:**
-  - *Current Limitation:* Occasional hesitation when articulating complex architectural patterns before larger technical audiences.
+  - *Current Limitation:* Occasional hesitation when articulating complex architectural patterns before larger technical audiences, along with a lack of confidence in raising questions directly to speakers and signing up as a speaker.
   - *Action Plan:* Continuously participate in community tech talks, proactively raise questions during panel sessions, and volunteer for internal knowledge-sharing sessions at university and developer clubs.
 * **Troubleshooting Distributed Systems at Scale:**
   - *Current Limitation:* Exposure to edge-case performance bottlenecks, distributed tracing (AWS X-Ray), and enterprise FinOps cost modeling requires further real-world production experience.

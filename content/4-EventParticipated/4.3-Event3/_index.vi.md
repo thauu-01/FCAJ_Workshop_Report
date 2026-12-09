@@ -78,3 +78,10 @@ Tham dự **AWS Student Community Day Vietnam 2026** giúp em rút ra nhiều b�
 Trong phần minigame tương tác của chương trình, em đã tham gia trả lời các câu hỏi trắc nghiệm kiểm tra kiến thức về điện toán đám mây, các dịch vụ AWS và nội dung chia sẻ tại sự kiện, đạt **Top 12** chung cuộc:
 
 ![Kết quả tham gia Minigame Quiz Quest tại sự kiện](images/event3-quiz-result.jpg)
+
+---
+
+### 4.3. Ảnh chụp chứng minh tham gia thực tế tại Văn phòng AWS
+Dưới đây là ảnh chụp cá nhân của em (Nguyễn Trung Hậu) trực tiếp tại khán phòng Văn phòng AWS Việt Nam (Tầng 26 Bitexco Financial Tower) trong sự kiện **AWS Student Community Day Vietnam 2026** ngày 21/11/2026:
+
+![Ảnh chứng minh tham gia sự kiện AWS Student Community Day Vietnam 2026](images/event3-proof.jpg)

@@ -40,7 +40,7 @@ Dưới đây là những chia sẻ, đánh giá khách quan và các ý kiến 
 * Tinh thần đồng đội rất cao: dù mỗi bạn có xuất phát điểm và nền tảng khác nhau, mọi người luôn sẵn sàng hỗ trợ, chia sẻ tài liệu và cùng nhau vượt qua các bài lab hóc búa, không có sự cạnh tranh tiêu cực.
 
 #### 6. Chính sách hỗ trợ và Cơ hội kết nối
-* Ban tổ chức đã tạo điều kiện tối đa cho sinh viên tiếp cận hạ tầng AWS, cung cấp tài nguyên học tập phong phú và cơ hội tham gia các sự kiện lớn như *Kickoff FCAJ Buildrathon 2026* hay *First Cloud AI Journey Meetup*.
+* Ban tổ chức đã tạo điều kiện tối đa cho sinh viên tiếp cận hạ tầng AWS, cung cấp tài nguyên học tập phong phú và cơ hội tham gia các sự kiện lớn như *Kickoff FCAJ Buildrathon 2026*, *First Cloud AI Journey Meetup* và *AWS Student Community Day Vietnam 2026*.
 * Cơ hội kết nối trực tiếp với các Tech Lead, Solution Architect và bộ phận nhân sự từ các đối tác lớn (CMC Global, ACB, Styl Solution...) đã mở ra những định hướng nghề nghiệp vô cùng rõ ràng cho tương lai của em.
 
 ---
@@ -48,7 +48,7 @@ Dưới đây là những chia sẻ, đánh giá khách quan và các ý kiến 
 ### II. Trả lời các câu hỏi phản hồi trọng tâm
 
 * **Điều em hài lòng nhất trong suốt thời gian thực tập:**
-  > Cơ hội được trải nghiệm "học thật - làm thật" trên hạ tầng đám mây AWS thực tế, được tự tay thiết kế và triển khai các giải pháp kiến trúc hoàn chỉnh từ cơ bản đến nâng cao (như bản đề xuất IoT Weather Platform và đồ án 3-Tier Enterprise Cloud), đồng thời được trực tiếp gặp gỡ và lắng nghe chia sẻ từ các chuyên gia đầu ngành tại văn phòng AWS.
+  > Cơ hội được trải nghiệm "học thật - làm thật" trên hạ tầng đám mây AWS thực tế, được tự tay thiết kế và triển khai các giải pháp kiến trúc hoàn chỉnh từ cơ bản đến nâng cao (như bản đề xuất *TravelShare on AWS* và đồ án 3-Tier Enterprise Cloud), đồng thời được trực tiếp gặp gỡ và lắng nghe chia sẻ từ các chuyên gia đầu ngành tại văn phòng AWS.
 
 * **Điều em nghĩ ban tổ chức có thể cải thiện cho các khóa sau:**
   > Ban tổ chức có thể bổ sung thêm một số buổi thảo luận nhóm trực tiếp (Offline Hands-on Jam / Mini-Hackathon) tại không gian văn phòng để tăng cường sự gắn kết giữa các thành viên, đồng thời giúp các bạn rèn luyện kỹ năng phối hợp nhóm và giải quyết sự cố theo thời gian thực (Troubleshooting under pressure).

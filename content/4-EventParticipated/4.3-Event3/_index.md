@@ -78,3 +78,10 @@ Attending **AWS Student Community Day Vietnam 2026** reinforced several critical
 During the interactive minigame session of the event, I participated in answering quiz questions covering cloud computing fundamentals, AWS services, and key takeaways shared throughout the program, finishing in the **Top 12**:
 
 ![Event Quiz Quest Participation Result](images/event3-quiz-result.jpg)
+
+---
+
+### 4.3. Photographic Proof of Physical Attendance
+The photograph below verifies my physical attendance (Nguyen Trung Hau) inside the seminar hall at the AWS Vietnam Office (26th Floor, Bitexco Financial Tower) during **AWS Student Community Day Vietnam 2026** on November 21, 2026:
+
+![Photographic Proof of Attendance at AWS Student Community Day Vietnam 2026](images/event3-proof.jpg)

@@ -1,108 +1,141 @@
 ---
 title: "Bản đề xuất"
-date: 2024-01-01
+date: 2026-12-09
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-Tại phần này, bạn cần tóm tắt các nội dung trong workshop mà bạn **dự tính** sẽ làm.
+# TravelShare on AWS
+## Giải pháp Nền tảng Mạng xã hội Du lịch & Trợ lý Lập Lịch trình Thông minh trên Hạ tầng AWS
 
-# IoT Weather Platform for Lab Research  
-## Giải pháp AWS Serverless hợp nhất cho giám sát thời tiết thời gian thực  
+---
 
-### 1. Tóm tắt điều hành  
-IoT Weather Platform được thiết kế dành cho nhóm *ITea Lab* tại TP. Hồ Chí Minh nhằm nâng cao khả năng thu thập và phân tích dữ liệu thời tiết. Nền tảng hỗ trợ tối đa 5 trạm thời tiết, có khả năng mở rộng lên 10-15 trạm, sử dụng thiết bị biên Raspberry Pi kết hợp cảm biến ESP32 để truyền dữ liệu qua MQTT. Nền tảng tận dụng các dịch vụ AWS Serverless để cung cấp giám sát thời gian thực, phân tích dự đoán và tiết kiệm chi phí, với quyền truy cập giới hạn cho 5 thành viên phòng lab thông qua Amazon Cognito.  
+### 1. Tổng quan bài toán & giải pháp (Executive Summary)
 
-### 2. Tuyên bố vấn đề  
-*Vấn đề hiện tại*  
-Các trạm thời tiết hiện tại yêu cầu thu thập dữ liệu thủ công, khó quản lý khi có nhiều trạm. Không có hệ thống tập trung cho dữ liệu hoặc phân tích thời gian thực, và các nền tảng bên thứ ba thường tốn kém và quá phức tạp.  
+**TravelShare** là nền tảng mạng xã hội du lịch kết hợp lập lịch trình thông minh và thanh toán trực tuyến (mua lượt AI VIP qua VNPay), được xây dựng hoàn toàn độc lập bằng **Node.js/Express**, **React 19 (SPA)** và **MongoDB Atlas**. Trong giai đoạn đầu, ứng dụng gặp các giới hạn điển hình của kiến trúc nguyên khối truyền thống: lưu trữ ảnh phụ thuộc dịch vụ bên thứ ba (Cloudinary), gọi AI thuần văn bản dễ sai lệch thông tin thực tế, thiếu kiểm duyệt ảnh tự động, thanh toán VNPay IPN xử lý đồng bộ dễ mất giao dịch khi quá tải và gửi email OTP qua Gmail SMTP dễ bị giới hạn quota.
 
-*Giải pháp*  
-Nền tảng sử dụng AWS IoT Core để tiếp nhận dữ liệu MQTT, AWS Lambda và API Gateway để xử lý, Amazon S3 để lưu trữ (bao gồm data lake), và AWS Glue Crawlers cùng các tác vụ ETL để trích xuất, chuyển đổi, tải dữ liệu từ S3 data lake sang một S3 bucket khác để phân tích. AWS Amplify với Next.js cung cấp giao diện web, và Amazon Cognito đảm bảo quyền truy cập an toàn. Tương tự như Thingsboard và CoreIoT, người dùng có thể đăng ký thiết bị mới và quản lý kết nối, nhưng nền tảng này hoạt động ở quy mô nhỏ hơn và phục vụ mục đích sử dụng nội bộ. Các tính năng chính bao gồm bảng điều khiển thời gian thực, phân tích xu hướng và chi phí vận hành thấp.  
+Giải pháp đề xuất chuyển đổi và nâng cấp toàn bộ **TravelShare** lên hệ sinh thái **AWS Cloud (Region `ap-southeast-1` - Singapore)** theo hướng **Hybrid Infrastructure as Code (AWS CloudFormation + AWS Management Console)** và phương pháp phát triển **Local-First ("Code Once, Switch Anywhere")**:
+* **Compute & Networking an toàn:** Đóng gói Backend API chạy trên **Amazon ECS on AWS Fargate** đặt trong **Private Subnets (2 AZ)** sau **Application Load Balancer (ALB)**, kết hợp **S3 Gateway Endpoint** miễn phí và **NAT Gateway** cho luồng ra Internet.
+* **Pipeline truyền thông hướng sự kiện:** Người dùng tải ảnh trực tiếp từ trình duyệt lên **Amazon S3 (Private Bucket)** bằng **Presigned PUT URL**, kích hoạt **AWS Lambda** dùng **Amazon Rekognition** (tự động gắn tag tiếng Việt, phân loại danh mục, kiểm duyệt nội dung nhạy cảm) kết hợp thư viện **Sharp** tạo 3 kích thước WebP (`150w`, `600w`, `1200w`) và phân phối qua **Amazon CloudFront (OAC)**.
+* **AI đa phương tiện & RAG thực tế:** Tích hợp **Amazon Bedrock (Claude Haiku 4.5)** kết hợp **Bedrock Knowledge Base + Amazon S3 Vectors** (RAG trên 12 bộ cẩm nang du lịch Việt Nam), cùng **Amazon Location Service Routes v2** tính ma trận khoảng cách tối ưu và **Amazon Translate** dịch đánh giá đa ngôn ngữ.
+* **Thanh toán bất đồng bộ & Giám sát:** Đệm webhook **VNPay IPN** qua **Amazon API Gateway (HTTP API) -> Amazon SQS FIFO** (kèm **Dead-Letter Queue**) để **Lambda Payment Worker** xử lý cộng credit bất đồng bộ và gửi hóa đơn/OTP qua **Amazon SES**; toàn hệ thống được theo dõi qua **Amazon CloudWatch Alarms & Amazon SNS**.
 
-*Lợi ích và hoàn vốn đầu tư (ROI)*  
-Giải pháp tạo nền tảng cơ bản để các thành viên phòng lab phát triển một nền tảng IoT lớn hơn, đồng thời cung cấp nguồn dữ liệu cho những người nghiên cứu AI phục vụ huấn luyện mô hình hoặc phân tích. Nền tảng giảm bớt báo cáo thủ công cho từng trạm thông qua hệ thống tập trung, đơn giản hóa quản lý và bảo trì, đồng thời cải thiện độ tin cậy dữ liệu. Chi phí hàng tháng ước tính 0,66 USD (theo AWS Pricing Calculator), tổng cộng 7,92 USD cho 12 tháng. Tất cả thiết bị IoT đã được trang bị từ hệ thống trạm thời tiết hiện tại, không phát sinh chi phí phát triển thêm. Thời gian hoàn vốn 6-12 tháng nhờ tiết kiệm đáng kể thời gian thao tác thủ công.  
+---
 
-### 3. Kiến trúc giải pháp  
-Nền tảng áp dụng kiến trúc AWS Serverless để quản lý dữ liệu từ 5 trạm dựa trên Raspberry Pi, có thể mở rộng lên 15 trạm. Dữ liệu được tiếp nhận qua AWS IoT Core, lưu trữ trong S3 data lake và xử lý bởi AWS Glue Crawlers và ETL jobs để chuyển đổi và tải vào một S3 bucket khác cho mục đích phân tích. Lambda và API Gateway xử lý bổ sung, trong khi Amplify với Next.js cung cấp bảng điều khiển được bảo mật bởi Cognito.  
+### 2. Mục tiêu & Phạm vi (Objectives & Scope)
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+#### Mục tiêu chính
+1. **Hiện đại hóa hạ tầng theo chuẩn AWS Well-Architected Framework:** Đáp ứng 5 trụ cột về An ninh (Least Privilege IAM, Private Subnets, AWS Secrets Manager), Độ tin cậy (SQS FIFO + DLQ, ECS Auto Scaling), Hiệu năng (CloudFront CDN, Presigned Direct Upload), Tối ưu chi phí (S3 Vectors thay OpenSearch Serverless, CloudFormation pause/teardown) và Vận hành xuất sắc (CloudWatch Logs, Metrics, Alarms).
+2. **Triển khai thực tế End-to-End không gián đoạn:** Xây dựng lớp wrapper AWS SDK hỗ trợ **Mock/Fallback cục bộ** khi chưa có tài khoản AWS thật và tự động chuyển sang dịch vụ AWS thật chỉ qua biến môi trường (`USE_AWS_MOCK=false`).
+3. **Làm chủ toàn bộ vòng đời triển khai (IaC + Console):** Kết hợp template CloudFormation để dựng hạ tầng lõi và thao tác chuẩn xác trên AWS Console cho Secrets, Bedrock Knowledge Base, SES, Lambda và CloudFront/DNS.
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+#### Phạm vi thực hiện
+* **Trong phạm vi (In-Scope):**
+  * Hạ tầng mạng & bảo mật tại Region `ap-southeast-1` (VPC Multi-AZ, Public/Private Subnets, ALB, NAT Gateway, S3 Gateway Endpoint, Security Groups, IAM Task Role/Execution Role, Secrets Manager).
+  * 6 Module tích hợp AWS hoàn chỉnh: (1) S3 Presigned Upload + Lambda Image Processor + Rekognition + CloudFront; (2) Bedrock Claude Haiku 4.5 Text/Vision + Knowledge Base RAG; (3) Amazon Location Service Routes v2 + Leaflet Map; (4) VNPay IPN qua API Gateway + SQS FIFO + DLQ + Lambda Payment Worker + Amazon SES (OTP & E-invoice); (5) Phân tích đánh giá bài viết bằng AI & Amazon Translate; (6) Custom Domain HTTPS qua Route 53 hoặc ClouDNS Free Zone + ACM (`us-east-1`).
+  * Hệ thống giám sát CloudWatch Dashboard, Log Groups và 3 CloudWatch Alarms (`vnpay-dlq-not-empty`, `moderation-flagged-high`, `bedrock-high-latency`) gửi cảnh báo về email Admin qua SNS.
+* **Ngoài phạm vi (Out-of-Scope):**
+  * Chuyển đổi cơ sở dữ liệu MongoDB Atlas (M0) sang Amazon DocumentDB (giữ MongoDB Atlas M0 để tiết kiệm chi phí theo ngân sách thực tập).
+  * Triển khai Multi-Region Active-Active cho tầng Compute.
 
-*Dịch vụ AWS sử dụng*  
-- *AWS IoT Core*: Tiếp nhận dữ liệu MQTT từ 5 trạm, mở rộng lên 15.  
-- *AWS Lambda*: Xử lý dữ liệu và kích hoạt Glue jobs (2 hàm).  
-- *Amazon API Gateway*: Giao tiếp với ứng dụng web.  
-- *Amazon S3*: Lưu trữ dữ liệu thô (data lake) và dữ liệu đã xử lý (2 bucket).  
-- *AWS Glue*: Crawlers lập chỉ mục dữ liệu, ETL jobs chuyển đổi và tải dữ liệu.  
-- *AWS Amplify*: Lưu trữ giao diện web Next.js.  
-- *Amazon Cognito*: Quản lý quyền truy cập cho người dùng phòng lab.  
+---
 
-*Thiết kế thành phần*  
-- *Thiết bị biên*: Raspberry Pi thu thập và lọc dữ liệu cảm biến, gửi tới IoT Core.  
-- *Tiếp nhận dữ liệu*: AWS IoT Core nhận tin nhắn MQTT từ thiết bị biên.  
-- *Lưu trữ dữ liệu*: Dữ liệu thô lưu trong S3 data lake; dữ liệu đã xử lý lưu ở một S3 bucket khác.  
-- *Xử lý dữ liệu*: AWS Glue Crawlers lập chỉ mục dữ liệu; ETL jobs chuyển đổi để phân tích.  
-- *Giao diện web*: AWS Amplify lưu trữ ứng dụng Next.js cho bảng điều khiển và phân tích thời gian thực.  
-- *Quản lý người dùng*: Amazon Cognito giới hạn 5 tài khoản hoạt động.  
+### 3. Vấn đề cần giải quyết (Problems to Solve)
 
-### 4. Triển khai kỹ thuật  
-*Các giai đoạn triển khai*  
-Dự án gồm 2 phần - thiết lập trạm thời tiết biên và xây dựng nền tảng thời tiết - mỗi phần trải qua 4 giai đoạn:  
-1. *Nghiên cứu và vẽ kiến trúc*: Nghiên cứu Raspberry Pi với cảm biến ESP32 và thiết kế kiến trúc AWS Serverless (1 tháng trước kỳ thực tập).  
-2. *Tính toán chi phí và kiểm tra tính khả thi*: Sử dụng AWS Pricing Calculator để ước tính và điều chỉnh (Tháng 1).  
-3. *Điều chỉnh kiến trúc để tối ưu chi phí/giải pháp*: Tinh chỉnh (ví dụ tối ưu Lambda với Next.js) để đảm bảo hiệu quả (Tháng 2).  
-4. *Phát triển, kiểm thử, triển khai*: Lập trình Raspberry Pi, AWS services với CDK/SDK và ứng dụng Next.js, sau đó kiểm thử và đưa vào vận hành (Tháng 2-3).  
+| Lĩnh vực | Hiện trạng & Vấn đề trước khi tích hợp AWS | Giải pháp khắc phục trên AWS |
+| :--- | :--- | :--- |
+| **Lưu trữ & Xử lý ảnh** | Upload ảnh đi qua server Node.js gây nghẽn băng thông/RAM; phụ thuộc Cloudinary; người dùng phải tự gõ tag thủ công và thiếu kiểm duyệt nội dung nhạy cảm. | Cấp **S3 Presigned PUT URL** cho trình duyệt tải thẳng lên S3 Private Bucket; **S3 Event -> Lambda** gọi **Rekognition** tự động gắn tag tiếng Việt, kiểm duyệt nội dung, nén WebP và phát qua **CloudFront OAC**. |
+| **AI Lập lịch trình** | Gọi AI thuần văn bản dễ bị "ảo giác" (sai giá vé, giờ mở cửa, địa điểm không tồn tại); chưa hỗ trợ tìm kiếm gợi ý từ hình ảnh. | Kết hợp **Bedrock Claude Haiku 4.5** (Multimodal Vision + Text) với **Bedrock Knowledge Base (S3 Vectors)** truy xuất dữ liệu cẩm nang du lịch Việt Nam thực tế, giữ Gemini/Groq làm lớp dự phòng. |
+| **Lộ trình bản đồ** | Bản đồ Leaflet chỉ hiển thị ghim tĩnh, không tính được ma trận quãng đường hay thứ tự ghé thăm tối ưu. | Dùng **Amazon Location Service Routes v2** (`CalculateRouteMatrix`) tính quãng đường/thời gian di chuyển thực tế và vẽ đường đi tối ưu trên bản đồ. |
+| **Thanh toán & Email** | VNPay IPN xử lý đồng bộ dễ thất thoát giao dịch nếu backend restart hoặc DB chậm; Gmail SMTP cá nhân dễ bị khóa/rớt email OTP. | Đệm sự kiện qua **API Gateway -> SQS FIFO + DLQ**, **Lambda Worker** xử lý lũy đẳng (idempotent) cộng credit và **Amazon SES** (DKIM/SPF/DMARC) gửi OTP & hóa đơn điện tử. |
+| **Phân tích đánh giá & Bảo mật** | Người dùng khó đọc hết hàng trăm bình luận dài; secret cấu hình dễ lộ nếu quản lý qua file `.env` tĩnh; backend chạy cục bộ không phân tầng mạng. | Bổ sung nút phân tích Pros/Cons bằng **Bedrock JSON** + dịch tiếng Anh bằng **Amazon Translate**; chạy **ECS Fargate** trong Private Subnet dùng **IAM STS** và **Secrets Manager**. |
 
-*Yêu cầu kỹ thuật*  
-- *Trạm thời tiết biên*: Cảm biến (nhiệt độ, độ ẩm, lượng mưa, tốc độ gió), vi điều khiển ESP32, Raspberry Pi làm thiết bị biên. Raspberry Pi chạy Raspbian, sử dụng Docker để lọc dữ liệu và gửi 1 MB/ngày/trạm qua MQTT qua Wi-Fi.  
-- *Nền tảng thời tiết*: Kiến thức thực tế về AWS Amplify (lưu trữ Next.js), Lambda (giảm thiểu do Next.js xử lý), AWS Glue (ETL), S3 (2 bucket), IoT Core (gateway và rules), và Cognito (5 người dùng). Sử dụng AWS CDK/SDK để lập trình (ví dụ IoT Core rules tới S3). Next.js giúp giảm tải Lambda cho ứng dụng web fullstack.  
+---
 
-### 5. Lộ trình & Mốc triển khai  
-- *Trước thực tập (Tháng 0)*: 1 tháng lên kế hoạch và đánh giá trạm cũ.  
-- *Thực tập (Tháng 1-3)*:  
-    - Tháng 1: Học AWS và nâng cấp phần cứng.  
-    - Tháng 2: Thiết kế và điều chỉnh kiến trúc.  
-    - Tháng 3: Triển khai, kiểm thử, đưa vào sử dụng.  
-- *Sau triển khai*: Nghiên cứu thêm trong vòng 1 năm.  
+### 4. Kiến trúc giải pháp sơ bộ (Preliminary Solution Architecture)
 
-### 6. Ước tính ngân sách  
-Có thể xem chi phí trên [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01)  
-Hoặc tải [tệp ước tính ngân sách](../attachments/budget_estimation.pdf).  
+Kiến trúc triển khai thực tế của **TravelShare** trên AWS (`ap-southeast-1` kết hợp tầng Edge toàn cầu và ACM tại `us-east-1`) được thể hiện trong sơ đồ sau:
 
-*Chi phí hạ tầng*  
-- AWS Lambda: 0,00 USD/tháng (1.000 request, 512 MB lưu trữ).  
-- S3 Standard: 0,15 USD/tháng (6 GB, 2.100 request, 1 GB quét).  
-- Truyền dữ liệu: 0,02 USD/tháng (1 GB vào, 1 GB ra).  
-- AWS Amplify: 0,35 USD/tháng (256 MB, request 500 ms).  
-- Amazon API Gateway: 0,01 USD/tháng (2.000 request).  
-- AWS Glue ETL Jobs: 0,02 USD/tháng (2 DPU).  
-- AWS Glue Crawlers: 0,07 USD/tháng (1 crawler).  
-- MQTT (IoT Core): 0,08 USD/tháng (5 thiết bị, 45.000 tin nhắn).  
+![TravelShare AWS Deployment Architecture](images/travelshare_architecture.png)
 
-*Tổng*: 0,7 USD/tháng, 8,40 USD/12 tháng  
-- *Phần cứng*: 265 USD một lần (Raspberry Pi 5 và cảm biến).  
+#### Các nhóm dịch vụ AWS sử dụng
+1. **Tầng Edge, DNS & CDN:**
+   * **Amazon Route 53 / ClouDNS Free Zone + AWS Certificate Manager (ACM - `us-east-1`):** Quản lý tên miền tùy chỉnh và chứng chỉ SSL/TLS hợp lệ.
+   * **Amazon CloudFront (CDN + OAC):** Phân phối SPA React build từ S3 Frontend, phân phối ảnh tối ưu từ S3 Media Vault và định tuyến `/api/*` về ALB.
+2. **Tầng Mạng, Compute & Bảo mật (VPC Multi-AZ):**
+   * **Amazon VPC (2 Availability Zones):** Tách biệt **Public Subnets** (chứa ALB, NAT Gateway, Internet Gateway) và **Private Subnets** (chứa ECS Fargate Tasks và S3 Gateway Endpoint).
+   * **Amazon ECS on AWS Fargate + Application Load Balancer (ALB) + Amazon ECR:** Vận hành container Node.js/Express Backend API với khả năng Auto Scaling và kiểm tra sức khỏe `/api/health`.
+   * **AWS Secrets Manager & IAM Roles:** Nạp `MONGODB_URI`, `JWT_SECRET`, `VNPAY_HASH_SECRET` vào RAM khi khởi động; tách biệt `ecsTaskExecutionRole` và `TaskRole` cấp credential tạm thời qua STS.
+3. **Tầng Lưu trữ & Xử lý Media Hướng sự kiện:**
+   * **Amazon S3 (3 Buckets):** `FrontendBucket` (React build), `MediaBucket` (lưu `uploads/` và `processed/`, bật Block Public Access 100%) và `RAGKnowledgeBucket` (12 file Markdown cẩm nang du lịch).
+   * **AWS Lambda (`ImageProcessorFunction`) + Amazon Rekognition:** Tự động resize 3 kích thước (`150w`, `600w`, `1200w`), nhận diện nhãn, phân loại danh mục và kiểm duyệt nội dung nhạy cảm.
+4. **Tầng AI, Địa lý & Dịch thuật:**
+   * **Amazon Bedrock (Claude Haiku 4.5) + Bedrock Knowledge Base (Amazon S3 Vectors):** Sinh lịch trình du lịch từ ảnh/văn bản có căn cứ RAG và phân tích cảm xúc Pros/Cons theo yêu cầu.
+   * **Amazon Location Service (Routes API v2):** Tính toán lộ trình và ma trận khoảng cách di chuyển thực tế.
+   * **Amazon Translate:** Dịch tự động nhãn Rekognition (`EN -> VI`) và đánh giá bài viết (`VI -> EN`).
+5. **Tầng Thanh toán Bất đồng bộ, Email & Giám sát:**
+   * **Amazon API Gateway (HTTP API) + Amazon SQS FIFO + Dead-Letter Queue (`maxReceiveCount = 3`) + AWS Lambda (`PaymentWorkerFunction`) + Amazon SES:** Xử lý VNPay IPN an toàn, chống trùng lặp và gửi OTP/hóa đơn điện tử.
+   * **Amazon CloudWatch + Amazon SNS:** Thu thập logs, metrics, dashboard và gửi email cảnh báo khi DLQ có tin nhắn lỗi, số ảnh vi phạm tăng cao hoặc Bedrock có độ trễ lớn.
 
-### 7. Đánh giá rủi ro  
-*Ma trận rủi ro*  
-- Mất mạng: Ảnh hưởng trung bình, xác suất trung bình.  
-- Hỏng cảm biến: Ảnh hưởng cao, xác suất thấp.  
-- Vượt ngân sách: Ảnh hưởng trung bình, xác suất thấp.  
+---
 
-*Chiến lược giảm thiểu*  
-- Mạng: Lưu trữ cục bộ trên Raspberry Pi với Docker.  
-- Cảm biến: Kiểm tra định kỳ, dự phòng linh kiện.  
-- Chi phí: Cảnh báo ngân sách AWS, tối ưu dịch vụ.  
+### 5. Kế hoạch & Timeline thực hiện (Implementation Plan & Timeline)
 
-*Kế hoạch dự phòng*  
-- Quay lại thu thập thủ công nếu AWS gặp sự cố.  
-- Sử dụng CloudFormation để khôi phục cấu hình liên quan đến chi phí.  
+Dự án được thực hiện song song và nối tiếp theo lộ trình **12 tuần thực tập tại AWS First Cloud Journey (01/10/2026 - 01/01/2027)**, chia thành 3 pha kỹ thuật rõ ràng:
 
-### 8. Kết quả kỳ vọng  
-*Cải tiến kỹ thuật*: Dữ liệu và phân tích thời gian thực thay thế quy trình thủ công. Có thể mở rộng tới 10-15 trạm.  
-*Giá trị dài hạn*: Nền tảng dữ liệu 1 năm cho nghiên cứu AI, có thể tái sử dụng cho các dự án tương lai.
+| Giai đoạn | Thời gian | Nội dung & Sản phẩm đầu ra (Deliverables) |
+| :--- | :--- | :--- |
+| **Pha 0 - Chuẩn bị & Khảo sát** | Tuần 1 - Tuần 4 | - Thiết kế kiến trúc tổng thể, rà soát mã nguồn TravelShare hiện tại (`backend/` & `frontend/`), tái cấu trúc theo chuẩn Routes/Controllers/Services/Repositories.<br>- Nghiên cứu dịch vụ VPC, IAM, S3, CloudFront, ECS Fargate, Bedrock, SQS và lập bảng ước tính chi phí AWS Pricing Calculator. |
+| **Pha 1 - Phát triển Local-First (Mock/Fallback)** | Tuần 5 - Tuần 8 | - Xây dựng lớp `backend/src/aws/` với cơ chế Environment Guard (`USE_AWS_MOCK`) cho 6 module: S3 Presign, Rekognition, Bedrock + RAG, Location Routes v2, SQS FIFO + SES, Translate.<br>- Viết sẵn code 2 AWS Lambda (`imageProcessor`, `paymentWorker`), 12 bộ dữ liệu cẩm nang `aws/rag-data/`, template CloudFormation `travelshare-phase1-base-infra.yml` và kiểm thử toàn bộ luồng logic trên môi trường local (`42/42` test cases). |
+| **Pha 2 - Triển khai lên AWS thật & Kiểm thử** | Tuần 9 - Tuần 12 | - **Tuần 9:** Cấu hình MongoDB Atlas Network Access, tạo ClouDNS Free Zone & cấp SSL Certificate ACM (`us-east-1`), deploy CloudFormation stack lõi (`DesiredCount=0`).<br>- **Tuần 10:** Cấu hình Secrets Manager, SNS Alert, xác minh tên miền Amazon SES (DKIM/SPF/DMARC + Production Access), kích hoạt Bedrock Claude Haiku 4.5 & Sync Bedrock Knowledge Base (S3 Vectors).<br>- **Tuần 11:** Đóng gói 2 Lambda qua Docker Linux (`public.ecr.aws/lambda/nodejs:20`), build & push Docker image backend lên ECR, nâng `DesiredCount=1` trên ECS Fargate, build & sync Frontend lên S3 + CloudFront Invalidation.<br>- **Tuần 12:** Kiểm thử end-to-end 6 module trên domain HTTPS thật, đo lường log/metric trên CloudWatch, tối ưu cấu hình & dọn dẹp tài nguyên sau nghiệm thu. |
+
+---
+
+### 6. Bảng dự toán ngân sách & chi phí (Cost Estimation)
+
+Chi phí ước tính cho môi trường vận hành liên tục tại Region **Asia Pacific (Singapore) `ap-southeast-1`** được lập trên [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=f100b82ae7bcd2fa259384efc940092488d0985d) (ngày xuất 12/09/2026) và có thể tải trực tiếp tại [tệp ước tính ngân sách](attachments/budget_estimation.pdf).
+
+| STT | Dịch vụ AWS | Thông số cấu hình ước tính (Tháng) | Chi phí / tháng (USD) |
+| :-: | :--- | :--- | :---: |
+| 1 | **Amazon VPC (NAT Gateway)** | 1 Regional NAT Gateway hoạt động 1 AZ | **$43.66** |
+| 2 | **Elastic Load Balancing (ALB)** | 1 Application Load Balancer | **$18.98** |
+| 3 | **AWS Fargate (ECS)** | Linux x86, 1 task/ngày chạy 24h, 20 GB ephemeral storage | **$11.25** |
+| 4 | **Amazon Location Service** | 3 origins, 3 destinations, 1.000 Route Calls, 2.000 Routes Calculated | **$5.50** |
+| 5 | **Amazon Rekognition** | 1.000 ảnh Detect Labels + 1.000 ảnh Content Moderation | **$2.60** |
+| 6 | **Amazon CloudWatch** | 2 GB Standard Logs ingested, 3 Alarms, OTEL events/spans | **$1.71** |
+| 7 | **Amazon CloudFront** | 10 GB Data Transfer Out ra Internet | **$0.85** |
+| 8 | **Amazon Bedrock** | Geo Cross-Region Inference (On-Demand), 1.500 input / 800 output tokens + Knowledge Base | **$0.69** |
+| 9 | **AWS Secrets Manager** | 1 secret lưu trữ 30 ngày | **$0.40** |
+| 10 | **Amazon S3** | 5 GB S3 Standard, 5.000 PUT/COPY/POST/LIST, 2.000 GET/SELECT | **$0.15** |
+| 11 | **Amazon SES** | 1.000 email giao dịch (OTP & hóa đơn) | **$0.10** |
+| 12 | **Amazon ECR** | 1 GB lưu trữ Docker image backend | **$0.10** |
+| 13 | **Amazon API Gateway** | HTTP API (~5.000 requests/tháng) | **$0.01** |
+| 14 | **AWS Lambda** | 1.500 requests/tháng, 512 MB ephemeral storage (trong hạn mức Free Tier) | **$0.00** |
+| 15 | **Amazon SQS** | FIFO queue (~5.000 requests/tháng, trong hạn mức Free Tier) | **$0.00** |
+| - | **MongoDB Atlas (M0)** | Cluster miễn phí ngoài AWS kết nối qua TLS `:27017` | **$0.00** |
+| | **Tổng cộng (Upfront: $0.00)** | **Vận hành liên tục 24/7 trong 1 tháng / 12 tháng** | **$86.00 / tháng** (**$1,032.00 / năm**) |
+
+> **Chiến lược quản trị ngân sách thực tập (FinOps):** Với ngân sách **$200 AWS Credits** của chương trình FCAJ, 3 nhóm dịch vụ chiếm tỷ trọng chi phí cố định theo giờ lớn nhất là **NAT Gateway (~$43.66)**, **ALB (~$18.98)** và **ECS Fargate (~$11.25)** (chiếm ~86% tổng chi phí). Do đó, trong quá trình phát triển và demo:
+> * Luôn phát triển và kiểm thử tính năng bằng chế độ **Local-First Mock** trước khi đẩy lên AWS.
+> * Khi không demo, đặt **`DesiredCount = 0`** trên ECS Service để ngừng tiêu tốn chi phí Fargate, hoặc xóa CloudFormation Stack sau khi hoàn tất bảo vệ để chấm dứt phí theo giờ của NAT Gateway và ALB (tổng chi phí thực tế trong giai đoạn lab chỉ dao động vài USD).
+
+---
+
+### 7. Rủi ro & Phương án giảm thiểu (Risks & Mitigation Strategies)
+
+| Nhóm rủi ro | Mô tả rủi ro kỹ thuật / vận hành | Mức độ | Phương án giảm thiểu & xử lý thực tế |
+| :--- | :--- | :---: | :--- |
+| **Chi phí vượt ngân sách** | NAT Gateway (~1.100đ/giờ), ALB và ECS Fargate tính phí liên tục 24/7 nếu quên tắt sau giờ lab; chọn nhầm OpenSearch Serverless cho RAG gây tốn hàng trăm USD/tháng. | Cao | Bắt buộc dùng **Amazon S3 Vectors** thay cho OpenSearch Serverless; gắn **S3 Gateway Endpoint** miễn phí để tránh phí NAT data; thiết lập AWS Budgets Alert và giảm `DesiredCount = 0` hoặc xóa Stack khi kết thúc demo. |
+| **Xung đột CloudFormation & Drift** | Chỉnh sửa trực tiếp mạng/IAM trên Console làm lệch trạng thái so với template `.yml`, hoặc để `DesiredCount=1` ngay lần đầu tạo Stack khi ECR chưa có image làm Stack bị treo. | Trung bình | Lần đầu tạo Stack luôn đặt `DesiredCount = 0`; tuân thủ nguyên tắc tách bạch: hạ tầng lõi quản lý qua `.yml`, còn Secrets, dữ liệu RAG và code deploy thực hiện qua Console/CLI. |
+| **Đóng gói Lambda & Lỗi Runtime** | Thư viện xử lý ảnh `sharp` biên dịch trên Windows sẽ lỗi khi chạy trên AWS Lambda Linux; symlink trong `node_modules/.bin` gây lỗi `PermissionDenied` khi nén ZIP. | Trung bình | Đóng gói bằng container Docker Amazon Linux (`public.ecr.aws/lambda/nodejs:20 --entrypoint npm`), xóa `node_modules/.bin` trước khi `Compress-Archive` và đổi Handler sang `handler.handler`. |
+| **Lỗi tích hợp VNPay & CloudFront SPA** | CloudFront dùng `CustomErrorResponses` chuyển `404 -> 200 /index.html` có thể làm sai lệch mã lỗi API `/api/*`; Lambda `paymentWorker` kiểm tra lại `vnp_SecureHash` trên payload nội bộ khiến giao dịch bị treo. | Cao | Quy chuẩn các API dưới `/api/*` trả mã `400 Bad Request` thay vì `404`; cấu hình `REQUIRE_VNPAY_SIGNATURE = false` cho payload nội bộ đã được ECS xác thực trước khi đưa vào SQS FIFO; kích hoạt DLQ (`maxReceiveCount = 3`) + CloudWatch Alarm. |
+| **Hạn chế Email SES & Tên miền miễn phí** | Route 53 tính phí đăng ký tên miền trực tiếp bằng thẻ; Amazon SES mặc định ở Sandbox và Gmail thường chặn ngầm email từ đuôi tên miền động miễn phí `.cloud-ip.cc`. | Trung bình | Dùng **ClouDNS Free Zone** kết hợp ACM (`us-east-1`) để có HTTPS miễn phí 100%; cấu hình đủ Easy DKIM (`RSA_2048_BIT`), SPF, DMARC và gửi đơn `Request production access (Transactional)`; kiểm thử nhận mail bằng Outlook hoặc email sinh viên (`@student.hcmute.edu.vn`). |
+| **Lỗi kết nối AI / API Region** | Tài khoản AWS mới chưa mở quyền Bedrock model hoặc bị throttling; tham số `Languages` trên Amazon Location Routes v2 không được hỗ trợ tại `ap-southeast-1`. | Trung bình | Kích hoạt trước Bedrock Model Access (Claude Haiku 4.5) trên Console; giữ **Gemini Flash** và **Groq** làm chuỗi fallback tự động trong `trip.service.js`; loại bỏ tham số `Languages` trong `location.service.js` và bật Alarm theo dõi độ trễ Bedrock. |
+
+---
+
+### 8. Kết quả kỳ vọng (Expected Outcomes)
+
+* **Về mặt kỹ thuật:** Hoàn thiện chuyển đổi **TravelShare** thành một hệ thống phân tán chuẩn Production trên AWS Cloud với kiến trúc Event-Driven, bảo mật nhiều lớp (Private Subnet, IAM STS, Secrets Manager, OAC), tích hợp AI đa phương tiện (Bedrock Vision + RAG), tối ưu lộ trình (Location Routes v2) và thanh toán bất đồng bộ tin cậy (SQS FIFO + DLQ + SES).
+* **Về mặt giá trị nghề nghiệp:** Làm chủ quy trình thiết kế kiến trúc, ước tính FinOps, triển khai IaC kết hợp AWS Console và vận hành/gỡ lỗi thực tế trên đám mây AWS, tạo nền tảng vững chắc cho mục tiêu chinh phục chứng chỉ **AWS Certified Solutions Architect - Associate (SAA-C03)**.

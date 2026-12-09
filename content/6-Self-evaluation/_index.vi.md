@@ -12,9 +12,9 @@ Trong suốt thời gian thực tập tại **Công ty TNHH Amazon Web Services 
 
 Trong suốt 12 tuần thực tập, em đã:
 * Hoàn thành đầy đủ lộ trình đào tạo 12 tuần thực chiến (**Worklog**), nắm vững các dịch vụ cốt lõi của AWS (IAM, VPC, EC2, S3, RDS, DynamoDB, Lambda, ECS Fargate, CloudFront, CloudWatch).
-* Xây dựng bản đề xuất giải pháp (**Proposal**) cho dự án *IoT Weather Platform for Lab Research* ứng dụng kiến trúc Serverless, AWS IoT Core và S3 Data Lake.
+* Xây dựng bản đề xuất giải pháp (**Proposal**) cho dự án *TravelShare on AWS* ứng dụng kiến trúc Event-Driven, ECS Fargate, S3/CloudFront OAC, Bedrock RAG, Location Service và SQS FIFO.
 * Biên soạn và công bố **3 bài Blog kỹ thuật chuyên sâu** trên cộng đồng AWS Study Group, đạt được sự quan tâm và phản hồi tích cực từ cộng đồng.
-* Trực tiếp tham gia **2 sự kiện công nghệ lớn** tại Văn phòng AWS Việt Nam (Tầng 26 Bitexco Tower): *Kickoff FCAJ Buildrathon 2026* và *First Cloud AI Journey Meetup*.
+* Trực tiếp tham gia **3 sự kiện công nghệ lớn** tại Văn phòng AWS Việt Nam (Tầng 26 Bitexco Tower): *Kickoff FCAJ Buildrathon 2026*, *First Cloud AI Journey Meetup* và *AWS Student Community Day Vietnam 2026*.
 * Thực hành và làm chủ Hands-on Workshop về bảo mật kiến trúc mạng và kết nối Amazon S3 qua VPC Endpoint.
 
 Về tác phong làm việc, em luôn nỗ lực hoàn thành tốt mọi nhiệm vụ được giao đúng thời hạn, nghiêm túc chấp hành nội quy chương trình, chủ động trao đổi với các anh chị Mentor, đồng thời tích cực hỗ trợ và thảo luận cùng các bạn thực tập sinh trong nhóm.
@@ -52,7 +52,7 @@ Về tác phong làm việc, em luôn nỗ lực hoàn thành tốt mọi nhiệ
 
 #### 2. Những điểm còn hạn chế & Kế hoạch khắc phục (Areas for Improvement & Action Plan)
 * **Kỹ năng thuyết trình & Giao tiếp công chúng:**
-  - *Hạn chế:* Vẫn còn chút ngập ngừng khi trình bày các giải pháp kỹ thuật phức tạp trước đám đông hoặc trong các phiên thảo luận lớn.
+  - *Hạn chế:* Vẫn còn chút ngập ngừng khi trình bày các giải pháp kỹ thuật phức tạp trước đám đông, chưa tự tin đặt câu hỏi trực tiếp cho diễn giả và chưa mạnh dạn đăng ký làm diễn giả chia sẻ.
   - *Kế hoạch:* Tiếp tục tham gia các buổi Tech Talk, chủ động đặt câu hỏi và đăng ký làm diễn giả/chia sẻ nội bộ trong các nhóm học tập tại trường và cộng đồng.
 * **Kinh nghiệm xử lý sự cố hệ thống phân tán quy mô lớn (Troubleshooting at Scale):**
   - *Hạn chế:* Kinh nghiệm xử lý các tình huống nghẽn cổ chai (bottleneck), giám sát phân tán (AWS X-Ray) và tối ưu hóa chi phí nâng cao (FinOps) cần được cọ xát thêm qua các dự án sản xuất thực tế.

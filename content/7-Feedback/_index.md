@@ -40,7 +40,7 @@ Below are my comprehensive reflections, objective evaluations, and constructive 
 * Despite diverse backgrounds, interns supported each other collaboratively, sharing insights and debugging tips during complex labs without unhealthy competition.
 
 #### 6. Institutional Support & Networking Opportunities
-* The program provided generous access to AWS cloud resources and facilitated attendance at major events such as the *Kickoff FCAJ Buildrathon 2026* and the *First Cloud AI Journey Meetup*.
+* The program provided generous access to AWS cloud resources and facilitated attendance at major events such as the *Kickoff FCAJ Buildrathon 2026*, the *First Cloud AI Journey Meetup*, and *AWS Student Community Day Vietnam 2026*.
 * Direct networking with Tech Leads, Solution Architects, and HR leaders from prominent industry partners (CMC Global, ACB Bank, Styl Solution...) provided clear, practical career guidance for my future engineering path.
 
 ---
@@ -48,7 +48,7 @@ Below are my comprehensive reflections, objective evaluations, and constructive 
 ### II. Core Feedback & Reflections
 
 * **What did you find most satisfying during your internship?**
-  > The opportunity to "learn by doing" on real AWS cloud infrastructure - designing complete production-ready solutions (such as the IoT Weather Platform proposal and the 3-Tier Enterprise Cloud project) and engaging directly with seasoned industry leaders at the AWS office.
+  > The opportunity to "learn by doing" on real AWS cloud infrastructure - designing complete production-ready solutions (such as the *TravelShare on AWS* proposal and the 3-Tier Enterprise Cloud project) and engaging directly with seasoned industry leaders at the AWS office.
 
 * **What do you think the program should improve for future cohorts?**
   > Adding occasional in-person collaborative sessions (such as an offline Hands-on Jam or Mini-Hackathon) at the office could foster stronger peer bonding and allow interns to practice real-time distributed troubleshooting under simulated pressure.
