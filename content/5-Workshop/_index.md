@@ -1,31 +1,31 @@
 ---
 title: "Workshop"
-date: 2024-01-01
+date: 2026-12-10
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# Secure Hybrid Access to S3 using VPC Endpoints
+# Deploying the TravelShare Travel Social Platform on AWS
 
-#### Overview
+#### Workshop Overview
 
-**AWS PrivateLink** provides private connectivity to AWS services from VPCs and your on-premises networks, without exposing your traffic to the Public Internet.
+In this technical workshop, I demonstrate the end-to-end migration and deployment of **TravelShare** (a travel social networking platform with AI itinerary planning and VNPay online payments) onto **AWS Cloud** in **`ap-southeast-1` (Singapore)** combined with global edge services (**Amazon CloudFront**, **`us-east-1` ACM**, **Route 53 / ClouDNS**).
 
-In this lab, you will learn how to create, configure, and test VPC endpoints that enable your workloads to reach AWS services without traversing the Public Internet.
+The workshop adopts a **Hybrid Infrastructure as Code (AWS CloudFormation + AWS Management Console)** workflow alongside a **Local-First ("Code Once, Switch Anywhere")** architecture covering six production-grade AWS workloads:
+1. **Secure Networking & Containers:** Multi-AZ VPC, Public/Private Subnets, Application Load Balancer (ALB), NAT Gateway, zero-cost S3 Gateway Endpoint, **Amazon ECS on AWS Fargate**, **Amazon ECR**, and **AWS Secrets Manager**.
+2. **Event-Driven Media Pipeline:** **S3 Presigned PUT URL** -> **AWS Lambda (`imageProcessor` + Sharp)** -> **Amazon Rekognition** (Vietnamese auto-tagging, category classification, content moderation) -> **Amazon CloudFront (OAC)**.
+3. **Multimodal AI & Grounded RAG:** **Amazon Bedrock (Claude Haiku 4.5)** paired with **Bedrock Knowledge Base + Amazon S3 Vectors** indexing 12 Vietnam travel guides.
+4. **Map Route Optimization:** **Amazon Location Service Routes v2** computing real road route matrices rendered on Leaflet.
+5. **Asynchronous Payments & Transactional Email:** **Amazon API Gateway (HTTP API)** -> **Amazon SQS FIFO + Dead-Letter Queue** -> **AWS Lambda (`paymentWorker`)** -> **Amazon SES** (6-digit OTP & e-invoices).
+6. **Observability, Validation & Clean-up:** **Amazon CloudWatch (Logs, Metrics, 3 Alarms)** -> **Amazon SNS** and a full cost-safe teardown guide.
 
-You will create two types of endpoints to access Amazon S3: a Gateway VPC endpoint, and an Interface VPC endpoint. These two types of VPC endpoints offer different benefits depending on if you are accessing Amazon S3 from the cloud or your on-premises location
-+ **Gateway** - Create a gateway endpoint to send traffic to Amazon S3 or DynamoDB using private IP addresses.You route traffic from your VPC to the gateway endpoint using route tables.
-+ **Interface** - Create an interface endpoint to send traffic to endpoint services that use a Network Load Balancer to distribute traffic. Traffic destined for the endpoint service is resolved using DNS.
+#### Table of Contents
 
-#### Content
-
-1. [Workshop overview](5.1-Workshop-overview)
-2. [Prerequiste](5.2-Prerequiste/)
-3. [Access S3 from VPC](5.3-S3-vpc/)
-4. [Access S3 from On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (Bonus)](5.5-Policy/)
-6. [Clean up](5.6-Cleanup/)
+1. [Overview & Detailed Architecture](5.1-Workshop-overview/)
+2. [Prerequisites & Setup](5.2-Prerequisite/)
+3. [Base Infrastructure, HTTPS Domain & SES](5.3-Base-Infrastructure/)
+4. [Bedrock RAG & AWS Lambda Packaging](5.4-AI-RAG-Lambda/)
+5. [Deploying Backend ECS Fargate & Frontend CloudFront](5.5-Deploy-ECS-Frontend/)
+6. [Testing, Observability & Live Demo Evidence](5.6-Testing-Validation/)
+7. [Resource Clean-up](5.7-Cleanup/)

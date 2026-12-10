@@ -15,7 +15,7 @@ Over the course of the 12-week internship, I successfully:
 * Designed and authored a detailed solution proposal (**Proposal**) for *TravelShare on AWS* combining ECS Fargate, S3/CloudFront OAC, Event-Driven Lambda, Bedrock RAG, Location Service, and SQS FIFO.
 * Authored and published **three in-depth technical blog posts** within the AWS Study Group community, receiving high engagement and positive feedback.
 * Directly attended **three major industry technology events** at the AWS Vietnam Office (26th Floor, Bitexco Financial Tower): *Kickoff FCAJ Buildrathon 2026*, the *First Cloud AI Journey Meetup*, and *AWS Student Community Day Vietnam 2026*.
-* Executed and mastered the Hands-on Workshop on advanced network architecture security and private Amazon S3 connectivity via VPC Endpoints.
+* Executed and documented the end-to-end Hands-on Workshop deploying **TravelShare on AWS** (CloudFormation, ECS Fargate, S3/CloudFront OAC, Lambda, Rekognition, Bedrock RAG, Location Routes v2, SQS FIFO, SES, and CloudWatch Alarms).
 
 Regarding professional work ethic, I have consistently strived to deliver all assigned milestones on time, adhered strictly to program guidelines and compliance standards, proactively sought feedback from technical mentors, and fostered collaborative discussions among peers.
 

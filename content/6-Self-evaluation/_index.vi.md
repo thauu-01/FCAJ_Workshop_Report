@@ -15,7 +15,7 @@ Trong suốt 12 tuần thực tập, em đã:
 * Xây dựng bản đề xuất giải pháp (**Proposal**) cho dự án *TravelShare on AWS* ứng dụng kiến trúc Event-Driven, ECS Fargate, S3/CloudFront OAC, Bedrock RAG, Location Service và SQS FIFO.
 * Biên soạn và công bố **3 bài Blog kỹ thuật chuyên sâu** trên cộng đồng AWS Study Group, đạt được sự quan tâm và phản hồi tích cực từ cộng đồng.
 * Trực tiếp tham gia **3 sự kiện công nghệ lớn** tại Văn phòng AWS Việt Nam (Tầng 26 Bitexco Tower): *Kickoff FCAJ Buildrathon 2026*, *First Cloud AI Journey Meetup* và *AWS Student Community Day Vietnam 2026*.
-* Thực hành và làm chủ Hands-on Workshop về bảo mật kiến trúc mạng và kết nối Amazon S3 qua VPC Endpoint.
+* Thực hành và hoàn thiện Hands-on Workshop triển khai **TravelShare on AWS** (CloudFormation, ECS Fargate, S3/CloudFront OAC, Lambda, Rekognition, Bedrock RAG, Location Routes v2, SQS FIFO, SES và CloudWatch Alarms).
 
 Về tác phong làm việc, em luôn nỗ lực hoàn thành tốt mọi nhiệm vụ được giao đúng thời hạn, nghiêm túc chấp hành nội quy chương trình, chủ động trao đổi với các anh chị Mentor, đồng thời tích cực hỗ trợ và thảo luận cùng các bạn thực tập sinh trong nhóm.
 
