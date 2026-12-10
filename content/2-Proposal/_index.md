@@ -116,7 +116,7 @@ The monthly cost estimate for continuous 24/7 operation in **Asia Pacific (Singa
 | - | **MongoDB Atlas (M0)** | External SaaS free tier over TLS `:27017` | **$0.00** |
 | | **Total (Upfront: $0.00)** | **Continuous 24/7 operation (Monthly / 12-Month Total)** | **$86.00 / month** (**$1,032.00 / year**) |
 
-> **Internship FinOps Strategy:** Backed by the **$200 AWS Credits** from the FCAJ program, ~86% of the 24/7 estimate comes from hourly infrastructure (**NAT Gateway $43.66**, **ALB $18.98**, **ECS Fargate $11.25**). To keep actual spending within a few dollars during development and defense:
+> **Internship FinOps Strategy:** Approximately 86% of the 24/7 estimate comes from hourly infrastructure (**NAT Gateway $43.66**, **ALB $18.98**, **ECS Fargate $11.25**). To keep actual spending within a few dollars during development and defense:
 > * Complete functional development and regression testing in **Local-First Mock mode** first.
 > * Outside active demo windows, set **`DesiredCount = 0`** on the ECS Service to stop Fargate billing, and delete the CloudFormation Stack immediately after evaluation to terminate hourly NAT Gateway and ALB charges.
 

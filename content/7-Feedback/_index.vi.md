@@ -66,4 +66,4 @@ Dưới đây là những chia sẻ, đánh giá khách quan và các ý kiến 
 
 2. **Kỳ vọng và mong muốn tiếp tục đồng hành:**
    * Sau khi hoàn thành kỳ thực tập, em rất mong muốn tiếp tục duy trì gắn kết với cộng đồng **AWS Study Group** và chương trình **FCAJ**.
-   * Em sẵn sàng tham gia hỗ trợ các khóa sinh viên kế tiếp với vai trò Mentor hỗ trợ kỹ thuật, tích cực đóng góp các bài viết chuyên môn và lan tỏa mạnh mẽ tinh thần *"Pay It Forward"* đến thế hệ sinh viên tiếp nối.
+   * Em mong muốn tiếp tục đồng hành cùng cộng đồng qua việc chia sẻ kinh nghiệm thực tập, viết thêm các bài hướng dẫn kỹ thuật và tích cực lan tỏa tinh thần *"Pay It Forward"* đến các bạn sinh viên khóa sau.

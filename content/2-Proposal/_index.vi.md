@@ -82,13 +82,13 @@ Kiến trúc triển khai thực tế của **TravelShare** trên AWS (`ap-south
 
 ### 5. Kế hoạch & Timeline thực hiện (Implementation Plan & Timeline)
 
-Dự án được thực hiện song song và nối tiếp theo lộ trình **12 tuần thực tập tại AWS First Cloud Journey (01/10/2026 - 01/01/2027)**, chia thành 3 pha kỹ thuật rõ ràng:
+Dự án được thực hiện song song và nối tiếp theo lộ trình **12 tuần thực tập tại AWS First Cloud Journey (01/10/2026 - 01/01/2027)**, chia thành 3 giai đoạn kỹ thuật rõ ràng:
 
 | Giai đoạn | Thời gian | Nội dung & Sản phẩm đầu ra (Deliverables) |
 | :--- | :--- | :--- |
-| **Pha 0 - Chuẩn bị & Khảo sát** | Tuần 1 - Tuần 4 | - Thiết kế kiến trúc tổng thể, rà soát mã nguồn TravelShare hiện tại (`backend/` & `frontend/`), tái cấu trúc theo chuẩn Routes/Controllers/Services/Repositories.<br>- Nghiên cứu dịch vụ VPC, IAM, S3, CloudFront, ECS Fargate, Bedrock, SQS và lập bảng ước tính chi phí AWS Pricing Calculator. |
-| **Pha 1 - Phát triển Local-First (Mock/Fallback)** | Tuần 5 - Tuần 8 | - Xây dựng lớp `backend/src/aws/` với cơ chế Environment Guard (`USE_AWS_MOCK`) cho 6 module: S3 Presign, Rekognition, Bedrock + RAG, Location Routes v2, SQS FIFO + SES, Translate.<br>- Viết sẵn code 2 AWS Lambda (`imageProcessor`, `paymentWorker`), 12 bộ dữ liệu cẩm nang `aws/rag-data/`, template CloudFormation `travelshare-phase1-base-infra.yml` và kiểm thử toàn bộ luồng logic trên môi trường local (`42/42` test cases). |
-| **Pha 2 - Triển khai lên AWS thật & Kiểm thử** | Tuần 9 - Tuần 12 | - **Tuần 9:** Cấu hình MongoDB Atlas Network Access, tạo ClouDNS Free Zone & cấp SSL Certificate ACM (`us-east-1`), deploy CloudFormation stack lõi (`DesiredCount=0`).<br>- **Tuần 10:** Cấu hình Secrets Manager, SNS Alert, xác minh tên miền Amazon SES (DKIM/SPF/DMARC + Production Access), kích hoạt Bedrock Claude Haiku 4.5 & Sync Bedrock Knowledge Base (S3 Vectors).<br>- **Tuần 11:** Đóng gói 2 Lambda qua Docker Linux (`public.ecr.aws/lambda/nodejs:20`), build & push Docker image backend lên ECR, nâng `DesiredCount=1` trên ECS Fargate, build & sync Frontend lên S3 + CloudFront Invalidation.<br>- **Tuần 12:** Kiểm thử end-to-end 6 module trên domain HTTPS thật, đo lường log/metric trên CloudWatch, tối ưu cấu hình & dọn dẹp tài nguyên sau nghiệm thu. |
+| **Giai đoạn 0 - Chuẩn bị & Khảo sát** | Tuần 1 - Tuần 4 | - Thiết kế kiến trúc tổng thể, rà soát mã nguồn TravelShare hiện tại (`backend/` & `frontend/`), tái cấu trúc theo chuẩn Routes/Controllers/Services/Repositories.<br>- Nghiên cứu dịch vụ VPC, IAM, S3, CloudFront, ECS Fargate, Bedrock, SQS và lập bảng ước tính chi phí AWS Pricing Calculator. |
+| **Giai đoạn 1 - Phát triển Local-First (Mock/Fallback)** | Tuần 5 - Tuần 8 | - Xây dựng lớp `backend/src/aws/` với cơ chế Environment Guard (`USE_AWS_MOCK`) cho 6 module: S3 Presign, Rekognition, Bedrock + RAG, Location Routes v2, SQS FIFO + SES, Translate.<br>- Viết sẵn code 2 AWS Lambda (`imageProcessor`, `paymentWorker`), 12 bộ dữ liệu cẩm nang `aws/rag-data/`, template CloudFormation `travelshare-phase1-base-infra.yml` và kiểm thử toàn bộ luồng logic trên môi trường local (`42/42` test cases). |
+| **Giai đoạn 2 - Triển khai lên AWS thật & Kiểm thử** | Tuần 9 - Tuần 12 | - **Tuần 9:** Cấu hình MongoDB Atlas Network Access, tạo ClouDNS Free Zone & cấp SSL Certificate ACM (`us-east-1`), deploy CloudFormation stack lõi (`DesiredCount=0`).<br>- **Tuần 10:** Cấu hình Secrets Manager, SNS Alert, xác minh tên miền Amazon SES (DKIM/SPF/DMARC + Production Access), kích hoạt Bedrock Claude Haiku 4.5 & Sync Bedrock Knowledge Base (S3 Vectors).<br>- **Tuần 11:** Đóng gói 2 Lambda qua Docker Linux (`public.ecr.aws/lambda/nodejs:20`), build & push Docker image backend lên ECR, nâng `DesiredCount=1` trên ECS Fargate, build & sync Frontend lên S3 + CloudFront Invalidation.<br>- **Tuần 12:** Kiểm thử end-to-end 6 module trên domain HTTPS thật, đo lường log/metric trên CloudWatch, tối ưu cấu hình & dọn dẹp tài nguyên sau nghiệm thu. |
 
 ---
 
@@ -116,7 +116,7 @@ Chi phí ước tính cho môi trường vận hành liên tục tại Region **
 | - | **MongoDB Atlas (M0)** | Cluster miễn phí ngoài AWS kết nối qua TLS `:27017` | **$0.00** |
 | | **Tổng cộng (Upfront: $0.00)** | **Vận hành liên tục 24/7 trong 1 tháng / 12 tháng** | **$86.00 / tháng** (**$1,032.00 / năm**) |
 
-> **Chiến lược quản trị ngân sách thực tập (FinOps):** Với ngân sách **$200 AWS Credits** của chương trình FCAJ, 3 nhóm dịch vụ chiếm tỷ trọng chi phí cố định theo giờ lớn nhất là **NAT Gateway (~$43.66)**, **ALB (~$18.98)** và **ECS Fargate (~$11.25)** (chiếm ~86% tổng chi phí). Do đó, trong quá trình phát triển và demo:
+> **Chiến lược quản trị ngân sách thực tập (FinOps):** Trong tổng chi phí ước tính, 3 nhóm dịch vụ chiếm tỷ trọng chi phí cố định theo giờ lớn nhất là **NAT Gateway (~$43.66)**, **ALB (~$18.98)** và **ECS Fargate (~$11.25)** (chiếm ~86% tổng chi phí). Do đó, trong quá trình phát triển và demo:
 > * Luôn phát triển và kiểm thử tính năng bằng chế độ **Local-First Mock** trước khi đẩy lên AWS.
 > * Khi không demo, đặt **`DesiredCount = 0`** trên ECS Service để ngừng tiêu tốn chi phí Fargate, hoặc xóa CloudFormation Stack sau khi hoàn tất bảo vệ để chấm dứt phí theo giờ của NAT Gateway và ALB (tổng chi phí thực tế trong giai đoạn lab chỉ dao động vài USD).
 

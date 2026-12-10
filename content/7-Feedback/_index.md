@@ -66,4 +66,4 @@ Below are my comprehensive reflections, objective evaluations, and constructive 
 
 2. **Long-Term Aspirations:**
    * Following the conclusion of this internship, I look forward to maintaining an active presence in the **AWS Study Group** and the **FCAJ** community.
-   * I am eager to contribute back as a Technical Mentor or Assistant for future cohorts, authoring advanced technical tutorials and continuing to champion the "Pay It Forward" ethos.
+   * I look forward to staying engaged with the community by sharing my internship experiences, authoring practical technical tutorials, and continuing to champion the "Pay It Forward" ethos with incoming students.
