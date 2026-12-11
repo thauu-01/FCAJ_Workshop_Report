@@ -12,20 +12,30 @@ pre: " <b> 5. </b> "
 
 In this technical workshop, I demonstrate the end-to-end migration and deployment of **TravelShare** (a travel social networking platform with AI itinerary planning and VNPay online payments) onto **AWS Cloud** in **`ap-southeast-1` (Singapore)** combined with global edge services (**Amazon CloudFront**, **`us-east-1` ACM**, **Route 53 / ClouDNS**).
 
-The workshop adopts a **Hybrid Infrastructure as Code (AWS CloudFormation + AWS Management Console)** workflow alongside a **Local-First ("Code Once, Switch Anywhere")** architecture covering six production-grade AWS workloads:
-1. **Secure Networking & Containers:** Multi-AZ VPC, Public/Private Subnets, Application Load Balancer (ALB), NAT Gateway, zero-cost S3 Gateway Endpoint, **Amazon ECS on AWS Fargate**, **Amazon ECR**, and **AWS Secrets Manager**.
-2. **Event-Driven Media Pipeline:** **S3 Presigned PUT URL** -> **AWS Lambda (`imageProcessor` + Sharp)** -> **Amazon Rekognition** (Vietnamese auto-tagging, category classification, content moderation) -> **Amazon CloudFront (OAC)**.
-3. **Multimodal AI & Grounded RAG:** **Amazon Bedrock (Claude Haiku 4.5)** paired with **Bedrock Knowledge Base + Amazon S3 Vectors** indexing 12 Vietnam travel guides.
-4. **Map Route Optimization:** **Amazon Location Service Routes v2** computing real road route matrices rendered on Leaflet.
-5. **Asynchronous Payments & Transactional Email:** **Amazon API Gateway (HTTP API)** -> **Amazon SQS FIFO + Dead-Letter Queue** -> **AWS Lambda (`paymentWorker`)** -> **Amazon SES** (6-digit OTP & e-invoices).
-6. **Observability, Validation & Clean-up:** **Amazon CloudWatch (Logs, Metrics, 3 Alarms)** -> **Amazon SNS** and a full cost-safe teardown guide.
+The guide uses a **Hybrid Infrastructure as Code (AWS CloudFormation + AWS Management Console)** workflow alongside a **Local-First ("Code Once, Switch Anywhere")** methodology, structured into **7 main modules and 17 detailed sub-sections**:
 
-#### Table of Contents
-
-1. [Overview & Detailed Architecture](5.1-Workshop-overview/)
-2. [Prerequisites & Setup](5.2-Prerequisite/)
-3. [Base Infrastructure, HTTPS Domain & SES](5.3-Base-Infrastructure/)
-4. [Bedrock RAG & AWS Lambda Packaging](5.4-AI-RAG-Lambda/)
-5. [Deploying Backend ECS Fargate & Frontend CloudFront](5.5-Deploy-ECS-Frontend/)
-6. [Testing, Observability & Live Demo Evidence](5.6-Testing-Validation/)
-7. [Resource Clean-up](5.7-Cleanup/)
+1. **[5.1. Workshop Overview](5.1-Workshop-overview/)**
+   * [5.1.1. Detailed Architecture & End-to-End Data Flows](5.1-Workshop-overview/5.1.1-Architecture-DataFlow/)
+2. **[5.2. Prerequisites & Setup](5.2-Prerequisite/)**
+   * [5.2.1. Accounts, IAM Permissions & MongoDB Atlas](5.2-Prerequisite/5.2.1-Accounts-Permissions/)
+   * [5.2.2. Local Tooling & Local-First Verification](5.2-Prerequisite/5.2.2-Local-Tools-Test/)
+3. **[5.3. Base Infrastructure, HTTPS Domain & SES](5.3-Base-Infrastructure/)**
+   * [5.3.1. Domain DNS (Route 53 / ClouDNS) & ACM SSL (`us-east-1`)](5.3-Base-Infrastructure/5.3.1-Domain-ACM-SSL/)
+   * [5.3.2. CloudFormation Core Deployment & CloudFront Setup](5.3-Base-Infrastructure/5.3.2-CloudFormation-Core/)
+   * [5.3.3. Secrets Manager, SNS Alerts & Amazon SES Verification](5.3-Base-Infrastructure/5.3.3-Secrets-SNS-SES/)
+4. **[5.4. Bedrock RAG & AWS Lambda Packaging](5.4-AI-RAG-Lambda/)**
+   * [5.4.1. Amazon Bedrock Access & Knowledge Base (S3 Vectors)](5.4-AI-RAG-Lambda/5.4.1-Bedrock-KnowledgeBase/)
+   * [5.4.2. Docker Linux Packaging & Lambda Worker Configuration](5.4-AI-RAG-Lambda/5.4.2-Lambda-Packaging-Deploy/)
+5. **[5.5. Deploying Backend ECS Fargate & Frontend CloudFront](5.5-Deploy-ECS-Frontend/)**
+   * [5.5.1. Build Backend Docker Image & Push to Amazon ECR](5.5-Deploy-ECS-Frontend/5.5.1-ECR-Docker-Push/)
+   * [5.5.2. Update ECS Task Definition & Launch Fargate Service](5.5-Deploy-ECS-Frontend/5.5.2-ECS-Task-Service/)
+   * [5.5.3. Build React SPA, Sync to S3 & Invalidate CloudFront](5.5-Deploy-ECS-Frontend/5.5.3-Frontend-S3-CloudFront/)
+6. **[5.6. Testing, Observability & Live Demo Evidence](5.6-Testing-Validation/)**
+   * [5.6.1. Module 1 Test - S3 Direct Upload, Lambda Sharp & Rekognition](5.6-Testing-Validation/5.6.1-Media-Pipeline-Test/)
+   * [5.6.2. Module 2 Test - Amazon Bedrock & Knowledge Base RAG](5.6-Testing-Validation/5.6.2-Bedrock-RAG-Test/)
+   * [5.6.3. Modules 3 & 5 Test - Location Routes v2 & Review AI](5.6-Testing-Validation/5.6.3-Location-Review-Test/)
+   * [5.6.4. Module 4 Test - VNPay SQS FIFO & Amazon SES](5.6-Testing-Validation/5.6.4-Payment-SES-Test/)
+   * [5.6.5. CloudWatch Logs, Metrics, Alarms & Troubleshooting](5.6-Testing-Validation/5.6.5-CloudWatch-Monitoring/)
+7. **[5.7. Resource Clean-up](5.7-Cleanup/)**
+   * [5.7.1. Quick Pause Outside Demo Hours (ECS DesiredCount = 0)](5.7-Cleanup/5.7.1-Pause-ECS/)
+   * [5.7.2. Full Resource Teardown After Evaluation](5.7-Cleanup/5.7.2-Full-Teardown/)
