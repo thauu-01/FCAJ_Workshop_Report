@@ -1,5 +1,5 @@
 ---
-title: "Giám sát Logs, Metrics, Alarms & Troubleshooting"
+title: "Giám sát Logs, Metrics, Alarms & Troubleshooting (Module 1)"
 date: 2026-12-10
 weight: 5
 chapter: false
@@ -26,7 +26,11 @@ aws ses get-send-statistics --region ap-southeast-1
 
 ---
 
-## 2. Hệ thống 3 CloudWatch Alarms & Cảnh báo Amazon SNS
+## 2. Giám sát SQS FIFO, CloudWatch Alarms & Kiểm thử Cảnh báo SNS
+
+Ngoài CloudWatch Logs, bảng điều khiển **Amazon SQS Monitoring** theo dõi trực tiếp lưu lượng message đi qua hàng đợi chính `travelshare-vnpay-payments-production.fifo`:
+
+![Biểu đồ CloudWatch metrics cho hàng đợi SQS FIFO thanh toán VNPay](images/cloudwatch-sqs-metrics.png)
 
 CloudFormation đã khởi tạo sẵn **3 CloudWatch Alarms** giám sát tự động và gửi cảnh báo tới email quản trị viên qua **Amazon SNS (AdminAlertTopic)** khi vượt ngưỡng:
 
@@ -37,6 +41,20 @@ CloudFormation đã khởi tạo sẵn **3 CloudWatch Alarms** giám sát tự �
 | **`travelshare-bedrock-high-latency-production`** | Custom Metric (`BedrockInvokeLatencyMs`) | > 5000 ms (5 phút) | Theo dõi độ trễ gọi mô hình AI Cross-Region để kịp thời điều chỉnh timeout hoặc fallback. |
 
 ![CloudWatch Alarms Console hiển thị cả 3 alarm ở trạng thái OK](images/cloudwatch-alarms-ok.png)
+
+### Kiểm thử Kích hoạt Alarm DLQ & Cảnh báo Email SNS Thực tế
+
+Để kiểm chứng cơ chế vận hành cảnh báo end-to-end, em gửi một message lỗi giả lập vào hàng đợi **Dead-Letter Queue (DLQ)**. Ngay khi chỉ số `ApproximateNumberOfMessagesVisible` vượt ngưỡng > 0:
+
+![Biểu đồ metric ApproximateNumberOfMessagesVisible vượt ngưỡng kích hoạt trên CloudWatch Alarm](images/cloudwatch-alarm-metric-graph.png)
+
+Alarm `travelshare-vnpay-dlq-not-empty-production` lập tức chuyển từ OK sang trạng thái cảnh báo (In alarm) và kích hoạt **AdminAlertTopic**:
+
+![CloudWatch Alarm chuyển trạng thái In alarm khi DLQ có message lỗi](images/cloudwatch-dlq-alarm-triggered.png)
+
+Hệ thống Amazon SNS gửi email thông báo sự cố tức thời tới hộp thư quản trị viên kèm chi tiết Alarm, lý do vượt ngưỡng và khung thời gian UTC:
+
+![Email cảnh báo AWS Notification gửi từ Amazon SNS khi CloudWatch Alarm kích hoạt](images/sns-alarm-email-alert.png)
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "CloudWatch Logs, Metrics, Alarms & Troubleshooting"
+title: "CloudWatch Logs, Metrics, Alarms & Troubleshooting (Module 1)"
 date: 2026-12-10
 weight: 5
 chapter: false
@@ -26,7 +26,11 @@ aws ses get-send-statistics --region ap-southeast-1
 
 ---
 
-## 2. CloudWatch Alarms & Amazon SNS Alerting
+## 2. SQS FIFO Metrics, CloudWatch Alarms & SNS Alert Verification
+
+Alongside CloudWatch Logs, the **Amazon SQS Monitoring** dashboard tracks live message throughput on the primary queue `travelshare-vnpay-payments-production.fifo`:
+
+![CloudWatch metrics for the VNPay SQS FIFO payment queue](images/cloudwatch-sqs-metrics.png)
 
 CloudFormation provisions **3 CloudWatch Alarms** routing incident alerts to Admin email via **Amazon SNS (AdminAlertTopic)**:
 
@@ -37,6 +41,20 @@ CloudFormation provisions **3 CloudWatch Alarms** routing incident alerts to Adm
 | **`travelshare-bedrock-high-latency-production`** | Custom Metric (`BedrockInvokeLatencyMs`) | > 5000 ms (5 min) | Monitors cross-region Bedrock inference latency to tune timeouts or trigger fallbacks. |
 
 ![CloudWatch Alarms Console showing all 3 alarms in OK state](images/cloudwatch-alarms-ok.png)
+
+### End-to-End DLQ Alarm Trigger & SNS Email Alert Verification
+
+To validate alerting end-to-end, a test failure message was injected into the **Dead-Letter Queue (DLQ)**. As soon as `ApproximateNumberOfMessagesVisible` exceeded 0:
+
+![ApproximateNumberOfMessagesVisible metric breaching threshold on CloudWatch Alarm](images/cloudwatch-alarm-metric-graph.png)
+
+The alarm `travelshare-vnpay-dlq-not-empty-production` transitioned from OK to In alarm state and invoked **AdminAlertTopic**:
+
+![CloudWatch Alarm switching to In alarm state when DLQ receives a message](images/cloudwatch-dlq-alarm-triggered.png)
+
+Amazon SNS immediately delivered an incident notification email to the administrator inbox with the alarm details, threshold breach reason, and UTC timestamp:
+
+![AWS Notification alert email delivered by Amazon SNS when the CloudWatch Alarm triggered](images/sns-alarm-email-alert.png)
 
 ---
 
