@@ -10,7 +10,7 @@ This workshop provides a step-by-step guide to deploying **TravelShare** (**Node
 
 ### 1. Local-First Engineering ("Code Once, Switch Anywhere")
 * All AWS SDK calls in the backend are encapsulated under `backend/src/aws/` behind an environment guard (`USE_AWS_MOCK` / `isAWSEnabled`).
-* Locally (`USE_AWS_MOCK=true`), each service returns schema-compliant mock data so all **42/42 automated tests** run at zero cloud cost.
+* Locally (`USE_AWS_MOCK=true`), each service returns schema-compliant mock data so the entire **automated test suite** runs at zero cloud cost.
 * On AWS (`USE_AWS_MOCK=false`), the exact same codebase switches automatically to live AWS SDK calls authenticated via **IAM Task Role (STS)**.
 
 ### 2. Hybrid IaC + AWS Console Governance

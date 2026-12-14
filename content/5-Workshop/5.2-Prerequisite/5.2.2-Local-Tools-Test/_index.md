@@ -45,4 +45,4 @@ Run the backend test suite in `USE_AWS_MOCK=true` mode to validate all AWS wrapp
 npm --prefix backend test
 ```
 
-Expected output: **42/42 tests pass** with zero regressions.
+Expected output: **all automated tests pass** with zero regressions.

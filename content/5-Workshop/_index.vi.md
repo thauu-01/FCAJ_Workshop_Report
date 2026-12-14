@@ -31,11 +31,11 @@ Workshop kết hợp mô hình **Hybrid Infrastructure as Code (AWS CloudFormati
    * [5.5.2. Cập nhật ECS Task Definition & Khởi chạy Service](5.5-Deploy-ECS-Frontend/5.5.2-ECS-Task-Service/)
    * [5.5.3. Build React SPA, Sync S3 & Xóa Cache CloudFront](5.5-Deploy-ECS-Frontend/5.5.3-Frontend-S3-CloudFront/)
 6. **[5.6. Kiểm thử, Giám sát & Minh chứng Thực tế](5.6-Testing-Validation/)**
-   * [5.6.1. Kiểm thử Module 1 - S3 Direct Upload, Lambda Sharp & Rekognition](5.6-Testing-Validation/5.6.1-Media-Pipeline-Test/)
-   * [5.6.2. Kiểm thử Module 2 - Amazon Bedrock & Knowledge Base RAG](5.6-Testing-Validation/5.6.2-Bedrock-RAG-Test/)
-   * [5.6.3. Kiểm thử Module 3 & 5 - Location Routes v2 & Review AI](5.6-Testing-Validation/5.6.3-Location-Review-Test/)
-   * [5.6.4. Kiểm thử Module 4 - Thanh toán VNPay SQS FIFO & Amazon SES](5.6-Testing-Validation/5.6.4-Payment-SES-Test/)
-   * [5.6.5. Giám sát Logs, Metrics, CloudWatch Alarms & Troubleshooting](5.6-Testing-Validation/5.6.5-CloudWatch-Monitoring/)
+   * [5.6.1. Kiểm thử Module 2 - S3 Direct Upload, Lambda Sharp & Rekognition](5.6-Testing-Validation/5.6.1-Media-Pipeline-Test/)
+   * [5.6.2. Kiểm thử Module 3 - Amazon Bedrock & Knowledge Base RAG](5.6-Testing-Validation/5.6.2-Bedrock-RAG-Test/)
+   * [5.6.3. Kiểm thử Module 4 & 6 - Location Routes v2 & Review AI](5.6-Testing-Validation/5.6.3-Location-Review-Test/)
+   * [5.6.4. Kiểm thử Module 5 - Thanh toán VNPay SQS FIFO & Amazon SES](5.6-Testing-Validation/5.6.4-Payment-SES-Test/)
+   * [5.6.5. Giám sát Logs, Metrics, CloudWatch Alarms & Troubleshooting (Module 1)](5.6-Testing-Validation/5.6.5-CloudWatch-Monitoring/)
 7. **[5.7. Dọn dẹp Tài nguyên (Clean-up)](5.7-Cleanup/)**
    * [5.7.1. Tạm dừng nhanh ngoài giờ Demo (ECS DesiredCount = 0)](5.7-Cleanup/5.7.1-Pause-ECS/)
    * [5.7.2. Xóa toàn bộ Tài nguyên sau Nghiệm thu (Full Teardown)](5.7-Cleanup/5.7.2-Full-Teardown/)

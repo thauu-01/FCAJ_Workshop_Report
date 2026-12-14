@@ -45,4 +45,4 @@ Chạy bộ test tự động ở chế độ `USE_AWS_MOCK=true` để xác nh�
 npm --prefix backend test
 ```
 
-Kết quả kỳ vọng: **42/42 test cases pass** hoàn toàn.
+Kết quả kỳ vọng: **toàn bộ test cases đều pass** hoàn toàn.

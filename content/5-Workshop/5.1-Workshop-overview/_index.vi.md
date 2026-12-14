@@ -10,7 +10,7 @@ Workshop này hướng dẫn từng bước triển khai **TravelShare** từ m�
 
 ### 1. Phương pháp phát triển Local-First ("Code Once, Switch Anywhere")
 * Toàn bộ lời gọi AWS SDK ở backend được đóng gói trong thư mục `backend/src/aws/` với biến kiểm soát môi trường (`USE_AWS_MOCK` / `isAWSEnabled`).
-* Khi chạy cục bộ trên máy cá nhân (`USE_AWS_MOCK=true`), hệ thống tự động dùng **Mock/Fallback** trả dữ liệu chuẩn cấu trúc để phát triển và chạy toàn bộ **42/42 automated tests** mà không tốn chi phí AWS.
+* Khi chạy cục bộ trên máy cá nhân (`USE_AWS_MOCK=true`), hệ thống tự động dùng **Mock/Fallback** trả dữ liệu chuẩn cấu trúc để phát triển và chạy toàn bộ **bộ kiểm thử tự động (automated tests)** mà không tốn chi phí AWS.
 * Khi triển khai lên AWS (`USE_AWS_MOCK=false`), ứng dụng tự động kích hoạt AWS SDK thật qua **IAM Task Role (STS)** mà không cần sửa code nghiệp vụ.
 
 ### 2. Nguyên tắc phối hợp Hybrid IaC + AWS Console
