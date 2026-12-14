@@ -10,10 +10,10 @@ pre: " <b> 5.2.2. </b> "
 
 | Công cụ | Phiên bản | Vai trò |
 | :--- | :--- | :--- |
-| **Node.js & npm** | `20.x`+ | Cài đặt package, chạy unit/integration tests và build React 19 SPA. |
-| **Docker Desktop** | Mới nhất (Engine running) | Build Backend image push lên ECR và đóng gói binary Linux cho Lambda (`sharp`). |
-| **AWS CLI v2** | `2.x` | Đăng nhập ECR, sync Frontend S3, xóa cache CloudFront và xem CloudWatch Logs. |
-| **Git** | `2.x` | Quản lý mã nguồn và template CloudFormation (`aws/cloudformation/travelshare-phase1-base-infra.yml`). |
+| **Node.js & npm** | 20.x+ | Cài đặt package, chạy unit/integration tests và build React 19 SPA. |
+| **Docker Desktop** | Mới nhất (Engine running) | Build Backend image push lên ECR và đóng gói binary Linux cho Lambda (sharp). |
+| **AWS CLI v2** | 2.x | Đăng nhập ECR, sync Frontend S3, xóa cache CloudFront và xem CloudWatch Logs. |
+| **Git** | 2.x | Quản lý mã nguồn và template CloudFormation (`aws/cloudformation/travelshare-phase1-base-infra.yml`). |
 
 ---
 

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.4. </b> "
 ---
 
-This module covers enabling **Amazon Bedrock (Claude Haiku 4.5)**, indexing Vietnam travel guides in **Bedrock Knowledge Base (Amazon S3 Vectors)**, and packaging both Linux-compatible **AWS Lambda** functions (`imageProcessor` and `paymentWorker`).
+This module covers enabling **Amazon Bedrock (Claude Haiku 4.5)**, indexing Vietnam travel guides in **Bedrock Knowledge Base (Amazon S3 Vectors)**, and packaging both Linux-compatible **AWS Lambda** functions (imageProcessor and paymentWorker).
 
 #### Step-by-step Sub-sections:
 1. [5.4.1. Amazon Bedrock Access & Knowledge Base (S3 Vectors)](5.4.1-Bedrock-KnowledgeBase/)

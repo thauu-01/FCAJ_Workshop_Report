@@ -8,9 +8,9 @@ pre: " <b> 5.6. </b> "
 
 ## Minh chứng Sản phẩm Chạy Thực tế (Live Demo)
 
-* **Website chạy trực tiếp (HTTPS / CloudFront + ACM):** [https://www.travelshare-vn.cloud-ip.cc](https://www.travelshare-vn.cloud-ip.cc) *(lưu ý: hạ tầng ECS/NAT có thể tạm dừng `DesiredCount = 0` ngoài giờ demo để tối ưu chi phí)*
-* **API Health Check:** `https://www.travelshare-vn.cloud-ip.cc/api/health` -> trả về `HTTP 200 OK` qua `server: cloudfront`.
-* **Video Demo:** Toàn bộ quá trình triển khai và kiểm thử end-to-end 6 module đã được quay video kiểm chứng thực tế (`2026-12-07` & `2026-12-08`).
+* **Website chạy trực tiếp (HTTPS / CloudFront + ACM):** [https://www.travelshare-vn.cloud-ip.cc](https://www.travelshare-vn.cloud-ip.cc) *(lưu ý: hạ tầng ECS/NAT có thể tạm dừng DesiredCount = 0 ngoài giờ demo để tối ưu chi phí)*
+* **API Health Check:** `https://www.travelshare-vn.cloud-ip.cc/api/health` -> trả về HTTP 200 OK qua `server: cloudfront`.
+* **Video Demo:** Toàn bộ quá trình triển khai và kiểm thử end-to-end 6 module đã được quay video kiểm chứng thực tế (2026-12-07 & 2026-12-08).
 
 ---
 

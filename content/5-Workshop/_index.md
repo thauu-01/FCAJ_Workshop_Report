@@ -10,9 +10,9 @@ pre: " <b> 5. </b> "
 
 #### Workshop Overview
 
-In this technical workshop, I demonstrate the end-to-end migration and deployment of **TravelShare** (a travel social networking platform with AI itinerary planning and VNPay online payments) onto **AWS Cloud** in **`ap-southeast-1` (Singapore)** combined with global edge services (**Amazon CloudFront**, **`us-east-1` ACM**, **Route 53 / ClouDNS**).
+In this technical workshop, I demonstrate the end-to-end migration and deployment of **TravelShare** (a travel social networking platform with AI itinerary planning and VNPay online payments) onto **AWS Cloud** in **ap-southeast-1 (Singapore)** combined with global edge services (**Amazon CloudFront**, **us-east-1 ACM**, **Route 53 / ClouDNS**).
 
-The guide uses a **Hybrid Infrastructure as Code (AWS CloudFormation + AWS Management Console)** workflow alongside a **Local-First ("Code Once, Switch Anywhere")** methodology, structured into **7 main modules and 17 detailed sub-sections**:
+The guide uses a **Hybrid Infrastructure as Code (AWS CloudFormation + AWS Management Console)** workflow alongside a **Local-First ("Code Once, Switch Anywhere")** methodology:
 
 1. **[5.1. Workshop Overview](5.1-Workshop-overview/)**
    * [5.1.1. Detailed Architecture & End-to-End Data Flows](5.1-Workshop-overview/5.1.1-Architecture-DataFlow/)
@@ -20,7 +20,7 @@ The guide uses a **Hybrid Infrastructure as Code (AWS CloudFormation + AWS Manag
    * [5.2.1. Accounts, IAM Permissions & MongoDB Atlas](5.2-Prerequisite/5.2.1-Accounts-Permissions/)
    * [5.2.2. Local Tooling & Local-First Verification](5.2-Prerequisite/5.2.2-Local-Tools-Test/)
 3. **[5.3. Base Infrastructure, HTTPS Domain & SES](5.3-Base-Infrastructure/)**
-   * [5.3.1. Domain DNS (Route 53 / ClouDNS) & ACM SSL (`us-east-1`)](5.3-Base-Infrastructure/5.3.1-Domain-ACM-SSL/)
+   * [5.3.1. Domain DNS (Route 53 / ClouDNS) & ACM SSL (us-east-1)](5.3-Base-Infrastructure/5.3.1-Domain-ACM-SSL/)
    * [5.3.2. CloudFormation Core Deployment & CloudFront Setup](5.3-Base-Infrastructure/5.3.2-CloudFormation-Core/)
    * [5.3.3. Secrets Manager, SNS Alerts & Amazon SES Verification](5.3-Base-Infrastructure/5.3.3-Secrets-SNS-SES/)
 4. **[5.4. Bedrock RAG & AWS Lambda Packaging](5.4-AI-RAG-Lambda/)**

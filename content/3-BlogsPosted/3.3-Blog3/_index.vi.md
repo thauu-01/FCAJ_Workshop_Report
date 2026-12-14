@@ -22,7 +22,7 @@ Bộ ba dịch vụ kinh điển: **Amazon API Gateway + AWS Lambda + Amazon Dyn
 
 Hệ thống được thiết kế hoàn toàn trên các dịch vụ được AWS quản lý toàn diện (Fully Managed Services):
 
-* **Amazon API Gateway (HTTP API):** Cổng giao tiếp phân tán an toàn đón nhận toàn bộ request HTTP/HTTPS từ client (trình duyệt, ứng dụng di động, lệnh `curl`). API Gateway đảm nhận việc kiểm soát lưu lượng (rate limiting), định tuyến request theo HTTP Method/Path và tích hợp trực tiếp với hàm xử lý backend.
+* **Amazon API Gateway (HTTP API):** Cổng giao tiếp phân tán an toàn đón nhận toàn bộ request HTTP/HTTPS từ client (trình duyệt, ứng dụng di động, lệnh curl). API Gateway đảm nhận việc kiểm soát lưu lượng (rate limiting), định tuyến request theo HTTP Method/Path và tích hợp trực tiếp với hàm xử lý backend.
 * **AWS Lambda (CRUD Handler):** Dịch vụ tính toán phi máy chủ kích hoạt theo sự kiện (Event-driven Compute). Lambda chỉ khởi động và thực thi mã nguồn khi có request chuyển từ API Gateway tới, tự động nhân bản theo số lượng request đồng thời và tắt hoàn toàn khi xử lý xong, giúp tiết kiệm chi phí tối đa.
 * **Amazon DynamoDB (Items Table):** Cơ sở dữ liệu NoSQL dạng Key-Value và Document được quản lý hoàn toàn, mang lại tốc độ phản hồi cực nhanh dưới 10 mili-giây (single-digit millisecond latency) ở mọi quy mô truy cập.
 * **AWS IAM (Execution Role):** Quản lý định danh và cấp quyền bảo mật tạm thời cho Lambda Function. Nhờ IAM Execution Role, mã nguồn trong Lambda có thể đọc/ghi dữ liệu vào DynamoDB và đẩy log lên CloudWatch một cách an toàn mà **tuyệt đối không cần lưu trữ cứng Access Key/Secret Key trong code**.
@@ -38,13 +38,13 @@ Dưới đây là sơ đồ kiến trúc tổng thể của hệ thống Serverl
 
 ### Luồng xử lý một Request (Request Lifecycle):
 
-1. **Bước 1 - Tiếp nhận truy vấn (`HTTPS Request`):**
+1. **Bước 1 - Tiếp nhận truy vấn (HTTPS Request):**
    Client (Ứng dụng React, Web Frontend hoặc công cụ Postman) gửi HTTPS request đến Invoke URL được cung cấp bởi **Amazon API Gateway**.
-2. **Bước 2 - Định tuyến thông minh (`Route to Lambda integration`):**
-   API Gateway phân tích cú pháp HTTP Method (`GET`, `PUT`, `DELETE`) và URL Path (`/items`, `/items/{id}`), sau đó đóng gói ngữ cảnh sự kiện (Payload Format 2.0) và kích hoạt hàm **AWS Lambda** thông qua cơ chế Lambda Proxy Integration.
-3. **Bước 3 - Xử lý nghiệp vụ & Truy vấn NoSQL (`Read/Write items via AWS SDK`):**
+2. **Bước 2 - Định tuyến thông minh (Route to Lambda integration):**
+   API Gateway phân tích cú pháp HTTP Method (GET, PUT, DELETE) và URL Path (`/items`, `/items/{id}`), sau đó đóng gói ngữ cảnh sự kiện (Payload Format 2.0) và kích hoạt hàm **AWS Lambda** thông qua cơ chế Lambda Proxy Integration.
+3. **Bước 3 - Xử lý nghiệp vụ & Truy vấn NoSQL (Read/Write items via AWS SDK):**
    Lambda Function tiếp nhận đối tượng `event`, trích xuất thông tin Path Parameters (`id`) hoặc Request Body (dữ liệu JSON), sau đó sử dụng **AWS SDK for JavaScript v3** để thực hiện thao tác tương ứng trên bảng **Amazon DynamoDB** (`http-crud-tutorial-items`).
-4. **Bước 4 - Ghi nhận nhật ký giám sát (`Write logs`):**
+4. **Bước 4 - Ghi nhận nhật ký giám sát (Write logs):**
    Trong suốt vòng đời thực thi, Lambda tự động gửi các luồng log (thời gian khởi động, log ứng dụng `console.log`, dung lượng RAM tiêu thụ) về **CloudWatch Logs**.
 5. **Bước 5 - Phản hồi kết quả cho Client:**
    Lambda đóng gói dữ liệu kết quả thành một đối tượng HTTP Response chuẩn (gồm `statusCode: 200`, `headers: {"Content-Type": "application/json"}`, và `body`), gửi ngược lại API Gateway để chuyển tiếp về cho người dùng.
@@ -57,8 +57,8 @@ Dưới đây là sơ đồ kiến trúc tổng thể của hệ thống Serverl
 
 ### 3.1. Thiết kế cơ sở dữ liệu với Amazon DynamoDB
 * **Tên bảng:** `http-crud-tutorial-items`.
-* **Khóa chính (Partition Key):** `id` (Kiểu dữ liệu `String`) dùng để định danh duy nhất cho từng bản ghi.
-* **Chế độ tính cước (Capacity Mode):** Khuyến nghị chọn **On-Demand (`PAY_PER_REQUEST`)**. Với chế độ này, bạn không cần phải ước lượng trước thông lượng đọc/ghi (RCU/WCU). DynamoDB sẽ tự động co giãn theo tải thực tế và chỉ tính tiền khi có request phát sinh, rất phù hợp cho giai đoạn phát triển và hệ thống có lượng truy cập biến động.
+* **Khóa chính (Partition Key):** `id` (Kiểu dữ liệu String) dùng để định danh duy nhất cho từng bản ghi.
+* **Chế độ tính cước (Capacity Mode):** Khuyến nghị chọn **On-Demand (PAY_PER_REQUEST)**. Với chế độ này, bạn không cần phải ước lượng trước thông lượng đọc/ghi (RCU/WCU). DynamoDB sẽ tự động co giãn theo tải thực tế và chỉ tính tiền khi có request phát sinh, rất phù hợp cho giai đoạn phát triển và hệ thống có lượng truy cập biến động.
 
 ---
 
@@ -210,19 +210,19 @@ Amazon API Gateway cung cấp 2 loại RESTful API chính. Việc lựa chọn �
 
 ## 5. Những kinh nghiệm thực chiến & Best Practices khi triển khai
 
-1. **Cảnh giác với thao tác `Scan` trong DynamoDB:**
-   Thao tác `Scan` sẽ duyệt qua toàn bộ bảng dữ liệu để lọc kết quả. Khi dữ liệu phình to lên hàng triệu dòng, `Scan` sẽ gây chậm chạp nghiêm trọng, đốt cháy hạn mức đọc (RCU) và phát sinh chi phí lớn. Trong thực tế, luôn ưu tiên sử dụng `Query` dựa trên **Partition Key**, **Sort Key** hoặc tạo thêm **Global Secondary Indexes (GSI)** để truy vấn chính xác.
+1. **Cảnh giác với thao tác Scan trong DynamoDB:**
+   Thao tác Scan sẽ duyệt qua toàn bộ bảng dữ liệu để lọc kết quả. Khi dữ liệu phình to lên hàng triệu dòng, Scan sẽ gây chậm chạp nghiêm trọng, đốt cháy hạn mức đọc (RCU) và phát sinh chi phí lớn. Trong thực tế, luôn ưu tiên sử dụng Query dựa trên **Partition Key**, **Sort Key** hoặc tạo thêm **Global Secondary Indexes (GSI)** để truy vấn chính xác.
 2. **Kích hoạt CORS (Cross-Origin Resource Sharing):**
-   Khi xây dựng frontend (React/Vue) chạy trên domain khác gọi đến API Gateway, bạn phải kích hoạt CORS trong cài đặt của API Gateway, cho phép các Headers (`Content-Type`, `Authorization`) và Methods (`GET`, `PUT`, `DELETE`, `OPTIONS`) hợp lệ.
+   Khi xây dựng frontend (React/Vue) chạy trên domain khác gọi đến API Gateway, bạn phải kích hoạt CORS trong cài đặt của API Gateway, cho phép các Headers (`Content-Type`, `Authorization`) và Methods (GET, PUT, DELETE, OPTIONS) hợp lệ.
 3. **Giảm thiểu độ trễ khởi động nguội (Cold Start):**
    Để Lambda phản hồi nhanh nhất:
-   - Sử dụng **AWS SDK v3** và chỉ `import` đúng các sub-modules cần thiết (`@aws-sdk/client-dynamodb`) thay vì toàn bộ SDK khổng lồ.
+   - Sử dụng **AWS SDK v3** và chỉ import đúng các sub-modules cần thiết (`@aws-sdk/client-dynamodb`) thay vì toàn bộ SDK khổng lồ.
    - Khởi tạo kết nối DynamoDB client **bên ngoài hàm `handler`** để tái sử dụng kết nối (Connection Reuse) qua các lần gọi tiếp theo.
 4. **Kiểm tra dữ liệu đầu vào & Chuẩn hóa mã lỗi HTTP:**
    Luôn bọc logic xử lý trong khối `try...catch` và trả về mã lỗi chuẩn RESTful:
-   - `400 Bad Request`: Thiếu trường dữ liệu bắt buộc hoặc JSON không hợp lệ.
-   - `404 Not Found`: Khi tìm kiếm một `id` không tồn tại.
-   - `500 Internal Server Error`: Lỗi hạ tầng hoặc lỗi kết nối cơ sở dữ liệu.
+   - 400 Bad Request: Thiếu trường dữ liệu bắt buộc hoặc JSON không hợp lệ.
+   - 404 Not Found: Khi tìm kiếm một `id` không tồn tại.
+   - 500 Internal Server Error: Lỗi hạ tầng hoặc lỗi kết nối cơ sở dữ liệu.
 5. **Tự động hóa với Infrastructure as Code (IaC):**
    Khi dự án phát triển lớn hơn, hãy chuyển sang định nghĩa hạ tầng bằng mã nguồn thông qua **AWS SAM (Serverless Application Model)** hoặc **AWS CDK** để dễ dàng nhân bản môi trường Dev, Staging và Production.
 
@@ -253,5 +253,5 @@ Mô hình kết hợp **API Gateway + AWS Lambda + DynamoDB** là biểu tượn
 * [AWS Documentation - Choosing between HTTP APIs and REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html)
 * [AWS Serverless Multi-Tier Architectures with Amazon API Gateway and AWS Lambda](https://docs.aws.amazon.com/whitepapers/latest/serverless-multi-tier-architectures-api-gateway-lambda/)
 
-**Hashtags:** `#AWS` `#AWSLambda` `#APIGateway` `#DynamoDB` `#Serverless` `#CloudComputing` `#awsstudygroup` `#FCAJ`
+**Hashtags:** #AWS #AWSLambda #APIGateway #DynamoDB #Serverless #CloudComputing #awsstudygroup #FCAJ
 

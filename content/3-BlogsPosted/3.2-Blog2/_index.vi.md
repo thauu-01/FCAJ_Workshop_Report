@@ -26,7 +26,7 @@ Trên nền tảng AWS, sự kết hợp giữa **Amazon ECS (Elastic Container 
 * **Amazon ECS (Elastic Container Service):** Nền tảng điều phối container (Container Orchestration) độc quyền của AWS. ECS quản lý cụm thông qua 3 khái niệm cốt lõi:
   * **Task Definition:** Bản thiết kế (blueprint) mô tả chi tiết cách container chạy: image từ ECR, mức phân bổ vCPU/RAM, cổng mạng (port), biến môi trường và quyền IAM.
   * **Task:** Một phiên bản thực thi cụ thể đang chạy (tương đương với một container instance) được sinh ra từ Task Definition.
-  * **Service:** Thành phần giám sát và duy trì số lượng Task mong muốn (`Desired Count`), tự động gắn Task vào Load Balancer và thực hiện triển khai cập nhật phiên bản mới.
+  * **Service:** Thành phần giám sát và duy trì số lượng Task mong muốn (Desired Count), tự động gắn Task vào Load Balancer và thực hiện triển khai cập nhật phiên bản mới.
 * **AWS Fargate:** Công nghệ tính toán Serverless dành cho container. Fargate cấp phát tài nguyên tức thì theo đúng dung lượng vCPU và Memory mà Task yêu cầu mà không cần quản trị máy chủ EC2 bên dưới.
 * **Application Load Balancer (ALB):** Bộ cân bằng tải tầng ứng dụng (Layer 7), đóng vai trò là cổng đón tiếp lưu lượng HTTPS từ người dùng bên ngoài Internet và phân phối thông minh đến các Fargate Task đang khỏe mạnh.
 * **Amazon CloudWatch:** Thu thập tập trung toàn bộ nhật ký ứng dụng (CloudWatch Logs) và số liệu vận hành (Container Insights) như mức sử dụng CPU, RAM, Network I/O.
@@ -44,13 +44,13 @@ Dưới đây là mô hình kiến trúc chuẩn được thiết kế theo các
 
 1. **Bước 0 - Đóng gói & Phát hành Image (`docker push`):**
    Developer thực hiện build mã nguồn ứng dụng thành Docker Image, gắn tag phiên bản và xác thực đẩy (push) lên kho lưu trữ **Amazon ECR**.
-2. **Bước 1 - Tiếp nhận truy cập (`HTTPS Request`):**
+2. **Bước 1 - Tiếp nhận truy cập (HTTPS Request):**
    Người dùng truy cập ứng dụng qua trình duyệt web. Request được mã hóa bảo mật gửi đến **Application Load Balancer (ALB)** đặt tại **Public Subnets** trải rộng trên 2 Availability Zones (AZs) khác nhau để đảm bảo tính sẵn sàng cao (High Availability).
-3. **Bước 2 - Phân phối lưu lượng đến các Target IP (`Forward to targets`):**
-   ALB kiểm tra điều kiện sức khỏe (Health Check) và định tuyến request an toàn đến địa chỉ IP riêng của các **Fargate Task** đang chạy trong **Private Subnets**. Cụm ECS Service được thiết lập `Desired Count = 2`, phân bổ đều Task A tại AZ-1 và Task B tại AZ-2.
-4. **Bước 3 - Khởi chạy và tải Image (`Pull Image`):**
+3. **Bước 2 - Phân phối lưu lượng đến các Target IP (Forward to targets):**
+   ALB kiểm tra điều kiện sức khỏe (Health Check) và định tuyến request an toàn đến địa chỉ IP riêng của các **Fargate Task** đang chạy trong **Private Subnets**. Cụm ECS Service được thiết lập Desired Count = 2, phân bổ đều Task A tại AZ-1 và Task B tại AZ-2.
+4. **Bước 3 - Khởi chạy và tải Image (Pull Image):**
    Khi Fargate Task khởi tạo, hạ tầng Fargate sử dụng **Task Execution Role** để xác thực với ECR và kéo Docker Image về qua đường truyền nội bộ (thông qua NAT Gateway hoặc VPC Endpoints kết hợp AWS PrivateLink).
-5. **Bước 4 - Truyền tải nhật ký giám sát (`Stream logs`):**
+5. **Bước 4 - Truyền tải nhật ký giám sát (Stream logs):**
    Toàn bộ luồng dữ liệu log (standard output/standard error) từ container được đẩy trực tiếp về nhóm nhật ký **CloudWatch Logs** (`/ecs/my-web-app`) theo thời gian thực để phục vụ kiểm tra và gỡ lỗi.
 
 ---
@@ -70,12 +70,12 @@ Một trong những nhầm lẫn phổ biến nhất khi mới tiếp cận Amaz
 
 ---
 
-### 3.2. Cấu hình mạng `awsvpc` và bảo mật nhiều lớp (Defense-in-Depth)
-* **Chế độ mạng `awsvpc` là bắt buộc trên Fargate:** Mỗi Fargate Task khi khởi chạy sẽ được gắn một Card mạng ảo riêng (**Elastic Network Interface - ENI**) cùng một địa chỉ Private IP cục bộ bên trong dải IP của VPC.
-* **Cấu hình Target Group của ALB:** Vì mỗi Task có IP riêng, Target Group liên kết với ALB bắt buộc phải cấu hình `Target type = IP` (thay vì `Instance` như mô hình EC2 truyền thống).
+### 3.2. Cấu hình mạng awsvpc và bảo mật nhiều lớp (Defense-in-Depth)
+* **Chế độ mạng awsvpc là bắt buộc trên Fargate:** Mỗi Fargate Task khi khởi chạy sẽ được gắn một Card mạng ảo riêng (**Elastic Network Interface - ENI**) cùng một địa chỉ Private IP cục bộ bên trong dải IP của VPC.
+* **Cấu hình Target Group của ALB:** Vì mỗi Task có IP riêng, Target Group liên kết với ALB bắt buộc phải cấu hình Target type = IP (thay vì Instance như mô hình EC2 truyền thống).
 * **Kiểm soát dòng chảy Security Group (Security Group Chaining):**
-  * **ALB Security Group:** Mở cổng `80/443` đón nhận traffic từ toàn bộ Internet (`0.0.0.0/0`).
-  * **Fargate Task Security Group:** Đặt trong Private Subnet và **tuyệt đối không mở cổng trực tiếp ra Internet**. Cấu hình Inbound Rule chỉ cho phép duy nhất traffic từ `ALB Security Group` đi vào trên cổng của ứng dụng (ví dụ: port 3000, 8080).
+  * **ALB Security Group:** Mở cổng 80/443 đón nhận traffic từ toàn bộ Internet (`0.0.0.0/0`).
+  * **Fargate Task Security Group:** Đặt trong Private Subnet và **tuyệt đối không mở cổng trực tiếp ra Internet**. Cấu hình Inbound Rule chỉ cho phép duy nhất traffic từ ALB Security Group đi vào trên cổng của ứng dụng (ví dụ: port 3000, 8080).
 * **Kết nối ra ngoài từ Private Subnet:** Để Task có thể kết nối với ECR kéo image và CloudWatch đẩy log, Private Subnet cần có đường ra Internet thông qua **NAT Gateway**, hoặc tối ưu hơn là thiết lập các **VPC Endpoints (AWS PrivateLink)** để lưu lượng đi hoàn toàn trong mạng nội bộ AWS.
 
 ---
@@ -84,7 +84,7 @@ Một trong những nhầm lẫn phổ biến nhất khi mới tiếp cận Amaz
 Amazon ECS tích hợp sẵn chiến lược **Rolling Update** kết hợp cùng cơ chế kiểm tra sức khỏe của ALB:
 1. Khi có bản build mới, ECS khởi chạy các Fargate Task thuộc phiên bản mới song song với các Task cũ.
 2. ALB tiến hành gọi liên tục vào endpoint Health Check (ví dụ: `/health`) của Task mới.
-3. Chỉ khi Task mới vượt qua kiểm tra và chuyển sang trạng thái `healthy`, ALB mới bắt đầu phân bổ lưu lượng sang Task mới.
+3. Chỉ khi Task mới vượt qua kiểm tra và chuyển sang trạng thái healthy, ALB mới bắt đầu phân bổ lưu lượng sang Task mới.
 4. Sau đó, ALB thực hiện quy trình **Deregistration Delay (Connection Draining)** để hoàn tất các request đang xử lý dở dang trên Task cũ rồi mới an toàn hạ dừng Task cũ.
 5. **Deployment Circuit Breaker:** Khi bật tính năng này, nếu các Task phiên bản mới liên tục bị lỗi khởi động (crash loop), ECS sẽ tự động hủy đợt deploy và kích hoạt **Rollback** quay về phiên bản ổn định gần nhất mà không làm sập hệ thống.
 
@@ -119,5 +119,5 @@ Mô hình triển khai container với **Amazon ECS và AWS Fargate** mang lại
 * [AWS Documentation - Getting Started with Amazon ECS using AWS Fargate](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/getting-started-fargate.html)
 * [AWS Documentation - Amazon ECS Task Networking for Fargate](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-networking.html)
 
-**Hashtags:** `#AWS` `#AmazonECS` `#AWSFargate` `#Docker` `#AmazonECR` `#CloudComputing` `#DevOps` `#awsstudygroup` `#FCAJ`
+**Hashtags:** #AWS #AmazonECS #AWSFargate #Docker #AmazonECR #CloudComputing #DevOps #awsstudygroup #FCAJ
 

@@ -30,7 +30,7 @@ pre: " <b> 1.9. </b> "
 ### Core Hands-on Lab & Practice:
 
 #### Building an Automated End-to-End CI/CD Pipeline with AWS CodePipeline & CodeBuild
-In this technical implementation, I constructed an end-to-end continuous delivery pipeline powered by AWS CodePipeline. Upon detecting Git commits to `main`, CodePipeline retrieved the source revision and forwarded the workspace to AWS CodeBuild. CodeBuild executed automated unit tests, compiled application assets, built a multi-stage Docker image tagged with the commit SHA, and pushed it to Amazon ECR. The pipeline concluded by triggering an ECS rolling deployment cutover without downtime.
+In this technical implementation, I constructed an end-to-end continuous delivery pipeline powered by AWS CodePipeline. Upon detecting Git commits to main, CodePipeline retrieved the source revision and forwarded the workspace to AWS CodeBuild. CodeBuild executed automated unit tests, compiled application assets, built a multi-stage Docker image tagged with the commit SHA, and pushed it to Amazon ECR. The pipeline concluded by triggering an ECS rolling deployment cutover without downtime.
 
 ---
 

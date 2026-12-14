@@ -43,17 +43,17 @@ Compile the frontend source code into production-ready static assets:
 # Standard build command for Vite or Create React App
 npm run build
 ```
-Depending on the bundler, static output files are generated in either `dist/` (Vite) or `build/` (Create React App). Ensure that `index.html` resides at the top level of the build directory.
+Depending on the bundler, static output files are generated in either dist/ (Vite) or build/ (Create React App). Ensure that `index.html` resides at the top level of the build directory.
 
 ### Step 2: Create S3 Bucket and Upload Static Assets
 1. Open the **AWS Management Console** and navigate to **Amazon S3**.
-2. Click **Create bucket**, specify a globally unique bucket name, and select the target AWS Region (e.g., `ap-southeast-1` - Singapore).
-3. Once created, open the bucket, click **Upload**, and upload the entire contents of your build directory (`dist/` or `build/`). Verify that `index.html` is located directly at the root of the bucket.
+2. Click **Create bucket**, specify a globally unique bucket name, and select the target AWS Region (e.g., ap-southeast-1 - Singapore).
+3. Once created, open the bucket, click **Upload**, and upload the entire contents of your build directory (dist/ or build/). Verify that `index.html` is located directly at the root of the bucket.
 
 ### Step 3: Enable Static Website Hosting
 1. Go to the bucket's **Properties** tab $\rightarrow$ scroll to **Static website hosting** $\rightarrow$ click **Edit**.
 2. Select **Enable** and configure:
-   * **Hosting type:** `Host a static website`.
+   * **Hosting type:** Host a static website.
    * **Index document:** `index.html`.
    * **Error document:** `index.html` (acts as a basic fallback for client-side routing).
 3. Click **Save changes**.
@@ -104,7 +104,7 @@ This architecture aligns strictly with the AWS Well-Architected Framework: **The
 ![Architecture: S3 Private Bucket with CloudFront and OAC](images/blog1.jpg)
 
 ### Key Architectural Advantages:
-* 🔒 **Zero Public Exposure:** S3 **Block All Public Access** remains active. Direct requests to S3 object URLs return an immediate `403 Access Denied`.
+* 🔒 **Zero Public Exposure:** S3 **Block All Public Access** remains active. Direct requests to S3 object URLs return an immediate 403 Access Denied.
 * ⚡ **Global Edge Acceleration:** Traffic is terminated at the nearest CloudFront Edge Location, serving cached content with sub-20ms latency.
 * 🛡️ **Free Managed SSL/TLS:** Enforces modern HTTPS via AWS Certificate Manager (ACM) with seamless support for custom domain names via Amazon Route 53.
 * 🛡️ **DDoS Mitigation:** Native integration with AWS Shield Standard at Layer 3/4 and optional AWS WAF inspection at Layer 7.
@@ -118,7 +118,7 @@ This architecture aligns strictly with the AWS Well-Architected Framework: **The
 2. **Critical:** Keep **Block all public access = ON** (AWS default).
 3. **Do not** add public bucket policies (`Principal: "*"`).
 4. **Do not** enable S3 Static Website Hosting.
-5. Upload all compiled assets from the `dist/` directory to the root of the bucket.
+5. Upload all compiled assets from the dist/ directory to the root of the bucket.
 
 #### Step 2: Create CloudFront Distribution
 1. In the **CloudFront Console**, select **Create distribution**.
@@ -129,8 +129,8 @@ This architecture aligns strictly with the AWS Well-Architected Framework: **The
    * **Origin access control:** Click **Create new OAC**, provide a descriptive name, and select Signing behavior: **Sign requests (recommended)**.
 3. **Default Cache Behavior:**
    * **Viewer protocol policy:** Select **Redirect HTTP to HTTPS**.
-   * **Allowed HTTP methods:** `GET, HEAD`.
-   * **Cache policy:** `CachingOptimized` (AWS managed policy for maximum cache hit ratio).
+   * **Allowed HTTP methods:** GET, HEAD.
+   * **Cache policy:** CachingOptimized (AWS managed policy for maximum cache hit ratio).
    * **Compress objects automatically:** Select **Yes** (activates Gzip and Brotli compression).
 4. **Settings:**
    * **Default root object:** Enter `index.html`.
@@ -186,12 +186,12 @@ A classic obstacle when deploying React applications to static object storage in
 ### Solution: CloudFront Custom Error Responses
 1. Navigate to your **CloudFront Distribution** $\rightarrow$ **Error pages** tab $\rightarrow$ click **Create custom error response**.
 2. **Handle HTTP 403 Forbidden:**
-   * **HTTP Error Code:** `403: Forbidden`.
-   * **Customize error response:** `Yes`.
+   * **HTTP Error Code:** 403: Forbidden.
+   * **Customize error response:** Yes.
    * **Response Page Path:** `/index.html`.
-   * **HTTP Response Code:** `200: OK`.
+   * **HTTP Response Code:** 200: OK.
 3. **Handle HTTP 404 Not Found:**
-   * Repeat the identical configuration for `404: Not Found` $\rightarrow$ Map to `/index.html` with HTTP Code `200: OK`.
+   * Repeat the identical configuration for 404: Not Found $\rightarrow$ Map to `/index.html` with HTTP Code 200: OK.
 
 **Execution Lifecycle:**
 When S3 signals an object miss (403/404), CloudFront intercepts the error and returns `index.html` accompanied by HTTP Status 200. The browser downloads `index.html`, executes the React bundle, and React Router inspects `window.location.pathname` to render the correct view seamlessly.
@@ -254,7 +254,7 @@ The architectural pairing of **Amazon S3 Private Bucket** with **Amazon CloudFro
 * [AWS re:Post - Serve a static website hosted on S3 through CloudFront](https://repost.aws/knowledge-center/cloudfront-serve-static-website)
 * [AWS Documentation - Request and response behavior for Amazon S3 origins](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorS3Origin.html)
 
-**Hashtags:** `#AWS` `#AmazonS3` `#CloudFront` `#OAC` `#StaticWebsite` `#ReactSPA` `#awsstudygroup` `#FCAJ`
+**Hashtags:** #AWS #AmazonS3 #CloudFront #OAC #StaticWebsite #ReactSPA #awsstudygroup #FCAJ
 
 
 

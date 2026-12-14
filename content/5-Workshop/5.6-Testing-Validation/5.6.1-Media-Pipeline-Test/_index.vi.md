@@ -14,17 +14,17 @@ Khi đăng bài viết mới trên TravelShare, trình duyệt gọi `POST /api/
 
 ---
 
-## 2. Kiểm tra 3 kích thước WebP trên Amazon S3 (`processed/`)
+## 2. Kiểm tra 3 kích thước WebP trên Amazon S3 (processed/)
 
-Mở **Amazon S3 Console (`ap-southeast-1`) -> `<MediaBucketName>/processed/`** xác nhận **Lambda `imageProcessor`** đã tự động nén và sinh đủ 3 phiên bản kích thước `150w/`, `600w/`, `1200w/`:
+Mở **Amazon S3 Console (ap-southeast-1) -> `<MediaBucketName>/processed/`** xác nhận **Lambda imageProcessor** đã tự động nén và sinh đủ 3 phiên bản kích thước 150w/, 600w/, 1200w/:
 
 ![Thư mục processed trên S3 Media Vault chứa 3 kích thước 150w, 600w, 1200w](images/s3-processed-folders.png)
 
 ---
 
-## 3. Kiểm tra Log thực thi Lambda `imageProcessor` trên CloudWatch
+## 3. Kiểm tra Log thực thi Lambda imageProcessor trên CloudWatch
 
-Chạy lệnh `aws logs tail /aws/lambda/travelshare-image-processor-production --since 30m --region ap-southeast-1` xác nhận Lambda khởi chạy thành công (`Duration: ~3457 ms`, `Max Memory Used: 142 MB`):
+Chạy lệnh `aws logs tail /aws/lambda/travelshare-image-processor-production --since 30m --region ap-southeast-1` xác nhận Lambda khởi chạy thành công (Duration: ~3457 ms, Max Memory Used: 142 MB):
 
 ![Log thực thi Lambda travelshare-image-processor-production từ CloudWatch](images/lambda-image-logs.png)
 

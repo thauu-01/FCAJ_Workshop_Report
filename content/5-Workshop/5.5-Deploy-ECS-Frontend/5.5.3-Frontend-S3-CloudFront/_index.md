@@ -20,7 +20,7 @@ VITE_SOCKET_URL=
 ## Step 2 - Build, Sync S3 & Trigger CloudFront Invalidation
 
 {{% notice warning %}}
-**Preventing `403 Access Denied`:** Never drag-and-drop the `dist/` folder itself into S3 (which nests `dist/index.html`). Always use `aws s3 sync ./frontend/dist s3://<FrontendBucketName> --delete` so `index.html` sits at the bucket root, then invalidate CloudFront `/*`.
+**Preventing 403 Access Denied:** Never drag-and-drop the dist/ folder itself into S3 (which nests `dist/index.html`). Always use `aws s3 sync ./frontend/dist s3://<FrontendBucketName> --delete` so `index.html` sits at the bucket root, then invalidate CloudFront `/*`.
 {{% /notice %}}
 
 Run from `d:\1` in PowerShell:
@@ -47,4 +47,4 @@ Resolve-DnsName www.travelshare-vn.cloud-ip.cc
 curl.exe -I https://www.travelshare-vn.cloud-ip.cc/api/health
 ```
 
-Expected response: **`HTTP/2 200`** routed via `server: cloudfront`.
+Expected response: **HTTP/2 200** routed via `server: cloudfront`.

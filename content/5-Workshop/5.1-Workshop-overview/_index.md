@@ -18,8 +18,8 @@ To eliminate *CloudFormation Drift* throughout deployment:
 
 | Resource Group | Management Approach | Technical Rationale |
 | :--- | :--- | :--- |
-| **Core Network & Compute** (VPC, Subnets, IGW, NAT, ALB, ECS, 3 S3 Buckets, CloudFront OAC, SQS FIFO/DLQ, API Gateway, SNS, Alarms) | **AWS CloudFormation (`.yml`)** | Provisioned declaratively for repeatability and clean teardown after demos. |
-| **Secrets & Data** (Secrets Manager values, SNS email confirmation, 12 `rag-data` files) | **AWS Management Console** | Keeps credentials out of `.yml` templates and prevents accidental overwrites during stack updates. |
+| **Core Network & Compute** (VPC, Subnets, IGW, NAT, ALB, ECS, 3 S3 Buckets, CloudFront OAC, SQS FIFO/DLQ, API Gateway, SNS, Alarms) | **AWS CloudFormation (.yml)** | Provisioned declaratively for repeatability and clean teardown after demos. |
+| **Secrets & Data** (Secrets Manager values, SNS email confirmation, 12 rag-data files) | **AWS Management Console** | Keeps credentials out of .yml templates and prevents accidental overwrites during stack updates. |
 | **Interactive AI & Domain Setup** (Bedrock Model Access, Knowledge Base + S3 Vectors, SES DKIM & Production Access) | **AWS Console** | Requires interactive selection, vector store syncing, and DNS verification. |
 | **Application Deployments** (Lambda ZIP upload, ECR Docker push, ECS Task Revision, S3 Frontend sync) | **AWS CLI + AWS Console** | Releases application code independently from base infrastructure. |
 

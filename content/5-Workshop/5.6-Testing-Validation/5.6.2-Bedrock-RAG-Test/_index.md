@@ -16,7 +16,7 @@ Selecting a destination (e.g., *Phu Quoc*) queries **Amazon Bedrock Knowledge Ba
 
 ## 2. AI Trip Generator & VIP Credit Deduction
 
-Generating an itinerary (via text or landmark photo Vision) deducts `-1` credit from VIP accounts, updates the live quota badge (`VIP • 5 credits left`), and offers instant `+ Top-up` via VNPay:
+Generating an itinerary (via text or landmark photo Vision) deducts -1 credit from VIP accounts, updates the live quota badge (VIP • 5 credits left), and offers instant + Top-up via VNPay:
 
 ![TravelShare AI Trip Planner powered by Bedrock Claude Haiku + RAG](images/bedrock-trip-planner.png)
 

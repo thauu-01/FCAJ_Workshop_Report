@@ -12,13 +12,13 @@ On the **Explore Map (`/explore`)**, users select multiple stops, choose a trave
 
 ![Optimizing destination route on Leaflet map using AWS Location Routes v2](images/location-routes-map.png)
 
-* **DevTools Verification (`F12 -> Network`):** The `routes` / `route-matrix` response returns `isMock: false` and renders real road geometry across Vietnam.
+* **DevTools Verification (F12 -> Network):** The `routes` / `route-matrix` response returns `isMock: false` and renders real road geometry across Vietnam.
 
 ---
 
 ## 2. Module 5 - On-Demand Review Insights (Bedrock) & Amazon Translate
 
-Below every post detail view (e.g., *Fansipan*), an on-demand **`Analyze Reviews with AI`** panel summarizes community comments:
+Below every post detail view (e.g., *Fansipan*), an on-demand **Analyze Reviews with AI** panel summarizes community comments:
 
 ![On-demand Analyze Reviews with AI button under a TravelShare post](images/review-ai-button.png)
 

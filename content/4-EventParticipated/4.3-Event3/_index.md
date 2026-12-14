@@ -65,7 +65,7 @@ Attending **AWS Student Community Day Vietnam 2026** reinforced several critical
 ## 4. Attendance Verification & Quiz Results
 
 ### 4.1. Portal Check-in Incident Report
-* **Designated Schedule:** Morning Shift (9:00 AM Shift), official check-in window between **09:00 - 10:00**, on **November 21, 2026** at Bitexco 26th Floor.
+* **Designated Schedule:** Morning Shift, official check-in window between **09:00 - 10:00**, on **November 21, 2026** at Bitexco 26th Floor.
 * **System Incident:** Upon arriving on-site at the AWS Vietnam Office and attempting to check in via the Portal system, the web application encountered a server error returning an HTTP 404 status:
   > *"Failed to check in: Request failed with status code 404"*
 * **Note:** Checked in directly with security. The screenshot below documents the live error modal encountered on the Portal at that time:

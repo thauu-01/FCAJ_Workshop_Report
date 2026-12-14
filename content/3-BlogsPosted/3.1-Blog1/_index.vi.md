@@ -43,17 +43,17 @@ Chuyển đổi mã nguồn React (JSX, TypeScript, CSS) thành các tệp tài 
 # Lệnh build thông dụng cho Vite hoặc Create React App
 npm run build
 ```
-Tùy thuộc vào công cụ sử dụng, kết quả build sẽ được xuất ra thư mục `dist/` (Vite) hoặc `build/` (Create React App). Hãy đảm bảo file `index.html` và các thư mục `assets/` (chứa JS, CSS, hình ảnh) đã sẵn sàng để upload lên S3.
+Tùy thuộc vào công cụ sử dụng, kết quả build sẽ được xuất ra thư mục dist/ (Vite) hoặc build/ (Create React App). Hãy đảm bảo file `index.html` và các thư mục assets/ (chứa JS, CSS, hình ảnh) đã sẵn sàng để upload lên S3.
 
 ### Bước 2: Tạo S3 Bucket và upload file
 1. Truy cập **AWS Management Console** $\rightarrow$ dịch vụ **Amazon S3**.
-2. Chọn **Create bucket**, đặt tên bucket (tên phải là duy nhất trên toàn cầu) và chọn AWS Region phù hợp (ví dụ: `ap-southeast-1` - Singapore).
-3. Sau khi bucket được tạo, chọn **Upload** và tải toàn bộ nội dung bên trong thư mục build (`dist/` hoặc `build/`) lên bucket. Đảm bảo file `index.html` nằm ngay tại cấp gốc của bucket.
+2. Chọn **Create bucket**, đặt tên bucket (tên phải là duy nhất trên toàn cầu) và chọn AWS Region phù hợp (ví dụ: ap-southeast-1 - Singapore).
+3. Sau khi bucket được tạo, chọn **Upload** và tải toàn bộ nội dung bên trong thư mục build (dist/ hoặc build/) lên bucket. Đảm bảo file `index.html` nằm ngay tại cấp gốc của bucket.
 
 ### Bước 3: Bật tính năng Static Website Hosting
 1. Truy cập tab **Properties** của Bucket $\rightarrow$ cuộn xuống mục **Static website hosting** $\rightarrow$ chọn **Edit**.
 2. Chọn **Enable** và điền cấu hình:
-   * **Hosting type:** `Host a static website`.
+   * **Hosting type:** Host a static website.
    * **Index document:** `index.html`.
    * **Error document:** `index.html` (cấu hình này giúp chuyển hướng các route của ứng dụng SPA về `index.html`).
 3. Nhấn **Save changes**.
@@ -106,7 +106,7 @@ Do đó, phương án này chủ yếu phù hợp để học tập. Đối vớ
 ![Kiến trúc S3 Private Bucket kết hợp CloudFront và OAC](images/blog1.jpg)
 
 ### Lợi ích vượt trội:
-* 🔒 **Bảo mật tuyệt đối:** S3 Bucket được bật **Block All Public Access**. Mọi truy cập trực tiếp vào URL S3 đều bị chặn (`403 Access Denied`).
+* 🔒 **Bảo mật tuyệt đối:** S3 Bucket được bật **Block All Public Access**. Mọi truy cập trực tiếp vào URL S3 đều bị chặn (403 Access Denied).
 * ⚡ **Tốc độ vượt trội:** Nội dung được phân phối qua mạng lưới Edge Locations toàn cầu, caching thông minh giúp thời gian phản hồi dưới 20ms.
 * 🛡️ **Hỗ trợ HTTPS & Tên miền riêng:** Miễn phí chứng chỉ SSL qua AWS Certificate Manager (ACM), hỗ trợ gắn Custom Domain tùy biến qua Amazon Route 53.
 * 🛡️ **Bảo vệ chống tấn công:** Tự động tích hợp AWS Shield Standard chống DDoS và có thể kích hoạt AWS WAF để lọc bot, quét mã độc.
@@ -120,7 +120,7 @@ Do đó, phương án này chủ yếu phù hợp để học tập. Đối vớ
 2. **Điểm mấu chốt:** Giữ nguyên trạng thái **Block all public access = ON** (mặc định của AWS).
 3. **Không** thêm policy công khai `Principal: "*"`.
 4. **Không** bật tính năng Static website hosting.
-5. Upload toàn bộ nội dung thư mục build (`dist/`) lên bucket.
+5. Upload toàn bộ nội dung thư mục build (dist/) lên bucket.
 Lúc này, toàn bộ tài nguyên đã được bảo vệ hoàn toàn, không ai từ Internet có thể đọc trực tiếp từ S3.
 
 #### Bước 2: Tạo CloudFront Distribution
@@ -132,8 +132,8 @@ Lúc này, toàn bộ tài nguyên đã được bảo vệ hoàn toàn, không 
    * **Origin access control:** Nhấn **Create new OAC** $\rightarrow$ đặt tên và chọn Signing behavior: **Sign requests (recommended)**.
 3. **Cấu hình Default cache behavior:**
    * **Viewer protocol policy:** Chọn **Redirect HTTP to HTTPS** (bắt buộc mọi kết nối phải qua SSL an toàn).
-   * **Allowed HTTP methods:** `GET, HEAD`.
-   * **Cache policy:** `CachingOptimized` (chính sách tối ưu hóa bộ nhớ đệm của AWS).
+   * **Allowed HTTP methods:** GET, HEAD.
+   * **Cache policy:** CachingOptimized (chính sách tối ưu hóa bộ nhớ đệm của AWS).
    * **Compress objects automatically:** Chọn **Yes** (tự động nén Gzip / Brotli).
 4. **Cấu hình Settings:**
    * **Default root object:** Điền `index.html`.
@@ -192,18 +192,18 @@ Nếu thử truy cập trực tiếp bằng URL của S3, bạn sẽ nhận đư
 ### Cách xử lý: Cấu hình CloudFront Custom Error Responses
 1. Truy cập CloudFront Distribution của bạn $\rightarrow$ chuyển sang tab **Error pages** $\rightarrow$ chọn **Create custom error response**.
 2. **Cấu hình xử lý cho mã lỗi 403:**
-   * **HTTP Error Code:** `403: Forbidden`.
-   * **Customize error response:** `Yes`.
+   * **HTTP Error Code:** 403: Forbidden.
+   * **Customize error response:** Yes.
    * **Response Page Path:** `/index.html`.
-   * **HTTP Response Code:** `200: OK`.
+   * **HTTP Response Code:** 200: OK.
 3. **Cấu hình xử lý cho mã lỗi 404:**
-   * Làm tương tự với mã lỗi `404: Not Found` $\rightarrow$ Response Page Path: `/index.html` $\rightarrow$ HTTP Response Code: `200: OK`.
+   * Làm tương tự với mã lỗi 404: Not Found $\rightarrow$ Response Page Path: `/index.html` $\rightarrow$ HTTP Response Code: 200: OK.
 
 **Cơ chế hoạt động:**
-Khi S3 báo không tìm thấy object (403/404), CloudFront bắt được mã lỗi này và lập tức trả về nội dung tệp `index.html` với mã trạng thái thành công `200`. Trình duyệt nhận được `index.html`, nạp bundle JavaScript của React, và React Router sẽ đọc URL `/profile` hiện tại trên thanh địa chỉ để hiển thị chính xác component tương ứng!
+Khi S3 báo không tìm thấy object (403/404), CloudFront bắt được mã lỗi này và lập tức trả về nội dung tệp `index.html` với mã trạng thái thành công 200. Trình duyệt nhận được `index.html`, nạp bundle JavaScript của React, và React Router sẽ đọc URL `/profile` hiện tại trên thanh địa chỉ để hiển thị chính xác component tương ứng!
 
 > 💡 **Kinh nghiệm nâng cao:**
-> Cách làm trên chuyển hướng mọi mã lỗi 403/404 về `index.html`. Với các hệ thống lớn, bạn có thể sử dụng **CloudFront Functions** (chạy tại viewer request) để chỉ rewrite những URL hợp lệ của ứng dụng SPA về `/index.html`, còn những request xin tài nguyên tĩnh không tồn tại (`.png`, `.js` bị thiếu) vẫn trả về 404 thực sự để dễ dàng debug.
+> Cách làm trên chuyển hướng mọi mã lỗi 403/404 về `index.html`. Với các hệ thống lớn, bạn có thể sử dụng **CloudFront Functions** (chạy tại viewer request) để chỉ rewrite những URL hợp lệ của ứng dụng SPA về `/index.html`, còn những request xin tài nguyên tĩnh không tồn tại (.png, .js bị thiếu) vẫn trả về 404 thực sự để dễ dàng debug.
 
 ---
 
@@ -263,7 +263,7 @@ Amazon S3 kết hợp cùng Amazon CloudFront và OAC là một giải pháp tri
 * [AWS re:Post - Serve a static website hosted on S3 through CloudFront](https://repost.aws/knowledge-center/cloudfront-serve-static-website)
 * [AWS Documentation - Request and response behavior for Amazon S3 origins](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorS3Origin.html)
 
-**Hashtags:** `#AWS` `#AmazonS3` `#CloudFront` `#OAC` `#StaticWebsite` `#ReactSPA` `#awsstudygroup` `#FCAJ`
+**Hashtags:** #AWS #AmazonS3 #CloudFront #OAC #StaticWebsite #ReactSPA #awsstudygroup #FCAJ
 
 
 

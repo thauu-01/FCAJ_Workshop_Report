@@ -10,9 +10,9 @@ pre: " <b> 5. </b> "
 
 #### Tổng quan Workshop
 
-Trong bài thực hành (Workshop) này, em trình bày toàn bộ quy trình chuyển đổi và triển khai dự án **TravelShare** (ứng dụng mạng xã hội du lịch tích hợp AI lập lịch trình và thanh toán VNPay) lên hệ sinh thái **AWS Cloud** tại Region **`ap-southeast-1` (Singapore)** kết hợp tầng Edge toàn cầu (**Amazon CloudFront**, **ACM `us-east-1`**, **Route 53 / ClouDNS**).
+Trong bài thực hành (Workshop) này, em trình bày toàn bộ quy trình chuyển đổi và triển khai dự án **TravelShare** (ứng dụng mạng xã hội du lịch tích hợp AI lập lịch trình và thanh toán VNPay) lên hệ sinh thái **AWS Cloud** tại Region **ap-southeast-1 (Singapore)** kết hợp tầng Edge toàn cầu (**Amazon CloudFront**, **ACM us-east-1**, **Route 53 / ClouDNS**).
 
-Workshop kết hợp mô hình **Hybrid Infrastructure as Code (AWS CloudFormation + AWS Management Console)** cùng nguyên tắc phát triển **Local-First ("Code Once, Switch Anywhere")**, bao gồm **7 phần chính và 17 mục con chuyên sâu**:
+Workshop kết hợp mô hình **Hybrid Infrastructure as Code (AWS CloudFormation + AWS Management Console)** cùng nguyên tắc phát triển **Local-First ("Code Once, Switch Anywhere")**:
 
 1. **[5.1. Tổng quan Workshop](5.1-Workshop-overview/)**
    * [5.1.1. Kiến trúc chi tiết & Luồng dữ liệu](5.1-Workshop-overview/5.1.1-Architecture-DataFlow/)

@@ -8,15 +8,15 @@ pre: " <b> 5.6.4. </b> "
 
 ## 1. VNPay Sandbox Checkout & Asynchronous Fulfillment via SQS FIFO + Lambda
 
-1. When out of credits (or clicking `+ Top-up`), users purchase `5 VIP Credits - 50,000 VND` via VNPay Sandbox (NCB test card):
+1. When out of credits (or clicking + Top-up), users purchase 5 VIP Credits - 50,000 VND via VNPay Sandbox (NCB test card):
 
 ![VNPay Sandbox checkout for 50,000 VND VIP package](images/vnpay-checkout.png)
 
-2. Upon sandbox OTP confirmation, `/payment/vnpay-return` displays **"Payment Successful"** and credits **`+5 VIP AI turns`** asynchronously through `SQS FIFO -> Lambda paymentWorker`:
+2. Upon sandbox OTP confirmation, `/payment/vnpay-return` displays **"Payment Successful"** and credits **+5 VIP AI turns** asynchronously through SQS FIFO -> Lambda paymentWorker:
 
 ![Payment confirmation screen crediting 5 VIP turns via SQS FIFO](images/vnpay-success.png)
 
-3. Inspecting **Admin Panel -> Transaction History** confirms all orders and credits are persisted accurately (`8 orders - 40 credits - 400,000 VND`):
+3. Inspecting **Admin Panel -> Transaction History** confirms all orders and credits are persisted accurately (8 orders - 40 credits - 400,000 VND):
 
 ![Admin Panel transaction history confirming fulfilled VNPay orders](images/admin-transactions.png)
 
@@ -30,6 +30,6 @@ pre: " <b> 5.6.4. </b> "
 
 ![Password reset OTP email delivered via Amazon SES](images/ses-otp-email.png)
 
-2. **Automated VNPay E-Invoice Emails:** Immediately after `Lambda paymentWorker` adds credits, **Amazon SES** sends a formatted receipt with transaction reference, credits added, and amount paid:
+2. **Automated VNPay E-Invoice Emails:** Immediately after Lambda paymentWorker adds credits, **Amazon SES** sends a formatted receipt with transaction reference, credits added, and amount paid:
 
 ![Automated VNPay e-invoice email delivered by Amazon SES](images/ses-einvoice-email.png)

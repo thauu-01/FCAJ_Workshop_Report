@@ -10,10 +10,10 @@ pre: " <b> 5.2.2. </b> "
 
 | Tool | Version | Purpose |
 | :--- | :--- | :--- |
-| **Node.js & npm** | `20.x`+ | Install packages, execute automated tests, and build the React 19 SPA. |
-| **Docker Desktop** | Latest (Engine running) | Build backend images for ECR and compile Linux-native Lambda binaries (`sharp`). |
-| **AWS CLI v2** | `2.x` | Log in to ECR, sync frontend `dist/` to S3, invalidate CloudFront, and tail CloudWatch Logs. |
-| **Git** | `2.x` | Version control for application code and CloudFormation templates. |
+| **Node.js & npm** | 20.x+ | Install packages, execute automated tests, and build the React 19 SPA. |
+| **Docker Desktop** | Latest (Engine running) | Build backend images for ECR and compile Linux-native Lambda binaries (sharp). |
+| **AWS CLI v2** | 2.x | Log in to ECR, sync frontend dist/ to S3, invalidate CloudFront, and tail CloudWatch Logs. |
+| **Git** | 2.x | Version control for application code and CloudFormation templates. |
 
 ---
 

@@ -38,13 +38,13 @@ The following diagram illustrates the end-to-end request lifecycle of the Server
 
 ### Step-by-Step Request Execution Workflow:
 
-1. **Step 1 - Inbound Request (`HTTPS Request`):**
+1. **Step 1 - Inbound Request (HTTPS Request):**
    The client (React SPA, mobile client, or Postman) initiates an HTTPS request to the public Invoke URL provided by **Amazon API Gateway**.
-2. **Step 2 - Intelligent Routing (`Route to Lambda integration`):**
-   API Gateway analyzes the HTTP method (`GET`, `PUT`, `DELETE`) and path (`/items`, `/items/{id}`), formats the event payload (Payload Format Version 2.0), and triggers the **AWS Lambda** function via Lambda Proxy Integration.
-3. **Step 3 - Business Logic & NoSQL Query (`Read/Write items via AWS SDK`):**
+2. **Step 2 - Intelligent Routing (Route to Lambda integration):**
+   API Gateway analyzes the HTTP method (GET, PUT, DELETE) and path (`/items`, `/items/{id}`), formats the event payload (Payload Format Version 2.0), and triggers the **AWS Lambda** function via Lambda Proxy Integration.
+3. **Step 3 - Business Logic & NoSQL Query (Read/Write items via AWS SDK):**
    The Lambda function parses the incoming `event`, extracts Path Parameters or the JSON Request Body, and uses the **AWS SDK for JavaScript v3** to perform the corresponding CRUD operation against the **Amazon DynamoDB** table (`http-crud-tutorial-items`).
-4. **Step 4 - Telemetry & Log Ingestion (`Write logs`):**
+4. **Step 4 - Telemetry & Log Ingestion (Write logs):**
    During invocation, runtime performance statistics, application `console.log` statements, and memory metrics are automatically streamed to **CloudWatch Logs**.
 5. **Step 5 - Structured Response to Client:**
    Lambda compiles a standard HTTP response object (containing `statusCode: 200`, `headers: {"Content-Type": "application/json"}`, and a serialized JSON `body`) and returns it to API Gateway, which forwards the response back to the client.
@@ -55,8 +55,8 @@ The following diagram illustrates the end-to-end request lifecycle of the Server
 
 ### 3.1. Database Design with Amazon DynamoDB
 * **Table Name:** `http-crud-tutorial-items`.
-* **Partition Key:** `id` (Type: `String`) serving as the unique identifier for each item.
-* **Capacity Mode:** **On-Demand (`PAY_PER_REQUEST`)**. Under On-Demand billing, you do not pre-provision Read/Write Capacity Units (RCU/WCU). DynamoDB instantly accommodates arbitrary workloads and charges strictly per read/write request, ideal for unpredictable traffic patterns.
+* **Partition Key:** `id` (Type: String) serving as the unique identifier for each item.
+* **Capacity Mode:** **On-Demand (PAY_PER_REQUEST)**. Under On-Demand billing, you do not pre-provision Read/Write Capacity Units (RCU/WCU). DynamoDB instantly accommodates arbitrary workloads and charges strictly per read/write request, ideal for unpredictable traffic patterns.
 
 ---
 
@@ -208,19 +208,19 @@ Amazon API Gateway provides two primary RESTful choices. Selecting the appropria
 
 ## 5. Engineering Best Practices & Production Hardening
 
-1. **Beware of DynamoDB `Scan` Operations at Scale:**
-   A `Scan` sequentially parses every item across the entire physical dataset. As tables grow to millions of rows, `Scan` operations degrade latency, exhaust Read Capacity Units (RCUs), and escalate costs. Production workloads should universally favor `Query` operations executed against the **Partition Key**, **Sort Key**, or secondary indexes (**Global Secondary Indexes - GSI**).
+1. **Beware of DynamoDB Scan Operations at Scale:**
+   A Scan sequentially parses every item across the entire physical dataset. As tables grow to millions of rows, Scan operations degrade latency, exhaust Read Capacity Units (RCUs), and escalate costs. Production workloads should universally favor Query operations executed against the **Partition Key**, **Sort Key**, or secondary indexes (**Global Secondary Indexes - GSI**).
 2. **Configure Cross-Origin Resource Sharing (CORS):**
-   When client web applications (React/Vue) hosted on external domains consume the API, enable CORS in API Gateway settings, permitting approved headers (`Content-Type`, `Authorization`) and HTTP methods (`GET`, `PUT`, `DELETE`, `OPTIONS`).
+   When client web applications (React/Vue) hosted on external domains consume the API, enable CORS in API Gateway settings, permitting approved headers (`Content-Type`, `Authorization`) and HTTP methods (GET, PUT, DELETE, OPTIONS).
 3. **Cold Start Optimization:**
    To minimize initial Lambda invocation latency:
    - Leverage **AWS SDK v3** and import only the required client libraries (`@aws-sdk/client-dynamodb`) rather than the monolithic SDK.
    - Initialize database clients **outside the execution `handler`** to enable TCP connection reuse across warm invocations.
 4. **Resilient Input Validation & HTTP Status Discipline:**
    Wrap execution blocks in robust `try...catch` structures and return canonical REST status codes:
-   - `400 Bad Request`: Missing mandatory parameters or invalid JSON.
-   - `404 Not Found`: Targeted identifier does not exist.
-   - `500 Internal Server Error`: Unhandled database or runtime exceptions.
+   - 400 Bad Request: Missing mandatory parameters or invalid JSON.
+   - 404 Not Found: Targeted identifier does not exist.
+   - 500 Internal Server Error: Unhandled database or runtime exceptions.
 5. **Infrastructure as Code (IaC):**
    For enterprise lifecycles, declare all components programmatically using **AWS SAM (Serverless Application Model)** or **AWS CDK** to enable reproducible CI/CD pipelines across environments.
 
@@ -251,5 +251,5 @@ The combination of **Amazon API Gateway + AWS Lambda + Amazon DynamoDB** demonst
 * [AWS Documentation - Choosing between HTTP APIs and REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html)
 * [AWS Serverless Multi-Tier Architectures with Amazon API Gateway and AWS Lambda](https://docs.aws.amazon.com/whitepapers/latest/serverless-multi-tier-architectures-api-gateway-lambda/)
 
-**Hashtags:** `#AWS` `#AWSLambda` `#APIGateway` `#DynamoDB` `#Serverless` `#CloudComputing` `#awsstudygroup` `#FCAJ`
+**Hashtags:** #AWS #AWSLambda #APIGateway #DynamoDB #Serverless #CloudComputing #awsstudygroup #FCAJ
 

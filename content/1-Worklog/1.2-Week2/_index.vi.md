@@ -19,7 +19,7 @@ pre: " <b> 1.2. </b> "
 
 | Thứ | Công việc |
 | :---: | :--- |
-| 2 | - Nghiên cứu kiến trúc Amazon VPC, dải địa chỉ mạng riêng RFC 1918 và cơ chế tính toán CIDR (`10.0.0.0/16`).<br>- Phân tích khái niệm Public Subnet, Private Subnet và tính sẵn sàng cao (High Availability) qua Multi-AZ.<br>- Tìm hiểu cấu trúc Route Table và cơ chế định tuyến nội bộ (Local Route). |
+| 2 | - Nghiên cứu kiến trúc Amazon VPC, dải địa chỉ mạng riêng RFC 1918 và cơ chế tính toán CIDR (10.0.0.0/16).<br>- Phân tích khái niệm Public Subnet, Private Subnet và tính sẵn sàng cao (High Availability) qua Multi-AZ.<br>- Tìm hiểu cấu trúc Route Table và cơ chế định tuyến nội bộ (Local Route). |
 | 3 | - Tìm hiểu Internet Gateway (IGW) và cơ chế gắn kết với VPC.<br>- Cấu hình Route Table cho Public Subnet hướng lưu lượng ra Internet (`0.0.0.0/0 -> igw`).<br>- Nghiên cứu NAT Gateway trong Public Subnet để cho phép Private Subnet kết nối Internet một chiều. |
 | 4 | - So sánh cơ chế hoạt động của Security Group (Lớp 4 - Stateful, áp dụng cấp Instance) và Network ACL (Lớp 3/4 - Stateless, áp dụng cấp Subnet).<br>- Thiết lập quy tắc Inbound/Outbound Rules kiểm soát chặt chẽ các cổng HTTP (80), HTTPS (443) và SSH (22). |
 | 5 | - Tìm hiểu địa chỉ Elastic IP (EIP) và Elastic Network Interface (ENI).<br>- Gắn và điều chuyển EIP linh hoạt giữa các EC2 instances khi cần bảo trì hoặc failover.<br>- Nắm rõ các lưu ý về chi phí khi duy trì Elastic IP không gắn với instance đang hoạt động. |
@@ -30,7 +30,7 @@ pre: " <b> 1.2. </b> "
 ### Bài thực hành Hands-on Lab trọng tâm:
 
 #### Thiết kế & Triển khai kiến trúc mạng Custom Multi-Tier VPC
-Trong bài lab này, em đã khởi tạo một Custom VPC (`10.0.0.0/16`) bao gồm 2 Public Subnets và 2 Private Subnets trải đều trên 2 Availability Zones. Em cấu hình 1 Internet Gateway cho Public Route Table và 1 NAT Gateway cho Private Route Table. Hệ thống máy chủ Web được đặt tại Public Subnet trong khi Database Server được cô lập an toàn trong Private Subnet, cho phép quản trị an toàn thông qua mô hình Bastion Host (Jump Box).
+Trong bài lab này, em đã khởi tạo một Custom VPC (10.0.0.0/16) bao gồm 2 Public Subnets và 2 Private Subnets trải đều trên 2 Availability Zones. Em cấu hình 1 Internet Gateway cho Public Route Table và 1 NAT Gateway cho Private Route Table. Hệ thống máy chủ Web được đặt tại Public Subnet trong khi Database Server được cô lập an toàn trong Private Subnet, cho phép quản trị an toàn thông qua mô hình Bastion Host (Jump Box).
 
 ---
 

@@ -8,9 +8,9 @@ pre: " <b> 5.6. </b> "
 
 ## Live Production Evidence (Demo Link & Video)
 
-* **Live HTTPS Application (CloudFront + ACM):** [https://www.travelshare-vn.cloud-ip.cc](https://www.travelshare-vn.cloud-ip.cc) *(note: ECS/NAT infrastructure may be scaled to `DesiredCount = 0` outside active demo windows to minimize hourly costs)*
-* **API Health Check:** `https://www.travelshare-vn.cloud-ip.cc/api/health` -> returns `HTTP 200 OK` via `server: cloudfront`.
-* **Demo Recordings:** End-to-end deployment and verification recordings across all 6 AWS modules (`2026-12-07` & `2026-12-08`).
+* **Live HTTPS Application (CloudFront + ACM):** [https://www.travelshare-vn.cloud-ip.cc](https://www.travelshare-vn.cloud-ip.cc) *(note: ECS/NAT infrastructure may be scaled to DesiredCount = 0 outside active demo windows to minimize hourly costs)*
+* **API Health Check:** `https://www.travelshare-vn.cloud-ip.cc/api/health` -> returns HTTP 200 OK via `server: cloudfront`.
+* **Demo Recordings:** End-to-end deployment and verification recordings across all 6 AWS modules (2026-12-07 & 2026-12-08).
 
 ---
 

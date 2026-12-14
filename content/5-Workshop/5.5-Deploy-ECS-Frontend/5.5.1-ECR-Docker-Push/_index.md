@@ -8,7 +8,7 @@ pre: " <b> 5.5.1. </b> "
 
 ## Step 1 - Retrieve Push Commands in Amazon ECR Console
 
-1. Open **Amazon ECR Console (`ap-southeast-1`) -> Repositories -> Private -> `travelshare-backend`**.
+1. Open **Amazon ECR Console (ap-southeast-1) -> Repositories -> Private -> `travelshare-backend`**.
 2. Click **View push commands** to copy the exact authentication, build, tag, and push sequence:
 
 ![Amazon ECR View push commands modal for travelshare-backend](images/ecr-push-commands.png)

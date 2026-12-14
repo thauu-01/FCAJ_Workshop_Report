@@ -8,7 +8,7 @@ pre: " <b> 5.1.1. </b> "
 
 ## 1. Detailed Architecture Diagram
 
-The production deployment architecture of **TravelShare** provisions core infrastructure in **`ap-southeast-1` (Singapore)**, paired with **ACM SSL (`us-east-1`)** and **Amazon CloudFront** global edge routing:
+The production deployment architecture of **TravelShare** provisions core infrastructure in **ap-southeast-1 (Singapore)**, paired with **ACM SSL (us-east-1)** and **Amazon CloudFront** global edge routing:
 
 ![TravelShare AWS Deployment Architecture](images/travelshare_architecture.png)
 
@@ -17,12 +17,12 @@ The production deployment architecture of **TravelShare** provisions core infras
 ## 2. End-to-End Data Flows
 
 ### Flow 1 - HTTPS Web SPA & Backend API Routing
-1. End users access the custom HTTPS domain (`https://www.travelshare-vn.cloud-ip.cc` or Route 53 domain) secured by an SSL/TLS certificate from **AWS Certificate Manager (`us-east-1`)**.
+1. End users access the custom HTTPS domain (`https://www.travelshare-vn.cloud-ip.cc` or Route 53 domain) secured by an SSL/TLS certificate from **AWS Certificate Manager (us-east-1)**.
 2. **Amazon CloudFront** routes requests by path:
    * Static SPA (`/*`) -> **S3 Frontend Bucket** (private, accessed strictly via **Origin Access Control - OAC**).
    * Media assets (`/uploads/*`, `/processed/*`) -> **S3 Media Vault Bucket** (OAC).
    * API requests (`/api/*`) -> **Application Load Balancer (ALB)** in Public Subnets -> **ECS Fargate Tasks** in Private Subnets (2 AZs).
-3. At startup, the backend container loads `MONGODB_URI`, `JWT_SECRET`, and `VNPAY_HASH_SECRET` from **AWS Secrets Manager** into memory and connects to **MongoDB Atlas (M0)** through the **NAT Gateway** (TLS `:27017`).
+3. At startup, the backend container loads `MONGODB_URI`, `JWT_SECRET`, and `VNPAY_HASH_SECRET` from **AWS Secrets Manager** into memory and connects to **MongoDB Atlas (M0)** through the **NAT Gateway** (TLS :27017).
 
 ### Flow 2 - Event-Driven Media & Moderation Pipeline (Module 1)
 1. When creating a post, the browser requests a 5-minute **S3 Presigned PUT URL** (`POST /api/upload/presign`) and uploads the image directly to `s3://<MediaBucket>/uploads/`, bypassing the Node.js API.
@@ -39,5 +39,5 @@ The production deployment architecture of **TravelShare** provisions core infras
 
 ### Flow 4 - Asynchronous VNPay Fulfillment, SES & Alerting (Module 4 & Flow 9)
 1. VNPay callbacks pass through **API Gateway (HTTP API)** (or ECS `/vnpay-return` verification) into **Amazon SQS FIFO** using `MessageDeduplicationId = txnRef` for idempotent processing.
-2. **AWS Lambda (`travelshare-payment-worker-production`)** consumes queued events, adds `+5` VIP AI credits in MongoDB Atlas, and sends e-invoice emails via **Amazon SES** (which also delivers 6-digit registration and password-reset OTPs).
-3. Messages failing 3 attempts (`maxReceiveCount = 3`) move to the **SQS Dead-Letter Queue (DLQ)**. **Amazon CloudWatch** aggregates logs/metrics and fires 3 Alarms (`vnpay-dlq-not-empty`, `moderation-flagged-high`, `bedrock-high-latency`) to Admin email via **Amazon SNS**.
+2. **AWS Lambda (`travelshare-payment-worker-production`)** consumes queued events, adds +5 VIP AI credits in MongoDB Atlas, and sends e-invoice emails via **Amazon SES** (which also delivers 6-digit registration and password-reset OTPs).
+3. Messages failing 3 attempts (maxReceiveCount = 3) move to the **SQS Dead-Letter Queue (DLQ)**. **Amazon CloudWatch** aggregates logs/metrics and fires 3 Alarms (vnpay-dlq-not-empty, moderation-flagged-high, bedrock-high-latency) to Admin email via **Amazon SNS**.

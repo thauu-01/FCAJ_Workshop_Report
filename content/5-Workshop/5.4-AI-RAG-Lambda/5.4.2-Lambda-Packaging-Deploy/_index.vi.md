@@ -9,7 +9,7 @@ pre: " <b> 5.4.2. </b> "
 ## Bước 1 - Đóng gói 2 file ZIP bằng Docker Amazon Linux
 
 {{% notice warning %}}
-**Lưu ý trên Windows:** Thư viện **`sharp`** trong `imageProcessor` phụ thuộc binary hệ điều hành. Bắt buộc cài `node_modules` trong container **`public.ecr.aws/lambda/nodejs:20`** (ghi đè `--entrypoint npm`) và xóa `node_modules\.bin` trước khi nén `Compress-Archive` để tránh lỗi symlink `PermissionDenied`.
+**Lưu ý trên Windows:** Thư viện **sharp** trong imageProcessor phụ thuộc binary hệ điều hành. Bắt buộc cài node_modules trong container **`public.ecr.aws/lambda/nodejs:20`** (ghi đè `--entrypoint npm`) và xóa `node_modules\.bin` trước khi nén `Compress-Archive` để tránh lỗi symlink PermissionDenied.
 {{% /notice %}}
 
 Chạy các lệnh sau trong PowerShell tại thư mục gốc `d:\1`:
@@ -32,16 +32,21 @@ Compress-Archive -Path .\aws\lambda\paymentWorker\* -DestinationPath .\aws\lambd
 
 ---
 
-## Bước 2 - Upload Code & Cấu hình `ImageProcessorFunction`
+## Bước 2 - Upload Code & Cấu hình ImageProcessorFunction
 
-1. Mở **AWS Lambda Console (`ap-southeast-1`) -> Functions -> `travelshare-image-processor-production`**.
-2. Tab **Code -> Upload from -> .zip file** -> chọn `imageProcessor.zip` -> **Save**.
+1. Mở **AWS Lambda Console (ap-southeast-1) -> Functions -> `travelshare-image-processor-production`**.
+2. Tab **Code -> Update -> Update from a .zip file** -> chọn `imageProcessor.zip` -> **Save**:
+
+![Upload file imageProcessor.zip trong tab Code của Lambda travelshare-image-processor-production](images/lambda-image-processor-upload.png)
+
 3. Mục **Runtime settings -> Edit** -> đổi **Handler** từ `index.handler` thành **`handler.handler`** -> **Save**.
-4. Tab **Configuration -> Environment variables -> Edit** -> thêm biến `MONGODB_URI` -> **Save**.
+4. Tab **Configuration -> Environment variables -> Edit** -> thêm biến `MONGODB_URI` -> **Save**:
+
+![Cấu hình S3 trigger và biến môi trường MONGODB_URI trên Lambda travelshare-image-processor-production](images/lambda-image-processor-env.png)
 
 ---
 
-## Bước 3 - Upload Code & Cấu hình `PaymentWorkerFunction`
+## Bước 3 - Upload Code & Cấu hình PaymentWorkerFunction
 
 1. Mở **`travelshare-payment-worker-production`**, xác nhận Trigger đã gắn sẵn với hàng đợi **SQS FIFO**:
 
