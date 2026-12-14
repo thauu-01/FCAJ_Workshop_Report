@@ -1,5 +1,5 @@
 ---
-title: "Kiểm thử Module 1 - Media Pipeline & Rekognition"
+title: "Kiểm thử Module 2 - Media Pipeline & Rekognition"
 date: 2026-12-10
 weight: 1
 chapter: false

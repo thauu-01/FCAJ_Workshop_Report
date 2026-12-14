@@ -1,5 +1,5 @@
 ---
-title: "Module 1 Test - Media Pipeline & Rekognition"
+title: "Module 2 Test - Media Pipeline & Rekognition"
 date: 2026-12-10
 weight: 1
 chapter: false

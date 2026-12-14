@@ -1,5 +1,5 @@
 ---
-title: "Kiểm thử Module 2 - Bedrock & Knowledge Base RAG"
+title: "Kiểm thử Module 3 - Bedrock & Knowledge Base RAG"
 date: 2026-12-10
 weight: 2
 chapter: false

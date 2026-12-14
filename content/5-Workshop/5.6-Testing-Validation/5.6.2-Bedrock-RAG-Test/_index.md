@@ -1,5 +1,5 @@
 ---
-title: "Module 2 Test - Bedrock & Knowledge Base RAG"
+title: "Module 3 Test - Bedrock & Knowledge Base RAG"
 date: 2026-12-10
 weight: 2
 chapter: false
