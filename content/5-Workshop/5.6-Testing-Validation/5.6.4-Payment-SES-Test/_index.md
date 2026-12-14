@@ -12,7 +12,7 @@ pre: " <b> 5.6.4. </b> "
 
 ![VNPay Sandbox checkout for 50,000 VND VIP package](images/vnpay-checkout.png)
 
-2. Upon sandbox OTP confirmation, `/payment/vnpay-return` displays **"Payment Successful"** and credits **+5 VIP AI turns** asynchronously through SQS FIFO -> Lambda paymentWorker:
+2. Upon sandbox OTP confirmation, VNPay IPN hits **API Gateway (HTTP API)** (or ECS verifies `/payment/vnpay-return`) and enqueues into **Amazon SQS FIFO** (using `MessageDeduplicationId = txnRef` for idempotency) for **Lambda `travelshare-payment-worker-production`** to add **+5 VIP AI credits** and display **"Payment Successful"**:
 
 ![Payment confirmation screen crediting 5 VIP turns via SQS FIFO](images/vnpay-success.png)
 

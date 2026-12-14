@@ -35,7 +35,7 @@ The guide uses a **Hybrid Infrastructure as Code (AWS CloudFormation + AWS Manag
    * [5.6.2. Module 3 Test - Amazon Bedrock & Knowledge Base RAG](5.6-Testing-Validation/5.6.2-Bedrock-RAG-Test/)
    * [5.6.3. Modules 4 & 6 Test - Location Routes v2 & Review AI](5.6-Testing-Validation/5.6.3-Location-Review-Test/)
    * [5.6.4. Module 5 Test - VNPay SQS FIFO & Amazon SES](5.6-Testing-Validation/5.6.4-Payment-SES-Test/)
-   * [5.6.5. CloudWatch Logs, Metrics, Alarms & Troubleshooting (Module 1)](5.6-Testing-Validation/5.6.5-CloudWatch-Monitoring/)
+   * [5.6.5. CloudWatch Logs, Metrics, Alarms & Troubleshooting (Cross-Module Observability)](5.6-Testing-Validation/5.6.5-CloudWatch-Monitoring/)
 7. **[5.7. Resource Clean-up](5.7-Cleanup/)**
    * [5.7.1. Quick Pause Outside Demo Hours (ECS DesiredCount = 0)](5.7-Cleanup/5.7.1-Pause-ECS/)
    * [5.7.2. Full Resource Teardown After Evaluation](5.7-Cleanup/5.7.2-Full-Teardown/)

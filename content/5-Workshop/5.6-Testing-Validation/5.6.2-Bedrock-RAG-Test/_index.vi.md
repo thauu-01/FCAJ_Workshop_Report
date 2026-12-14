@@ -16,8 +16,8 @@ Khi chọn điểm đến (ví dụ *Phú Quốc*), hệ thống truy vấn **Am
 
 ## 2. Trợ lý AI Lập Lịch trình & Trừ lượt VIP
 
-Khi khởi tạo lịch trình mới (qua văn bản hoặc ảnh chụp địa danh Vision), hệ thống trừ đúng -1 lượt AI trong tài khoản VIP và hiển thị số lượt còn lại (VIP • Còn 5 lượt sử dụng) cùng nút + Nạp thêm lượt kết nối cổng thanh toán VNPay:
+Khi khởi tạo lịch trình mới (qua văn bản hoặc ảnh chụp địa danh Vision) bằng **Amazon Bedrock (`global.anthropic.claude-haiku-4-5-20251001-v1:0`)** kèm chuỗi fallback tự động sang Gemini/Groq, hệ thống trừ đúng -1 lượt AI trong tài khoản VIP và hiển thị số lượt còn lại (VIP • Còn 5 lượt sử dụng) cùng nút + Nạp thêm lượt kết nối cổng thanh toán VNPay:
 
-![Giao diện Trợ lý AI tạo lịch trình TravelShare dùng Bedrock Claude Haiku + RAG](images/bedrock-trip-planner.png)
+![Giao diện Trợ lý AI tạo lịch trình TravelShare dùng Bedrock Claude Haiku 4.5 + RAG](images/bedrock-trip-planner.png)
 
 *(Có thể kiểm tra log chi tiết gọi model trên CloudWatch Log Group `/ecs/travelshare-backend-production`.)*

@@ -12,7 +12,7 @@ pre: " <b> 5.6.4. </b> "
 
 ![Thanh toán gói 5 lượt VIP qua cổng VNPay Sandbox](images/vnpay-checkout.png)
 
-2. Sau khi xác nhận OTP ngân hàng test, trình duyệt chuyển về `/payment/vnpay-return` hiển thị **"Thanh Toán Thành Công"** và cộng ngay **+5 lượt VIP** qua luồng SQS FIFO -> Lambda paymentWorker:
+2. Sau khi xác nhận OTP ngân hàng test, máy chủ VNPay gọi IPN tới **API Gateway (HTTP API)** (hoặc ECS xác thực `/payment/vnpay-return`) đẩy vào **Amazon SQS FIFO** (dùng `MessageDeduplicationId = txnRef` để chống trùng lặp) cho **Lambda `travelshare-payment-worker-production`** cộng **+5 lượt AI VIP** và hiển thị **"Thanh Toán Thành Công"**:
 
 ![Xác nhận thanh toán thành công và cộng 5 lượt VIP từ SQS FIFO](images/vnpay-success.png)
 

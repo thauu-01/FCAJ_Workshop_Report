@@ -1,5 +1,5 @@
 ---
-title: "Giám sát Logs, Metrics, Alarms & Troubleshooting (Module 1)"
+title: "Giám sát Logs, Metrics, Alarms & Troubleshooting (Toàn hệ thống)"
 date: 2026-12-10
 weight: 5
 chapter: false

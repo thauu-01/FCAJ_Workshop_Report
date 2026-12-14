@@ -17,7 +17,7 @@ Kiến trúc triển khai thực tế của **TravelShare** đặt hạ tầng c
 ## 2. Phân tích Luồng Dữ liệu (End-to-End Data Flows)
 
 ### Luồng 1 - Truy cập Web SPA & Backend API (Module 1 - Luồng 1, 2, 3, 7)
-1. **(1)** Người dùng phân giải tên miền HTTPS (`https://www.travelshare-vn.cloud-ip.cc` qua **Route 53** hoặc **ClouDNS Free Zone**) gắn chứng chỉ SSL từ **AWS Certificate Manager (us-east-1)**.
+1. **(1)** Người dùng phân giải tên miền HTTPS (`https://travelshare-vn.cloud-ip.cc` qua **Route 53** hoặc **ClouDNS Free Zone**) gắn chứng chỉ SSL từ **AWS Certificate Manager (us-east-1)**.
 2. **(2)** **Amazon CloudFront** định tuyến và phân phối nội dung tĩnh/media qua **Origin Access Control (OAC)**:
    * Đường dẫn tĩnh `/*` -> **S3 Frontend Bucket** (React SPA, private).
    * Đường dẫn media `/uploads/*`, `/processed/*` -> **S3 Media Vault Bucket** (private).

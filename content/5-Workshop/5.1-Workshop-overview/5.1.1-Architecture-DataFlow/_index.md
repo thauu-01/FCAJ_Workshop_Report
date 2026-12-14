@@ -17,7 +17,7 @@ The production deployment architecture of **TravelShare** provisions core infras
 ## 2. End-to-End Data Flows
 
 ### Flow 1 - HTTPS Web SPA & Backend API Routing (Module 1 - Flows 1, 2, 3 & 7)
-1. **(1)** End users resolve the custom HTTPS domain (`https://www.travelshare-vn.cloud-ip.cc` via **Route 53** or **ClouDNS Free Zone**) secured by an SSL/TLS certificate from **AWS Certificate Manager (us-east-1)**.
+1. **(1)** End users resolve the custom HTTPS domain (`https://travelshare-vn.cloud-ip.cc` via **Route 53** or **ClouDNS Free Zone**) secured by an SSL/TLS certificate from **AWS Certificate Manager (us-east-1)**.
 2. **(2)** **Amazon CloudFront** routes and serves static/media assets through **Origin Access Control (OAC)**:
    * Static SPA (`/*`) -> **S3 Frontend Bucket** (private).
    * Media assets (`/uploads/*`, `/processed/*`) -> **S3 Media Vault Bucket** (private).

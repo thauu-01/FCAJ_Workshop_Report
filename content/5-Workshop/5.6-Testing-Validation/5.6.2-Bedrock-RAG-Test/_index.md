@@ -16,8 +16,8 @@ Selecting a destination (e.g., *Phu Quoc*) queries **Amazon Bedrock Knowledge Ba
 
 ## 2. AI Trip Generator & VIP Credit Deduction
 
-Generating an itinerary (via text or landmark photo Vision) deducts -1 credit from VIP accounts, updates the live quota badge (VIP • 5 credits left), and offers instant + Top-up via VNPay:
+Generating an itinerary (via text or landmark photo Vision) using **Amazon Bedrock (`global.anthropic.claude-haiku-4-5-20251001-v1:0`)** with automatic fallback to Gemini/Groq deducts -1 credit from VIP accounts, updates the live quota badge (VIP • 5 credits left), and offers instant + Top-up via VNPay:
 
-![TravelShare AI Trip Planner powered by Bedrock Claude Haiku + RAG](images/bedrock-trip-planner.png)
+![TravelShare AI Trip Planner powered by Bedrock Claude Haiku 4.5 + RAG](images/bedrock-trip-planner.png)
 
 *(Model invocation logs can be verified inside CloudWatch Log Group `/ecs/travelshare-backend-production`.)*

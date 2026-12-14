@@ -1,5 +1,5 @@
 ---
-title: "CloudWatch Logs, Metrics, Alarms & Troubleshooting (Module 1)"
+title: "CloudWatch Logs, Metrics, Alarms & Troubleshooting (Cross-Module Observability)"
 date: 2026-12-10
 weight: 5
 chapter: false
