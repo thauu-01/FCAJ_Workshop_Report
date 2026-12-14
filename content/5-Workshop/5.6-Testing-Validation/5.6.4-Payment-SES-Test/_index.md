@@ -1,5 +1,5 @@
 ---
-title: "Module 4 Test - VNPay SQS FIFO & Amazon SES"
+title: "Module 5 Test - VNPay SQS FIFO & Amazon SES"
 date: 2026-12-10
 weight: 4
 chapter: false
@@ -24,12 +24,16 @@ pre: " <b> 5.6.4. </b> "
 
 ## 2. Verifying 6-Digit OTP & E-Invoice Delivery via Amazon SES
 
-1. **6-Digit OTP Emails (Registration & Password Reset):** Users receive OTP codes from `noreply@travelshare-vn.cloud-ip.cc` and verify directly in the UI (10-minute TTL):
+1. **6-Digit OTP Emails (Registration & Password Reset):** Users receive OTP codes from `noreply@travelshare-vn.cloud-ip.cc` directly in their Inbox (for example, `9 8 1 4 9 5`) and verify directly in the UI (10-minute TTL):
 
 ![6-digit Email OTP verification UI powered by Amazon SES](images/ses-otp-verify-ui.png)
 
-![Password reset OTP email delivered via Amazon SES](images/ses-otp-email.png)
+![Password reset OTP email delivered to Inbox via Amazon SES](images/ses-otp-email.png)
 
-2. **Automated VNPay E-Invoice Emails:** Immediately after Lambda paymentWorker adds credits, **Amazon SES** sends a formatted receipt with transaction reference, credits added, and amount paid:
+2. **Automated VNPay E-Invoice Emails:** Immediately after Lambda paymentWorker adds credits, **Amazon SES** sends a formatted receipt to the Inbox with order reference (for example, `#TS17972359497276`), credits added, and amount paid:
 
 ![Automated VNPay e-invoice email delivered by Amazon SES](images/ses-einvoice-email.png)
+
+3. **Amazon SES Delivery Metrics (Account Dashboard):** The metrics dashboard in ap-southeast-1 confirms successful email deliveries (Sends) with a 0% Rejects rate after Production Access and DKIM/SPF/DMARC configuration:
+
+![Amazon SES Account Dashboard metrics showing Sends and 0% Rejects](images/ses-account-metrics.png)
