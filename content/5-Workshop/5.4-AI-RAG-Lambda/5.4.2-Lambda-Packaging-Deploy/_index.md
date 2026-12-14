@@ -47,7 +47,9 @@ Compress-Archive -Path .\aws\lambda\paymentWorker\* -DestinationPath .\aws\lambd
 
 ![Lambda travelshare-payment-worker-production overview with SQS FIFO trigger](images/lambda-payment-worker-sqs.png)
 
-2. Upload `paymentWorker.zip` and set **Handler** to **`handler.handler`**.
+2. Under **Code -> Update from -> .zip file**, upload `paymentWorker.zip` and set **Handler** to **`handler.handler`**:
+
+![Selecting Update from a .zip file in the AWS Lambda Console Code tab](images/lambda-upload-zip.png)
 3. Under **Configuration -> Environment variables**, configure:
    * `MONGODB_URI` & `VNPAY_HASH_SECRET`
    * `SES_DOMAIN`: `travelshare-vn.cloud-ip.cc`

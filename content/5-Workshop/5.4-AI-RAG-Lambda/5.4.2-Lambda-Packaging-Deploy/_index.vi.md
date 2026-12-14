@@ -47,7 +47,9 @@ Compress-Archive -Path .\aws\lambda\paymentWorker\* -DestinationPath .\aws\lambd
 
 ![Tổng quan Lambda travelshare-payment-worker-production kết nối trigger SQS FIFO](images/lambda-payment-worker-sqs.png)
 
-2. Tab **Code -> Upload from -> .zip file** -> tải lên `paymentWorker.zip`, sau đó đổi **Handler** sang **`handler.handler`**.
+2. Tab **Code -> Update from -> .zip file** -> tải lên `paymentWorker.zip`, sau đó đổi **Handler** sang **`handler.handler`**:
+
+![Chọn Update from a .zip file trong tab Code của AWS Lambda Console](images/lambda-upload-zip.png)
 3. Tab **Configuration -> Environment variables -> Edit** -> thêm đầy đủ các biến:
    * `MONGODB_URI` & `VNPAY_HASH_SECRET`
    * `SES_DOMAIN`: `travelshare-vn.cloud-ip.cc`
