@@ -71,9 +71,9 @@ Tham gia buổi Kickoff tại Văn phòng AWS đã mang lại cho em nhiều gi�
 
 ### 4.1. Báo cáo tình trạng Check-in trên Hệ thống Portal
 * **Thời gian quy định:** Ca sáng (Shift 9:00 AM), khung giờ check-in từ **08:30 - 09:00**, ngày **26/09/2026** tại Tầng 26 Bitexco.
-* **Sự cố kỹ thuật gặp phải:** Khi em có mặt tại văn phòng AWS và thực hiện thao tác check-in trên hệ thống cổng điện tử sinh viên `hcm-portal.awsfcaj.com`, hệ thống đã phát sinh lỗi kỹ thuật máy chủ và hiển thị thông báo:
+* **Sự cố kỹ thuật gặp phải:** Khi em có mặt tại văn phòng AWS và thực hiện thao tác check-in trên hệ thống Portal, hệ thống đã phát sinh lỗi kỹ thuật máy chủ và hiển thị thông báo:
   > *"Failed to check in: Request failed with status code 404"*
-* Dưới đây là ảnh chụp màn hình ghi nhận lỗi trực tiếp tại thời điểm đó:
+* **Ghi nhận:** Đã check-in trực tiếp với bảo vệ. Dưới đây là ảnh chụp màn hình ghi nhận lỗi trực tiếp tại thời điểm đó:
 
 ![Lỗi 404 khi Check-in trên Portal](images/event1-checkin-error.jpg)
 

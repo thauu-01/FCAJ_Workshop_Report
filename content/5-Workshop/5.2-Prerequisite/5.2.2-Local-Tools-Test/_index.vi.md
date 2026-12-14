@@ -24,8 +24,6 @@ pre: " <b> 5.2.2. </b> "
    winget install -e --id Amazon.AWSCLI
    ```
 
-![Cài đặt AWS CLI v2 thành công trên Windows PowerShell](images/aws-cli-install.png)
-
 2. Mở lại PowerShell và đăng nhập bằng Access Key đã tạo ở bước 5.2.1:
    ```powershell
    aws configure
@@ -35,9 +33,7 @@ pre: " <b> 5.2.2. </b> "
    # Default output format: json
    ```
 
-3. Kiểm tra Docker Desktop đang ở trạng thái Engine Running để sẵn sàng build image `travelshare-backend` và chạy container `public.ecr.aws/lambda/nodejs:20`:
-
-![Docker Desktop quản lý image travelshare-backend trên máy cục bộ](images/docker-desktop-image.png)
+3. Đảm bảo **Docker Desktop** đang ở trạng thái Engine Running để sẵn sàng build image `travelshare-backend` và chạy container `public.ecr.aws/lambda/nodejs:20`.
 
 ---
 

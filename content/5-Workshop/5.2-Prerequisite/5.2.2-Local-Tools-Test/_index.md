@@ -24,8 +24,6 @@ pre: " <b> 5.2.2. </b> "
    winget install -e --id Amazon.AWSCLI
    ```
 
-![Installing AWS CLI v2 on Windows PowerShell](images/aws-cli-install.png)
-
 2. Restart PowerShell and configure credentials from Step 5.2.1:
    ```powershell
    aws configure
@@ -35,9 +33,7 @@ pre: " <b> 5.2.2. </b> "
    # Default output format: json
    ```
 
-3. Ensure Docker Desktop is running to build `travelshare-backend` and package Lambda functions with `public.ecr.aws/lambda/nodejs:20`:
-
-![Docker Desktop showing local travelshare-backend container image](images/docker-desktop-image.png)
+3. Ensure **Docker Desktop** is running to build `travelshare-backend` and package Lambda functions with `public.ecr.aws/lambda/nodejs:20`.
 
 ---
 

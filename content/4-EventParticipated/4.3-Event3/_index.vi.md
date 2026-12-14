@@ -33,7 +33,7 @@ Mục tiêu chính của sự kiện bao gồm:
 Trong suốt gần 3 giờ diễn ra tại tầng 26 Bitexco Financial Tower, sự kiện mang đến nhiều nội dung giá trị từ cả chuyên gia đầu ngành lẫn các bạn sinh viên Builders:
 
 ### 2.1. Chia sẻ định hướng: Hành trình đồng hành cùng thế hệ nhà phát triển trẻ (Anh Gia Hưng - FCAJ)
-Từ bản ghi âm trực tiếp tại khán phòng, phần chia sẻ của anh Gia Hưng đã mang lại một cái nhìn rất thực tế và thẳng thắn về bức tranh nhân lực ngành công nghệ:
+Phần chia sẻ trực tiếp của anh Gia Hưng tại khán phòng đã mang lại một cái nhìn rất thực tế và thẳng thắn về bức tranh nhân lực ngành công nghệ:
 * **Thực tế khắc nghiệt của thị trường tuyển dụng:** Công nghệ thay đổi với tốc độ chóng mặt, kéo theo yêu cầu của doanh nghiệp đối với sinh viên ngày càng cao ngay từ vị trí thực tập (intern). Việc chỉ học để "qua môn" hoặc cầm tấm bằng đại học không còn là lợi thế cạnh tranh mà chỉ là điều kiện tối thiểu.
 * **Những con số biết nói:** Với khoảng **70.000 sinh viên IT** ra trường mỗi năm tại Việt Nam, trong một đợt tuyển dụng quy mô khoảng 120 doanh nghiệp lớn nhưng tổng chỉ có **4 vị trí fresher** cho gần **1.000 sinh viên** tham gia. Để xây dựng một sự nghiệp vững chắc, sinh viên cần nỗ lực để lọt vào nhóm **top 0.5%**.
 * **Triết lý hành động cho Builders:** Câu hỏi quyết định không còn là *"bạn học gì"*, mà là *"bạn làm được sản phẩm gì, giải quyết được bài toán thực tế nào, và bao nhiêu người biết đến sản phẩm bạn đã làm"*.
@@ -66,9 +66,9 @@ Tham dự **AWS Student Community Day Vietnam 2026** giúp em rút ra nhiều b�
 
 ### 4.1. Báo cáo tình trạng Check-in trên Hệ thống Portal
 * **Thời gian quy định:** Ca sáng (Shift 9:00 AM), khung giờ check-in từ **09:00 - 10:00**, ngày **21/11/2026** tại Tầng 26 Bitexco.
-* **Sự cố kỹ thuật gặp phải:** Khi em có mặt tại văn phòng AWS và thực hiện thao tác check-in trên hệ thống cổng điện tử sinh viên `hcm-portal.awsfcaj.com`, hệ thống đã phát sinh lỗi kỹ thuật máy chủ và hiển thị thông báo:
+* **Sự cố kỹ thuật gặp phải:** Khi em có mặt tại văn phòng AWS và thực hiện thao tác check-in trên hệ thống Portal, hệ thống đã phát sinh lỗi kỹ thuật máy chủ và hiển thị thông báo:
   > *"Failed to check in: Request failed with status code 404"*
-* **Ghi nhận:** Đã check-in với bảo vệ. Dưới đây là ảnh chụp màn hình ghi nhận lỗi trực tiếp tại thời điểm đó:
+* **Ghi nhận:** Đã check-in trực tiếp với bảo vệ. Dưới đây là ảnh chụp màn hình ghi nhận lỗi trực tiếp tại thời điểm đó:
 
 ![Lỗi 404 khi Check-in trên Portal tại sự kiện ngày 21/11/2026](images/event3-checkin-error.jpg)
 

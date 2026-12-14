@@ -16,13 +16,17 @@ pre: " <b> 5.3.3. </b> "
    * `MONGODB_URI`: chuỗi kết nối MongoDB Atlas M0.
    * `JWT_SECRET`, `JWT_REFRESH_SECRET`, `ADMIN_SECRET_KEY`: chuỗi bảo mật ngẫu nhiên `>= 32` ký tự.
    * `VNPAY_TMN_CODE`, `VNPAY_HASH_SECRET`: thông số Merchant VNPay Sandbox.
-3. Bấm **Save**.
+3. Bấm **Save** *(lưu ý các giá trị bí mật trong ảnh minh họa bên dưới đã được làm mờ để đảm bảo an toàn)*:
+
+![Cập nhật giá trị bí mật trên cửa sổ Edit secret value của AWS Secrets Manager](images/secrets-manager-edit.png)
 
 ---
 
 ## Bước 2 - Xác nhận Email Cảnh báo Amazon SNS
 
-Kiểm tra hộp thư của `AlertEmail` đã nhập ở CloudFormation -> mở email có tiêu đề **AWS Notification - Subscription Confirmation** và bấm **Confirm subscription** để kích hoạt luồng nhận cảnh báo từ CloudWatch Alarms.
+Kiểm tra hộp thư của `AlertEmail` đã nhập ở CloudFormation -> mở email có tiêu đề **AWS Notification - Subscription Confirmation** và bấm **Confirm subscription** để kích hoạt luồng nhận cảnh báo từ CloudWatch Alarms:
+
+![Email xác nhận đăng ký nhận cảnh báo từ Amazon SNS Topic travelshare-admin-alerts-production](images/sns-confirm-subscription.png)
 
 ---
 
@@ -41,7 +45,7 @@ Kiểm tra hộp thư của `AlertEmail` đã nhập ở CloudFormation -> mở 
 
 *(Trường hợp chạy thử trong chế độ Sandbox chưa gắn tên miền, Amazon SES cho phép xác minh nhanh bằng địa chỉ email cá nhân qua liên kết xác nhận gửi về Gmail như hình dưới:)*
 
-![Email xác minh địa chỉ người gửi từ Amazon SES tại ap-southeast-1](images/ses-email-verification-request.jpg)
+![Email xác minh địa chỉ người gửi từ Amazon SES tại ap-southeast-1](images/ses-email-verification-request.png)
 
 ---
 
@@ -49,7 +53,7 @@ Kiểm tra hộp thư của `AlertEmail` đã nhập ở CloudFormation -> mở 
 
 1. Khi trạng thái Identity chuyển thành **`Verified`**, mở **SES -> Account dashboard** (hoặc **Get set up**) -> bấm **Request production access**.
 
-![Amazon SES Dashboard xác nhận Identity Verified và sẵn sàng xin Production Access](images/ses-verified-dashboard.jpg)
+![Amazon SES Dashboard xác nhận Identity Verified và sẵn sàng xin Production Access](images/ses-verified-dashboard.png)
 
 2. Điền thông tin đăng ký thoát Sandbox để gửi được email OTP & hóa đơn tới mọi người dùng:
    * **Mail type:** `Transactional`

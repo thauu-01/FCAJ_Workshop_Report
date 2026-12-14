@@ -33,7 +33,7 @@ The core objectives of the event included:
 Held over nearly three hours on the 26th floor of Bitexco Financial Tower, the event combined candid career guidance, enterprise security deep-dives, and student-led sessions:
 
 ### 2.1. Keynote Sharing: Supporting the Next Generation of Young Developers (Mr. Gia Hung - FCAJ)
-Captured from the live hall recording, Mr. Gia Hung delivered an unfiltered perspective on today's tech talent market:
+Mr. Gia Hung delivered an unfiltered, candid perspective on today's tech talent market:
 * **A Highly Competitive Hiring Landscape:** Rapid technological shifts have raised enterprise expectations even for entry-level and internship roles. Passing university courses or holding a degree is now merely a baseline requirement rather than a competitive edge.
 * **Reality in Numbers:** With roughly **70,000 IT graduates** entering the Vietnamese market each year, a major hiring cycle across ~120 large enterprises yielded only **4 fresher positions** for nearly **1,000 applicants**. Building a resilient career requires striving to rank among the **top 0.5%**.
 * **Actionable Mindset for Builders:** What matters most is no longer just *"what you studied,"* but *"what real product you can build, what real problem you solve, and how many people recognize your solution."*
@@ -66,9 +66,9 @@ Attending **AWS Student Community Day Vietnam 2026** reinforced several critical
 
 ### 4.1. Portal Check-in Incident Report
 * **Designated Schedule:** Morning Shift (9:00 AM Shift), official check-in window between **09:00 - 10:00**, on **November 21, 2026** at Bitexco 26th Floor.
-* **System Incident:** Upon arriving on-site at the AWS Vietnam Office and attempting to check in via the student portal (`hcm-portal.awsfcaj.com`), the web application encountered a server error returning an HTTP 404 status:
+* **System Incident:** Upon arriving on-site at the AWS Vietnam Office and attempting to check in via the Portal system, the web application encountered a server error returning an HTTP 404 status:
   > *"Failed to check in: Request failed with status code 404"*
-* **Note:** Checked in with security. The screenshot below documents the live error modal encountered on the portal at that time:
+* **Note:** Checked in directly with security. The screenshot below documents the live error modal encountered on the Portal at that time:
 
 ![Portal Check-in 404 Error at November 21, 2026 Event](images/event3-checkin-error.jpg)
 

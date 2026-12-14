@@ -71,9 +71,9 @@ Attending the Kickoff Event provided immense practical value for my ongoing inte
 
 ### 4.1. Portal Check-in Incident Report
 * **Designated Schedule:** Morning Shift (9:00 AM Shift), official check-in window between **08:30 - 09:00**, on **September 26, 2026** at Bitexco 26th Floor.
-* **System Incident:** Upon arriving on-site at the AWS Vietnam Office and attempting to check in via the student portal (`hcm-portal.awsfcaj.com`), the web application encountered a server error returning an HTTP 404 status:
+* **System Incident:** Upon arriving on-site at the AWS Vietnam Office and attempting to check in via the Portal system, the web application encountered a server error returning an HTTP 404 status:
   > *"Failed to check in: Request failed with status code 404"*
-* The screenshot below documents the live error modal encountered on the portal during the check-in window:
+* **Note:** Checked in directly with security. The screenshot below documents the live error modal encountered on the Portal during the check-in window:
 
 ![Portal Check-in 404 Error](images/event1-checkin-error.jpg)
 

@@ -16,13 +16,17 @@ pre: " <b> 5.3.3. </b> "
    * `MONGODB_URI`: MongoDB Atlas M0 connection string.
    * `JWT_SECRET`, `JWT_REFRESH_SECRET`, `ADMIN_SECRET_KEY`: cryptographically strong strings (`>= 32` chars).
    * `VNPAY_TMN_CODE`, `VNPAY_HASH_SECRET`: VNPay Sandbox merchant parameters.
-3. Click **Save**.
+3. Click **Save** *(note that production secret values below are redacted for security)*:
+
+![Updating secret values inside the AWS Secrets Manager Edit secret value modal](images/secrets-manager-edit.png)
 
 ---
 
 ## Step 2 - Confirm Amazon SNS Alert Subscription
 
-Open the `AlertEmail` inbox, locate the **AWS Notification - Subscription Confirmation** email, and click **Confirm subscription** so CloudWatch Alarms can deliver alerts.
+Open the `AlertEmail` inbox, locate the **AWS Notification - Subscription Confirmation** email, and click **Confirm subscription** so CloudWatch Alarms can deliver alerts:
+
+![Amazon SNS Subscription Confirmation email for travelshare-admin-alerts-production](images/sns-confirm-subscription.png)
 
 ---
 
@@ -41,7 +45,7 @@ Open the `AlertEmail` inbox, locate the **AWS Notification - Subscription Confir
 
 *(If testing in SES Sandbox before attaching a custom domain, Amazon SES also supports verifying an individual email address via the confirmation link sent to your inbox:)*
 
-![Amazon SES Email Address Verification Request email in ap-southeast-1](images/ses-email-verification-request.jpg)
+![Amazon SES Email Address Verification Request email in ap-southeast-1](images/ses-email-verification-request.png)
 
 ---
 
@@ -49,7 +53,7 @@ Open the `AlertEmail` inbox, locate the **AWS Notification - Subscription Confir
 
 1. Once the domain identity becomes **`Verified`**, open **SES -> Account dashboard** -> click **Request production access**.
 
-![Amazon SES Dashboard verifying domain status prior to production access](images/ses-verified-dashboard.jpg)
+![Amazon SES Dashboard verifying domain status prior to production access](images/ses-verified-dashboard.png)
 
 2. Complete the production access form so OTP and e-invoice emails can reach any recipient:
    * **Mail type:** `Transactional`
