@@ -20,7 +20,7 @@ Workshop này hướng dẫn từng bước triển khai **TravelShare** từ m�
 | :--- | :--- | :--- |
 | **Mạng & Hạ tầng lõi** (VPC, Subnets, IGW, NAT, ALB, ECS, 3 S3 Buckets, CloudFront OAC, SQS FIFO/DLQ, API Gateway, SNS, Alarms) | **AWS CloudFormation (.yml)** | Tự động hóa đồng bộ toàn bộ hạ tầng phức tạp, dễ tái tạo và xóa sạch sau demo. |
 | **Bí mật & Dữ liệu** (Secrets Manager values, xác nhận SNS email, 12 file rag-data) | **AWS Management Console** | Không lưu mật khẩu trong template .yml; thao tác Console an toàn khi Update Stack. |
-| **AI & Domain mở rộng** (Bedrock Model Access, Knowledge Base + S3 Vectors, SES DKIM & Production Access) | **AWS Console** | Cần tương tác trực quan (chọn model, Sync vector store, xác minh DNS/DKIM). |
+| **AI & Domain mở rộng** (Upload 12 file S3 RAG, quyền IAM Comprehend/Rekognition/Translate, SES DKIM & Production Access) | **AWS Console + CLI** | Cần tương tác trực quan (upload dữ liệu S3, cấp policy AI, xác minh DNS/DKIM và xin Production Access). |
 | **Code Ứng dụng** (Upload ZIP 2 Lambda, Docker push ECR, ECS Revision, Sync Frontend S3) | **AWS CLI + AWS Console** | Cập nhật code ứng dụng độc lập với phần hạ tầng lõi. |
 
 #### Mục con trong phần này:

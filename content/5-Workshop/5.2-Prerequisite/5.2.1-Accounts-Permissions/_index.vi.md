@@ -8,10 +8,10 @@ pre: " <b> 5.2.1. </b> "
 
 ## 1. Tài khoản AWS & Quyền hạn IAM
 
-1. Đăng nhập [AWS Management Console](https://console.aws.amazon.com/) bằng IAM User có quyền AdministratorAccess để có thể tạo CloudFormation Stack, IAM Roles, VPC, ECS Fargate, S3, CloudFront, Lambda, SQS, API Gateway, Bedrock, SES, Secrets Manager, CloudWatch, SNS và ACM.
+1. Đăng nhập [AWS Management Console](https://console.aws.amazon.com/) bằng IAM User có quyền AdministratorAccess để có thể tạo CloudFormation Stack, IAM Roles, VPC, ECS Fargate, S3, CloudFront, Lambda, SQS, API Gateway, Rekognition, Comprehend, Translate, Location Service, SES, Secrets Manager, CloudWatch, SNS và ACM.
 2. **Quy tắc chọn Region xuyên suốt Workshop:**
    * Chỉ bước xin chứng chỉ SSL trên **ACM** cho CloudFront thực hiện tại **us-east-1 (N. Virginia)**.
-   * Toàn bộ hạ tầng chính, Bedrock, Lambda và CloudWatch triển khai tại **ap-southeast-1 (Singapore)**.
+   * Toàn bộ hạ tầng chính, dịch vụ AI (Comprehend, Rekognition, Translate), Lambda và CloudWatch triển khai tại **ap-southeast-1 (Singapore)**.
 3. **Tạo Access Key & Bật MFA bảo mật tài khoản AWS:**
    * Bật **Multi-factor authentication (MFA)** để bảo vệ tài khoản khỏi truy cập trái phép.
    * Vào **IAM -> Security credentials -> Access keys -> Create access key**, chọn mục đích **Command Line Interface (CLI)**, lưu file .csv chứa Access Key ID (AKIA...) và Secret Access Key:

@@ -15,11 +15,11 @@ pre: " <b> 5.5.2. </b> "
 2. Chọn revision đang **Active** mới nhất -> bấm **Create new revision**.
 3. Trong container `travelshare-backend`, giữ nguyên các biến **ValueFrom** trỏ về **AWS Secrets Manager** (`MONGODB_URI`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `VNPAY_HASH_SECRET`, `VNPAY_TMN_CODE`) và cập nhật các biến **Value** vận hành thật:
    * `USE_AWS_MOCK` = `false`
-   * `BEDROCK_KNOWLEDGE_BASE_ID` = `<Knowledge Base ID từ mục 5.4.1>`
-   * `BEDROCK_MODEL_ID` = `global.anthropic.claude-haiku-4-5-20251001-v1:0`
+   * `AI_PROVIDER` = `aws-native` *(chạy tổ hợp Amazon Comprehend + Rekognition + Translate + S3 RAG thay cho Bedrock)*
+   * `S3_RAG_BUCKET` = `<RAGKnowledgeBucketName>`
    * `SES_DOMAIN` = `travelshare-vn.cloud-ip.cc`
    * `SES_FROM_EMAIL` = `TravelShare <noreply@travelshare-vn.cloud-ip.cc>`
-   * `APP_URL` = `https://www.travelshare-vn.cloud-ip.cc`
+   * `APP_URL` = `https://travelshare-vn.cloud-ip.cc`
    * `CORS_STRICT` = `true`
 4. Bấm **Create** để lưu Revision mới (LATEST).
 

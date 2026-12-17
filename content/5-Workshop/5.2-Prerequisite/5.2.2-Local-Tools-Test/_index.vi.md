@@ -39,7 +39,7 @@ pre: " <b> 5.2.2. </b> "
 
 ## 3. Kiểm thử Local-First Mock trước khi lên AWS
 
-Chạy bộ test tự động ở chế độ `USE_AWS_MOCK=true` để xác nhận toàn bộ nghiệp vụ Backend (Presigned URL, Rekognition Mock, Bedrock Mock, Location Mock, SQS/SES Mock) hoạt động chuẩn xác:
+Chạy bộ test tự động ở chế độ `USE_AWS_MOCK=true` để xác nhận toàn bộ nghiệp vụ Backend (Presigned URL, Rekognition Mock, Comprehend/Translate Mock, S3 RAG Mock, Location Mock, SQS/SES Mock) hoạt động chuẩn xác:
 
 ```powershell
 npm --prefix backend test

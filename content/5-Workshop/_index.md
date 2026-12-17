@@ -23,8 +23,8 @@ The guide uses a **Hybrid Infrastructure as Code (AWS CloudFormation + AWS Manag
    * [5.3.1. Domain DNS (Route 53 / ClouDNS) & ACM SSL (us-east-1)](5.3-Base-Infrastructure/5.3.1-Domain-ACM-SSL/)
    * [5.3.2. CloudFormation Core Deployment & CloudFront Setup](5.3-Base-Infrastructure/5.3.2-CloudFormation-Core/)
    * [5.3.3. Secrets Manager, SNS Alerts & Amazon SES Verification](5.3-Base-Infrastructure/5.3.3-Secrets-SNS-SES/)
-4. **[5.4. Bedrock RAG & AWS Lambda Packaging](5.4-AI-RAG-Lambda/)**
-   * [5.4.1. Amazon Bedrock Access & Knowledge Base (S3 Vectors)](5.4-AI-RAG-Lambda/5.4.1-Bedrock-KnowledgeBase/)
+4. **[5.4. S3 RAG, AWS AI Services & Lambda Packaging](5.4-AI-RAG-Lambda/)**
+   * [5.4.1. S3 Travel Guides RAG & AWS AI IAM Permissions](5.4-AI-RAG-Lambda/5.4.1-Bedrock-KnowledgeBase/)
    * [5.4.2. Docker Linux Packaging & Lambda Worker Configuration](5.4-AI-RAG-Lambda/5.4.2-Lambda-Packaging-Deploy/)
 5. **[5.5. Deploying Backend ECS Fargate & Frontend CloudFront](5.5-Deploy-ECS-Frontend/)**
    * [5.5.1. Build Backend Docker Image & Push to Amazon ECR](5.5-Deploy-ECS-Frontend/5.5.1-ECR-Docker-Push/)
@@ -32,8 +32,8 @@ The guide uses a **Hybrid Infrastructure as Code (AWS CloudFormation + AWS Manag
    * [5.5.3. Build React SPA, Sync to S3 & Invalidate CloudFront](5.5-Deploy-ECS-Frontend/5.5.3-Frontend-S3-CloudFront/)
 6. **[5.6. Testing, Observability & Live Demo Evidence](5.6-Testing-Validation/)**
    * [5.6.1. Module 2 Test - S3 Direct Upload, Lambda Sharp & Rekognition](5.6-Testing-Validation/5.6.1-Media-Pipeline-Test/)
-   * [5.6.2. Module 3 Test - Amazon Bedrock & Knowledge Base RAG](5.6-Testing-Validation/5.6.2-Bedrock-RAG-Test/)
-   * [5.6.3. Modules 4 & 6 Test - Location Routes v2 & Review AI](5.6-Testing-Validation/5.6.3-Location-Review-Test/)
+   * [5.6.2. Module 3 Test - Amazon S3 RAG & Rekognition Visual Trip Planner](5.6-Testing-Validation/5.6.2-Bedrock-RAG-Test/)
+   * [5.6.3. Modules 4 & 6 Test - Location Routes v2 & Comprehend Review AI](5.6-Testing-Validation/5.6.3-Location-Review-Test/)
    * [5.6.4. Module 5 Test - VNPay SQS FIFO & Amazon SES](5.6-Testing-Validation/5.6.4-Payment-SES-Test/)
    * [5.6.5. CloudWatch Logs, Metrics, Alarms & Troubleshooting (Cross-Module Observability)](5.6-Testing-Validation/5.6.5-CloudWatch-Monitoring/)
 7. **[5.7. Resource Clean-up](5.7-Cleanup/)**

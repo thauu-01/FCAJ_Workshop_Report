@@ -8,7 +8,7 @@ pre: " <b> 5.2.1. </b> "
 
 ## 1. AWS Account & IAM Permissions
 
-1. Sign in to the [AWS Management Console](https://console.aws.amazon.com/) with an IAM User holding AdministratorAccess to provision CloudFormation, IAM Roles, VPC, ECS Fargate, S3, CloudFront, Lambda, SQS, API Gateway, Bedrock, SES, Secrets Manager, CloudWatch, SNS, and ACM.
+1. Sign in to the [AWS Management Console](https://console.aws.amazon.com/) with an IAM User holding AdministratorAccess to provision CloudFormation, IAM Roles, VPC, ECS Fargate, S3, CloudFront, Lambda, SQS, API Gateway, Rekognition, Comprehend, Translate, Location Service, SES, Secrets Manager, CloudWatch, SNS, and ACM.
 2. **Strict Region Rule:**
    * Use **us-east-1 (N. Virginia)** solely when requesting the **ACM SSL Certificate** for CloudFront.
    * Use **ap-southeast-1 (Singapore)** for all core infrastructure, AI services, Lambdas, and monitoring.
