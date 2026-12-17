@@ -36,7 +36,7 @@ Giải pháp đề xuất hiện đại hóa toàn diện **TravelShare** lên h
 ### 2.1. Phân tầng kiến trúc tổng thể trên AWS
 - **Tầng Edge, DNS & CDN (Global + us-east-1):** Quản lý tên miền HTTPS qua **Amazon Route 53** hoặc **ClouDNS Free Zone** kết hợp chứng chỉ SSL từ **AWS Certificate Manager (ACM)** tại us-east-1; phân phối SPA React (S3 Frontend), ảnh media (S3 Media Vault) qua **Amazon CloudFront (OAC)** và định tuyến `/api/*` về **ALB**.
 - **Tầng Mạng & Compute (ap-southeast-1, VPC Multi-AZ):** Tách biệt **Public Subnets** (chứa ALB, NAT Gateway, Internet Gateway) và **Private Subnets** (chứa **Amazon ECS on AWS Fargate** và **S3 Gateway Endpoint** miễn phí). Backend Node.js/Express kéo image từ **Amazon ECR**, nạp biến mật khẩu vào RAM từ **AWS Secrets Manager** và kết nối **MongoDB Atlas (M0)** qua NAT Gateway (TLS :27017).
-- **Tầng Xử lý Hướng sự kiện, AI & Giám sát:** Tách riêng luồng xử lý ảnh bất đồng bộ (**S3 Event -> Lambda -> Rekognition/Translate**), luồng AI & bản đồ (**Bedrock Claude Haiku 4.5 + S3 Vectors RAG + Location Routes v2**), luồng thanh toán bất đồng bộ (**API Gateway -> SQS FIFO + DLQ -> Lambda -> Amazon SES**) và tầng quan sát (**CloudWatch Logs/Metrics/Alarms -> Amazon SNS**).
+- **Tầng Xử lý Hướng sự kiện, AI & Giám sát:** Tách riêng luồng xử lý ảnh bất đồng bộ (**S3 Event -> Lambda -> Rekognition/Translate**), luồng AI & bản đồ (**S3 Direct RAG + Rekognition Vision + Comprehend/Translate + Location Routes v2**, thay thế Bedrock để tránh giới hạn quota 429), luồng thanh toán bất đồng bộ (**API Gateway -> SQS FIFO + DLQ -> Lambda -> Amazon SES**) và tầng quan sát (**CloudWatch Logs/Metrics/Alarms -> Amazon SNS**).
 
 ### 2.2. Thiết kế theo 6 Module tích hợp AWS
 
@@ -44,10 +44,10 @@ Giải pháp đề xuất hiện đại hóa toàn diện **TravelShare** lên h
 | :--- | :--- | :--- |
 | **Module 1 - Hạ tầng Lõi, Compute, Custom Domain & Giám sát** | Amazon VPC (2 AZ), ALB, NAT Gateway, S3 Gateway Endpoint, Amazon ECS on AWS Fargate, Amazon ECR, AWS Secrets Manager, Route 53 / ClouDNS + ACM (us-east-1), Amazon CloudFront (OAC) + S3 Frontend, Amazon CloudWatch, Amazon SNS | Phân phối React SPA (`S3 Frontend`) và proxy `/api/*` qua **CloudFront (OAC)** tới **ALB** và container **ECS Fargate** trong **Private Subnets** (không có Public IP). Nạp secret vào RAM từ **Secrets Manager**, kết nối S3 qua **S3 Gateway Endpoint** miễn phí và MongoDB Atlas M0 qua **NAT Gateway**. Giám sát bằng CloudWatch Logs/Metrics và 3 Alarm (vnpay-dlq-not-empty, moderation-flagged-high, bedrock-high-latency) gửi cảnh báo qua SNS. |
 | **Module 2 - Media Pipeline hướng sự kiện** | Amazon S3 (Private Bucket), AWS Lambda (imageProcessor), Amazon Rekognition, Amazon Translate, Amazon CloudFront (OAC) | Trình duyệt xin **Presigned PUT URL** và tải ảnh trực tiếp lên S3 uploads/ (không qua backend). S3 Event kích hoạt Lambda dùng **Sharp** (biên dịch trên Docker Amazon Linux) tạo 3 bản WebP (150w, 600w, 1200w) vào processed/, gọi **Rekognition** (`DetectLabels` + `DetectModerationLabels`), dịch nhãn sang tiếng Việt qua **Translate**, tự động gắn tags & `category_id` vào MongoDB Atlas và phân phối ảnh qua **CloudFront OAC**. |
-| **Module 3 - AI Đa phương tiện & RAG** | Amazon Bedrock (`global.anthropic.claude-haiku-4-5-20251001-v1:0`), Bedrock Knowledge Base, Amazon S3 Vectors, Titan Text Embeddings v2 | Sinh lịch trình từ văn bản hoặc ảnh chụp địa danh (Multimodal Vision) dựa trên **12 bộ cẩm nang du lịch Việt Nam** (`aws/rag-data/*.md`) đã lập chỉ mục trong **S3 Vectors** (tiết kiệm chi phí vượt trội so với OpenSearch Serverless). Giữ **Gemini Flash** và **Groq** làm chuỗi fallback tự động khi cần. |
+| **Module 3 - AI Đa phương tiện & S3 Direct RAG** | Amazon S3 (`RAGKnowledgeBucket/travel-guides/`), Amazon Rekognition (`DetectLabels` + `DetectText`), Amazon Location Service | Đọc trực tiếp **12 bộ cẩm nang du lịch Việt Nam** (`aws/rag-data/*.md`) từ Amazon S3 qua S3 Gateway Endpoint miễn phí (không tốn phí Vector DB); nhận diện địa danh từ ảnh tải lên qua **Amazon Rekognition** (bộ chấm điểm trọng số 12 địa danh) kết hợp dữ liệu DB để lập lịch trình tối ưu (thay thế Bedrock tránh lỗi 429). |
 | **Module 4 - Tối ưu lộ trình bản đồ** | Amazon Location Service (Routes API v2 - `@aws-sdk/client-geo-routes`) | Gọi `CalculateRouteMatrix` tính khoảng cách và thời gian di chuyển thực tế giữa các điểm tham quan, áp dụng thuật toán sắp xếp lộ trình tối ưu và vẽ tuyến đường bám theo đường phố thực tế (Polyline) trên bản đồ Leaflet. |
 | **Module 5 - Thanh toán bất đồng bộ & Email giao dịch** | Amazon API Gateway (HTTP API), Amazon SQS FIFO, SQS Dead-Letter Queue (maxReceiveCount = 3), AWS Lambda (paymentWorker), Amazon SES | Đệm sự kiện thanh toán VNPay vào **SQS FIFO** (dùng `txnRef` làm `MessageDeduplicationId` để đảm bảo xử lý lũy đẳng - idempotent). **Lambda Payment Worker** cộng credit vào MongoDB Atlas và gọi **Amazon SES** (đã xác thực Easy DKIM RSA_2048_BIT, SPF, DMARC) gửi hóa đơn điện tử và mã OTP 6 số. |
-| **Module 6 - Phân tích đánh giá AI & Dịch thuật** | Amazon Bedrock (Claude Haiku 4.5), Amazon Translate | Dưới mỗi bài viết có nút bấm theo yêu cầu (*"Phân tích Đánh giá bằng AI"*), tổng hợp bình luận tiếng Việt và trả JSON có cấu trúc gồm: tỷ lệ hài lòng, cảm xúc tổng thể, danh sách ưu điểm (Pros), nhược điểm (Cons), tóm tắt và tùy chọn dịch sang tiếng Anh qua **Amazon Translate**. |
+| **Module 6 - Phân tích đánh giá AI & Dịch thuật** | Amazon Comprehend (`DetectSentiment`, `DetectKeyPhrases`), Amazon Translate | Dưới mỗi bài viết có nút bấm theo yêu cầu (*"Phân tích Đánh giá bằng AI"*), dịch bình luận tiếng Việt sang tiếng Anh bằng **Amazon Translate**, gọi **Amazon Comprehend** phân tích cảm xúc và cụm từ khóa nổi bật, sau đó dịch kết quả ngược về tiếng Việt qua **Amazon Translate** (hỗ trợ xem bản tiếng Anh trực tiếp). |
 
 ### 2.3. Nguyên tắc Local-First ("Code Once, Switch Anywhere")
 Toàn bộ dịch vụ AWS SDK ở backend được đóng gói trong thư mục `backend/src/aws/` cùng biến kiểm soát môi trường (`USE_AWS_MOCK` / `isAWSEnabled`):
@@ -68,9 +68,10 @@ Toàn bộ dịch vụ AWS SDK ở backend được đóng gói trong thư mục
 2. **Luồng tải ảnh & kiểm duyệt tự động (Event-Driven Media):**
    - Browser gọi `POST /api/upload/presign` -> nhận Presigned PUT URL (hết hạn 5 phút) -> PUT ảnh trực tiếp lên S3 uploads/.
    - S3 tự động kích hoạt **Lambda imageProcessor** -> tạo 3 ảnh WebP (150w, 600w, 1200w) -> gọi **Rekognition** (nếu vi phạm nội dung sẽ gắn cờ cảnh báo; nếu hợp lệ sẽ nhận diện nhãn) -> dịch sang tiếng Việt qua **Translate** -> ghi tags và `category_id` vào MongoDB Atlas.
-3. **Luồng lập lịch trình AI (Multimodal + RAG + Routes v2):**
-   - Người dùng nhập yêu cầu hoặc tải ảnh địa danh -> ECS Backend gọi **Bedrock Knowledge Base** (`RetrieveAndGenerate` trên S3 Vectors) lấy thông tin giá vé/giờ mở cửa thực tế -> nhúng vào prompt gọi **Bedrock Claude Haiku 4.5** -> trừ lượt AI của tài khoản VIP và lưu lịch trình.
+3. **Luồng lập lịch trình AI (S3 Direct RAG + Rekognition Vision + Routes v2):**
+   - Người dùng chọn điểm đến hoặc tải ảnh địa danh -> ECS Backend đọc trực tiếp 12 file cẩm nang từ **S3 (`travel-guides/*.md`)** qua **S3 Gateway Endpoint**, kết hợp **Amazon Rekognition** (`DetectLabels` + `DetectText`) nhận diện địa danh và gọi **Amazon Location Routes v2** tối ưu thứ tự tham quan -> trừ lượt AI của tài khoản VIP và lưu lịch trình.
    - Khi xem bản đồ, Frontend gọi `/api/ai/route-matrix` -> Backend gọi **Amazon Location Routes v2** tính ma trận khoảng cách -> Leaflet vẽ lộ trình tối ưu theo đường thực tế.
+   - Dưới mỗi bài viết, nút *"Phân tích Đánh giá bằng AI"* gọi **Amazon Translate (`vi -> en`) -> Amazon Comprehend -> Amazon Translate (`en -> vi`)** để trả về điểm cảm xúc và ưu/nhược điểm.
 4. **Luồng thanh toán VNPay bất đồng bộ & Email SES:**
    - VNPay gửi IPN tới **API Gateway (HTTP API)** (hoặc Backend xác thực `/vnpay-return`) -> đẩy thông điệp vào **SQS FIFO Queue** (chống trùng lặp bằng `txnRef`).
    - **Lambda paymentWorker** lấy thông điệp từ SQS FIFO -> kiểm tra tính lũy đẳng -> cộng lượt AI vào MongoDB Atlas -> gọi **Amazon SES** gửi hóa đơn điện tử. Nếu xử lý lỗi quá 3 lần (maxReceiveCount = 3), bản ghi chuyển sang **SQS Dead-Letter Queue (DLQ)** và kích hoạt **CloudWatch Alarm -> Amazon SNS -> Email Admin**.
@@ -82,7 +83,7 @@ flowchart TD
     S1["1. Chuẩn bị Docker, Node.js 20+, AWS CLI v2 & MongoDB Atlas"] --> S2["2. DNS & SSL (us-east-1): Route 53 hoặc ClouDNS Free Zone + ACM"]
     S2 --> S3["3. CloudFormation Console (ap-southeast-1): Deploy travelshare-phase1-base-infra.yml (DesiredCount=0)"]
     S3 --> S4["4. Console: Điền Secrets Manager, Confirm SNS Email & Verify Amazon SES (DKIM/SPF/DMARC)"]
-    S4 --> S5["5. Console: Mở quyền Bedrock Claude Haiku 4.5, Upload 12 file RAG lên S3 & Sync Knowledge Base (S3 Vectors)"]
+    S4 --> S5["5. Console: Upload 12 file RAG lên S3 & Cấp quyền IAM Comprehend / Rekognition / Translate"]
     S5 --> S6["6. Đóng gói 2 Lambda qua Docker Amazon Linux & Upload ZIP (Handler: handler.handler)"]
     S6 --> S7["7. Build/Push ECR, Cập nhật ECS Task Revision (DesiredCount=1), Build & Sync Frontend S3 + CloudFront Invalidation"]
     S7 --> S8["8. Kiểm thử E2E 6 Module, Giám sát CloudWatch Alarms & Dọn dẹp tài nguyên sau Demo"]
@@ -100,6 +101,7 @@ flowchart TD
 ### 4.2. Các lưu ý kỹ thuật & Xử lý sự cố thực tế trong quá trình triển khai
 | Vấn đề gặp phải thực tế | Nguyên nhân gốc rễ | Giải pháp đã áp dụng thành công |
 | :--- | :--- | :--- |
+| **Amazon Bedrock lỗi `429: Too many tokens per day`** | Tài khoản AWS mới / gói sinh viên bị AWS giới hạn quota token theo ngày trên Bedrock. | Thay thế Bedrock bằng tổ hợp AWS thuần **Amazon Comprehend + Rekognition + Translate + S3 Direct RAG** (`AI_PROVIDER = aws-native`) vừa chạy thật 100% vừa có Free Tier. |
 | **Stack CloudFormation bị treo lần đầu** | ECSService để **DesiredCount = 1** khi ECR chưa có image và Secrets chưa điền giá trị thật. | Khởi tạo stack lần đầu với **DesiredCount = 0**, đẩy Docker image lên ECR và điền Secrets xong mới nâng lên 1. |
 | **Lambda imageProcessor lỗi thư viện Sharp** | Cài `npm install` trên Windows tạo binary không tương thích môi trường Linux của Lambda; symlink `node_modules/.bin` gây lỗi `Compress-Archive`. | Cài dependencies bằng Docker Amazon Linux (`public.ecr.aws/lambda/nodejs:20 --entrypoint npm`), xóa `node_modules/.bin` trước khi nén ZIP và đặt Handler là `handler.handler`. |
 | **Giao dịch VNPay treo ở trạng thái "Đang xử lý"** | Lambda paymentWorker bật `REQUIRE_VNPAY_SIGNATURE=true` nên từ chối JSON nội bộ do ECS xác thực và đẩy vào SQS FIFO. | Đặt `REQUIRE_VNPAY_SIGNATURE = false` cho luồng nội bộ đã được ECS xác thực (vẫn tự động xác thực HMAC nếu payload từ API Gateway có kèm `vnp_SecureHash`). |
@@ -112,38 +114,39 @@ flowchart TD
 - **Kiểm thử xác nhận chạy AWS thật:** Kiểm tra `https://<domain>/api/health` trả 200 OK, S3 sinh đủ 3 thư mục processed/150w|600w|1200w, MongoDB Atlas tự cập nhật tags tiếng Việt và `category_id`, CloudWatch log không còn nhãn [Mock], Network tab trả `isMock: false` cho Location Routes v2, hộp thư nhận đủ OTP & hóa đơn SES, và cả 3 CloudWatch Alarms hiển thị trạng thái OK.
 - **Quy trình dọn dẹp (Cleanup):**
   1. Tạm dừng nhanh ngoài giờ demo: đặt **Desired tasks = 0** trên ECS Service.
-  2. Xóa toàn bộ sau nghiệm thu: làm rỗng (Empty) 3 S3 buckets -> xóa images trong ECR -> xóa Bedrock Knowledge Base -> xóa CloudFormation stack `travelshare-infra-production` tại ap-southeast-1 -> xóa chứng chỉ ACM tại us-east-1 và bản ghi DNS.
+  2. Xóa toàn bộ sau nghiệm thu: làm rỗng (Empty) 3 S3 buckets -> xóa images trong ECR -> xóa CloudFormation stack `travelshare-infra-production` tại ap-southeast-1 -> xóa chứng chỉ ACM tại us-east-1 và bản ghi DNS.
 
 ---
 
 ## 5. Cost
 
-Bảng dự toán chi phí vận hành liên tục 24/7 tại Region **Asia Pacific (Singapore) ap-southeast-1** được lập bằng [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=f100b82ae7bcd2fa259384efc940092488d0985d) (xuất ngày 12/09/2026):
+Bảng dự toán chi phí vận hành liên tục 24/7 tại Region **Asia Pacific (Singapore) ap-southeast-1** được lập bằng [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=37e3d553ad18fff3f1e8396b9d0c262bb86383e0) (xuất ngày 17/12/2026):
 
 | STT | Dịch vụ AWS | Thông số cấu hình ước tính (Tháng) | Chi phí / tháng (USD) |
 | :-: | :--- | :--- | :---: |
-| 1 | **Amazon VPC (NAT Gateway)** | 1 Regional NAT Gateway hoạt động 1 AZ | **$43.66** |
-| 2 | **Elastic Load Balancing (ALB)** | 1 Application Load Balancer | **$18.98** |
+| 1 | **Amazon VPC (NAT Gateway)** | VPC 2 AZ, S3 Gateway Endpoint & 1 Regional NAT Gateway hoạt động 1 AZ | **$43.66** |
+| 2 | **Elastic Load Balancing (ALB)** | 1 Application Load Balancer bắc ngang 2 AZ | **$18.98** |
 | 3 | **AWS Fargate (ECS)** | Linux x86, 1 task/ngày chạy 24h, 20 GB ephemeral storage | **$11.25** |
-| 4 | **Amazon Location Service** | 3 origins, 3 destinations, 1.000 Route Calls, 2.000 Routes Calculated | **$5.50** |
-| 5 | **Amazon Rekognition** | 1.000 ảnh Detect Labels + 1.000 ảnh Content Moderation | **$2.60** |
-| 6 | **Amazon CloudWatch** | 2 GB Standard Logs ingested, 3 Alarms, OTEL events/spans | **$1.71** |
+| 4 | **Amazon Location Service** | 3 origins, 3 destinations, 1.000 Core Route Calls, 2.000 Core Routes Calculated | **$5.50** |
+| 5 | **Amazon Rekognition** | 1.000 ảnh Detect Labels + 1.000 ảnh Content Moderation + 200 ảnh Detect Text | **$2.86** |
+| 6 | **Amazon CloudWatch** | 2 GB Standard Logs ingested, 3 Standard Alarms, 70 mobile OTEL events/spans | **$1.71** |
 | 7 | **Amazon CloudFront** | 10 GB Data Transfer Out ra Internet | **$0.85** |
-| 8 | **Amazon Bedrock** | Geo Cross-Region Inference (On-Demand), 1.500 input / 800 output tokens + Knowledge Base | **$0.69** |
-| 9 | **AWS Secrets Manager** | 1 secret lưu trữ 30 ngày | **$0.40** |
-| 10 | **Amazon S3** | 5 GB S3 Standard, 5.000 PUT/COPY/POST/LIST, 2.000 GET/SELECT | **$0.15** |
-| 11 | **Amazon SES** | 1.000 email giao dịch (OTP & hóa đơn) | **$0.10** |
-| 12 | **Amazon ECR** | 1 GB lưu trữ Docker image backend | **$0.10** |
-| 13 | **Amazon API Gateway** | HTTP API (~5.000 requests/tháng) | **$0.01** |
-| 14 | **AWS Lambda** | 1.500 requests/tháng, 512 MB ephemeral storage (trong hạn mức Free Tier) | **$0.00** |
-| 15 | **Amazon SQS** | FIFO queue (~5.000 requests/tháng, trong hạn mức Free Tier) | **$0.00** |
+| 8 | **Amazon Translate** | 50.000 ký tự Real-Time Translation (VI -> EN reviews & EN -> VI tags) | **$0.75** |
+| 9 | **AWS Secrets Manager** | 1 secret lưu trữ 30 ngày, 1 API call/tháng | **$0.40** |
+| 10 | **Amazon Comprehend** | 500 tài liệu đồng bộ (tb 200 ký tự) + 200 tài liệu đồng bộ (tb 500 ký tự) | **$0.25** |
+| 11 | **Amazon S3** | 5 GB S3 Standard, 5.000 PUT/COPY/POST/LIST, 2.000 GET/SELECT (Frontend, Media & S3 RAG) | **$0.15** |
+| 12 | **Amazon SES** | 1.000 email giao dịch (OTP & hóa đơn) | **$0.10** |
+| 13 | **Amazon ECR** | 1 GB lưu trữ Docker image backend | **$0.10** |
+| 14 | **Amazon SQS** | FIFO queue (~5.000 requests/tháng) | **$0.01** |
+| 15 | **Amazon API Gateway** | HTTP API (~5.000 requests/tháng) | **$0.01** |
+| 16 | **AWS Lambda** | 1.500 requests/tháng, 512 MB ephemeral storage (trong hạn mức Free Tier) | **$0.00** |
 | - | **MongoDB Atlas (M0)** | Cluster miễn phí ngoài AWS kết nối qua TLS :27017 | **$0.00** |
-| | **Tổng cộng (Upfront: $0.00)** | **Vận hành liên tục 24/7 trong 1 tháng / 12 tháng** | **$86.00 / tháng** (**$1,032.00 / năm**) |
+| | **Tổng cộng (Upfront: $0.00)** | **Vận hành liên tục 24/7 trong 1 tháng / 12 tháng** | **$86.58 / tháng** (**$1,038.96 / năm**) |
 
 ### Chiến lược tối ưu chi phí (FinOps)
-- **Tỷ trọng chi phí chính:** 3 dịch vụ tính phí cố định theo giờ là **NAT Gateway ($43.66)**, **ALB ($18.98)** và **ECS Fargate ($11.25)** chiếm khoảng **86%** tổng hóa đơn nếu chạy liên tục 24/7.
+- **Tỷ trọng chi phí chính:** 3 dịch vụ tính phí cố định theo giờ là **NAT Gateway ($43.66)**, **ALB ($18.98)** và **ECS Fargate ($11.25)** chiếm khoảng **85%** tổng hóa đơn nếu chạy liên tục 24/7. Toàn bộ phần AI mới thay thế Bedrock (**Amazon Comprehend $0.25 + Amazon Translate $0.75 + DetectText Rekognition $0.26**) chỉ tăng thêm **$1.26/tháng**.
 - **Tối ưu kiến trúc:**
-  - Dùng **Amazon S3 Vectors** cho Bedrock Knowledge Base thay cho OpenSearch Serverless (giảm hàng trăm USD/tháng).
+  - Dùng **S3 Direct RAG** (đọc file `.md` trực tiếp qua **S3 Gateway Endpoint** miễn phí) thay cho OpenSearch Serverless hay Amazon Kendra (giảm hàng trăm USD/tháng).
   - Gắn **S3 Gateway Endpoint** (miễn phí $0) giúp luồng giao tiếp S3 đi qua mạng nội bộ AWS, không tốn phí xử lý dữ liệu qua NAT Gateway.
   - Dùng **ClouDNS Free Zone + ACM SSL (us-east-1)** cho tên miền HTTPS miễn phí khi không cần mua tên miền riêng trên Route 53.
 - **Tối ưu vận hành lab/demo:** Phát triển và kiểm thử hoàn chỉnh ở chế độ **Local-First Mock**, chỉ chạy hạ tầng AWS trong khung giờ triển khai/nghiệm thu, giảm **DesiredCount = 0** khi tạm nghỉ và xóa CloudFormation Stack sau khi hoàn tất bảo vệ để giữ chi phí thực tế ở mức thấp nhất.
