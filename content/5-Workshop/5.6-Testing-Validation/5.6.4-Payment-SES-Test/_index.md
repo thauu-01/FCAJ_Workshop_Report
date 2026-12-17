@@ -18,7 +18,7 @@ pre: " <b> 5.6.4. </b> "
 
 3. Inspecting Admin Panel -> Transaction History confirms all orders and credits are persisted accurately (8 orders - 40 credits - 400,000 VND):
 
-![Admin Panel transaction history confirming fulfilled VNPay orders](images/admin-transactions.png)
+![Admin Panel transaction history confirming fulfilled VNPay orders](images/vnpay-history-dashboard.png)
 
 ---
 

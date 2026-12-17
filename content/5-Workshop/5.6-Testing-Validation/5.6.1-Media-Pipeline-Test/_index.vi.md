@@ -36,6 +36,6 @@ Chạy lệnh `aws logs tail /aws/lambda/travelshare-image-processor-production 
 
 ![MongoDB Atlas ghi nhận is_moderated và mảng tags tự động từ Rekognition](images/atlas-rekognition-tags.png)
 
-2. Kiểm tra bài viết *Đà Nẵng* trên giao diện web xác nhận ảnh tải nhanh qua CloudFront OAC kèm thẻ vị trí và danh mục được gắn tự động:
+2. Kiểm tra bài viết *Nha Trang* trên giao diện web xác nhận ảnh tải nhanh qua CloudFront OAC kèm thẻ vị trí và danh mục được gắn tự động:
 
-![Bài viết Đà Nẵng hiển thị trên TravelShare sau khi xử lý qua S3, Lambda và CloudFront](images/post-published-tags.png)
+![Bài viết Nha Trang hiển thị trên TravelShare sau khi xử lý qua S3, Lambda và CloudFront](images/post-published-tags.png)

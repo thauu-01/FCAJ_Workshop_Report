@@ -18,7 +18,7 @@ pre: " <b> 5.6.4. </b> "
 
 3. Kiểm tra trang Admin Panel -> Lịch sử giao dịch xác nhận các giao dịch được ghi nhận đầy đủ (8 đơn - 40 lượt - 400.000 đ):
 
-![Trang Admin Panel thống kê lịch sử giao dịch VNPay thành công](images/admin-transactions.png)
+![Trang Admin Panel thống kê lịch sử giao dịch VNPay thành công](images/vnpay-history-dashboard.png)
 
 ---
 

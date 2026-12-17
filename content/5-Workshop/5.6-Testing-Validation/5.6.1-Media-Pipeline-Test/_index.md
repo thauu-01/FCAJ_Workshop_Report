@@ -36,6 +36,6 @@ Running `aws logs tail /aws/lambda/travelshare-image-processor-production --sinc
 
 ![MongoDB Atlas recording is_moderated and auto-generated Rekognition tags](images/atlas-rekognition-tags.png)
 
-2. Opening the published *Da Nang* post confirms fast media delivery via CloudFront OAC along with automated categorization:
+2. Opening the published *Nha Trang* post confirms fast media delivery via CloudFront OAC along with automated categorization:
 
-![Published Da Nang post served via CloudFront after Lambda media processing](images/post-published-tags.png)
+![Published Nha Trang post served via CloudFront after Lambda media processing](images/post-published-tags.png)
