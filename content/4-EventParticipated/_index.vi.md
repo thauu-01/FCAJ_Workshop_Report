@@ -52,4 +52,4 @@ Dưới đây là các sự kiện tiêu biểu mà em đã tham gia trong thờ
 * **Nội dung nổi bật:**
   - Chia sẻ thực tế về thị trường tuyển dụng IT (yêu cầu top 0.5%, tư duy làm sản phẩm thật) và hành trình đồng hành cùng thế hệ nhà phát triển trẻ.
   - Phiên chuyên đề Bảo mật Cloud doanh nghiệp: rủi ro từ yếu tố con người/AI cấu hình sai và vai trò tiên quyết của Network Security.
-  - Phần trình bày của 4 AWS Student Builder Group và tham gia minigame **Quiz Quest** kiểm tra kiến thức Cloud & AWS.
+  - Phần trình bày của 4 AWS Student Builder Group và tham gia minigame Quiz Quest kiểm tra kiến thức Cloud & AWS.

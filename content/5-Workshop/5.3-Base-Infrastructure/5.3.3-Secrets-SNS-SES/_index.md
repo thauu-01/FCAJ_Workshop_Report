@@ -8,15 +8,15 @@ pre: " <b> 5.3.3. </b> "
 
 ## Step 1 - Populate AWS Secrets Manager
 
-1. Open **AWS Secrets Manager Console (ap-southeast-1)** -> select **`travelshare/production/credentials`**:
+1. Open AWS Secrets Manager Console (ap-southeast-1) -> select travelshare/production/credentials:
 
 ![Secret details for travelshare/production/credentials in AWS Secrets Manager](images/secrets-manager-overview.png)
 
-2. Click **Retrieve secret value -> Edit** and replace every PENDING_CONFIG value with production credentials:
+2. Click Retrieve secret value -> Edit and replace every PENDING_CONFIG value with production credentials:
    * `MONGODB_URI`: MongoDB Atlas M0 connection string.
    * `JWT_SECRET`, `JWT_REFRESH_SECRET`, `ADMIN_SECRET_KEY`: cryptographically strong strings (>= 32 chars).
    * `VNPAY_TMN_CODE`, `VNPAY_HASH_SECRET`: VNPay Sandbox merchant parameters.
-3. Click **Save** *(note that production secret values below are redacted for security)*:
+3. Click Save *(note that production secret values below are redacted for security)*:
 
 ![Updating secret values inside the AWS Secrets Manager Edit secret value modal](images/secrets-manager-edit.png)
 
@@ -24,7 +24,7 @@ pre: " <b> 5.3.3. </b> "
 
 ## Step 2 - Confirm Amazon SNS Alert Subscription
 
-Open the AlertEmail inbox, locate the **AWS Notification - Subscription Confirmation** email, and click **Confirm subscription** so CloudWatch Alarms can deliver alerts:
+Open the AlertEmail inbox, locate the AWS Notification - Subscription Confirmation email, and click Confirm subscription so CloudWatch Alarms can deliver alerts:
 
 ![Amazon SNS Subscription Confirmation email for travelshare-admin-alerts-production](images/sns-confirm-subscription.png)
 
@@ -32,12 +32,12 @@ Open the AlertEmail inbox, locate the **AWS Notification - Subscription Confirma
 
 ## Step 3 - Create Domain Identity & Configure Easy DKIM in Amazon SES
 
-1. Open **Amazon SES Console (ap-southeast-1) -> Identities -> Create identity**.
-2. Select **Domain**, enter `travelshare-vn.cloud-ip.cc`, keep **Easy DKIM** and **RSA_2048_BIT** *(uncheck Publish DNS records to Route53 when managing DNS in ClouDNS)* -> click **Create identity**.
+1. Open Amazon SES Console (ap-southeast-1) -> Identities -> Create identity.
+2. Select Domain, enter travelshare-vn.cloud-ip.cc, keep Easy DKIM and RSA_2048_BIT *(uncheck Publish DNS records to Route53 when managing DNS in ClouDNS)* -> click Create identity.
 
 ![Creating a Domain Identity with Easy DKIM in Amazon SES](images/ses-create-identity.png)
 
-3. Add all **3 DKIM CNAME records** in ClouDNS (*strip `.travelshare-vn.cloud-ip.cc` in the Host box*) along with 2 TXT records:
+3. Add all 3 DKIM CNAME records in ClouDNS (*strip .travelshare-vn.cloud-ip.cc in the Host box*) along with 2 TXT records:
    * **SPF:** Type TXT, Host *(blank)*, Points to: `v=spf1 include:amazonses.com ~all`
    * **DMARC:** Type TXT, Host `_dmarc`, Points to: `v=DMARC1; p=none;`
 
@@ -51,14 +51,14 @@ Open the AlertEmail inbox, locate the **AWS Notification - Subscription Confirma
 
 ## Step 4 - Request Amazon SES Production Access
 
-1. Once the domain identity becomes **Verified**, open **SES -> Account dashboard** -> click **Request production access**.
+1. Once the domain identity becomes Verified, open SES -> Account dashboard -> click Request production access.
 
 ![Amazon SES Dashboard verifying domain status prior to production access](images/ses-verified-dashboard.png)
 
 2. Complete the production access form so OTP and e-invoice emails can reach any recipient:
    * **Mail type:** Transactional
-   * **Website URL:** `https://www.travelshare-vn.cloud-ip.cc`
+   * **Website URL:** https://www.travelshare-vn.cloud-ip.cc
    * **Use case description:** Detail transactional user-triggered emails only (6-digit registration/reset OTPs and VNPay e-invoices, < 200 emails/day).
-   * Check **Acknowledgement** -> click **Submit request**.
+   * Check Acknowledgement -> click Submit request.
 
 ![Submitting Amazon SES Production Access Request](images/ses-production-access.png)

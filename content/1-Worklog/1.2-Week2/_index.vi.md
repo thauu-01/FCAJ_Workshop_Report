@@ -20,7 +20,7 @@ pre: " <b> 1.2. </b> "
 | Thứ | Công việc |
 | :---: | :--- |
 | 2 | - Nghiên cứu kiến trúc Amazon VPC, dải địa chỉ mạng riêng RFC 1918 và cơ chế tính toán CIDR (10.0.0.0/16).<br>- Phân tích khái niệm Public Subnet, Private Subnet và tính sẵn sàng cao (High Availability) qua Multi-AZ.<br>- Tìm hiểu cấu trúc Route Table và cơ chế định tuyến nội bộ (Local Route). |
-| 3 | - Tìm hiểu Internet Gateway (IGW) và cơ chế gắn kết với VPC.<br>- Cấu hình Route Table cho Public Subnet hướng lưu lượng ra Internet (`0.0.0.0/0 -> igw`).<br>- Nghiên cứu NAT Gateway trong Public Subnet để cho phép Private Subnet kết nối Internet một chiều. |
+| 3 | - Tìm hiểu Internet Gateway (IGW) và cơ chế gắn kết với VPC.<br>- Cấu hình Route Table cho Public Subnet hướng lưu lượng ra Internet (0.0.0.0/0 -> igw).<br>- Nghiên cứu NAT Gateway trong Public Subnet để cho phép Private Subnet kết nối Internet một chiều. |
 | 4 | - So sánh cơ chế hoạt động của Security Group (Lớp 4 - Stateful, áp dụng cấp Instance) và Network ACL (Lớp 3/4 - Stateless, áp dụng cấp Subnet).<br>- Thiết lập quy tắc Inbound/Outbound Rules kiểm soát chặt chẽ các cổng HTTP (80), HTTPS (443) và SSH (22). |
 | 5 | - Tìm hiểu địa chỉ Elastic IP (EIP) và Elastic Network Interface (ENI).<br>- Gắn và điều chuyển EIP linh hoạt giữa các EC2 instances khi cần bảo trì hoặc failover.<br>- Nắm rõ các lưu ý về chi phí khi duy trì Elastic IP không gắn với instance đang hoạt động. |
 | 6 | - **Thực hành chuyên sâu:** Xây dựng Custom VPC 2-Tier trên 2 Availability Zones (AZ-a & AZ-b).<br>- Khởi tạo Bastion Host tại Public Subnet và máy chủ nội bộ trong Private Subnet.<br>- Kiểm tra đường truyền SSH qua Bastion Host và xác thực khả năng tải bản cập nhật từ Private Subnet qua NAT Gateway. |

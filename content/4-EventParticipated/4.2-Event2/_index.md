@@ -20,7 +20,7 @@ pre: " <b> 4.2. </b> "
 
 ## 1. Objectives & Significance of the Event
 
-The **First Cloud AI Journey** Meetup brought together seasoned cloud engineers, tech leads, and aspiring cloud developers to explore real-world production engineering, architecture blueprints, and best practices across Cloud and AI Agent ecosystems on AWS.
+The First Cloud AI Journey Meetup brought together seasoned cloud engineers, tech leads, and aspiring cloud developers to explore real-world production engineering, architecture blueprints, and best practices across Cloud and AI Agent ecosystems on AWS.
 
 The core objectives of the meetup included:
 1. **Bridging Academia and Enterprise Practice:** Providing deep insights into enterprise-scale engineering challenges that extend far beyond textbook theory.
@@ -37,7 +37,7 @@ Hosted at the AWS Vietnam Office, the morning meetup featured five intensive, hi
 * **Speaker:** Mr. Kiet Tran - Revve AI
 * **Key Insights:**
   - **Voice AI Architecture:** Architectural blueprint integrating Speech-to-Text (STT) $\rightarrow$ Large Language Model Reasoning (LLM) $\rightarrow$ Natural Text-to-Speech (TTS) pipelines hosted on AWS cloud infrastructure.
-  - **Latency Optimization:** Solving conversational friction by slashing end-to-end response latency down to **~1.8 seconds**, ensuring fluid, interruption-free natural conversations.
+  - **Latency Optimization:** Solving conversational friction by slashing end-to-end response latency down to ~1.8 seconds, ensuring fluid, interruption-free natural conversations.
   - **Live Demonstration:** Real-time automated AI voice screening interview conducted in Vietnamese for a Cloud Engineer position, showcasing responsive conversational nuance and high contextual intelligence.
 
 ### 2.2. Session 2: Centralized Multi-Account Sharing with AWS Resource Access Manager (RAM)
@@ -88,6 +88,6 @@ Participating in the First Cloud AI Journey Meetup provided immense clarity and 
 
 ## 4. Attendance Verification
 
-The photograph below verifies my physical attendance (Nguyen Trung Hau) inside the seminar hall at the AWS Vietnam Office (26th Floor, Bitexco Financial Tower) during the **First Cloud AI Journey Meetup** on October 24, 2026:
+The photograph below verifies my physical attendance (Nguyen Trung Hau) inside the seminar hall at the AWS Vietnam Office (26th Floor, Bitexco Financial Tower) during the First Cloud AI Journey Meetup on October 24, 2026:
 
 ![Photographic Proof of Attendance at First Cloud AI Journey Meetup](images/event2-proof.jpg)

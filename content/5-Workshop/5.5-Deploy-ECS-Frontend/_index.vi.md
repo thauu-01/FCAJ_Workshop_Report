@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.5. </b> "
 ---
 
-Phần này hướng dẫn build Docker image Backend API đẩy lên **Amazon ECR**, cập nhật biến môi trường trên **ECS Task Definition**, khởi chạy container trên **AWS Fargate (DesiredCount = 1)** và đồng bộ bản build **React 19 Frontend** lên **Amazon S3 + CloudFront**.
+Phần này hướng dẫn build Docker image Backend API đẩy lên Amazon ECR, cập nhật biến môi trường trên ECS Task Definition, khởi chạy container trên AWS Fargate (DesiredCount = 1) và đồng bộ bản build React 19 Frontend lên Amazon S3 + CloudFront.
 
 #### Các bước thực hành chi tiết:
 1. [5.5.1. Build Docker Image & Push lên Amazon ECR](5.5.1-ECR-Docker-Push/)

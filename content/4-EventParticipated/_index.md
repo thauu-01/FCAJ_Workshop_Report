@@ -52,4 +52,4 @@ Below are the key events I participated in during the internship:
 * **Highlights:**
   - Candid insights on today's competitive IT job market (top 0.5% benchmark, real product ownership) and supporting young developers.
   - Enterprise Cloud Security deep-dive covering human/AI misconfiguration risks and Network Security fundamentals.
-  - Presentations from 4 university AWS Student Builder Groups and interactive **Quiz Quest** participation covering Cloud & AWS knowledge.
+  - Presentations from 4 university AWS Student Builder Groups and interactive Quiz Quest participation covering Cloud & AWS knowledge.

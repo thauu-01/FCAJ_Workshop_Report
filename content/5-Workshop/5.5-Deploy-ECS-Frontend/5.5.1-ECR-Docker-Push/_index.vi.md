@@ -8,8 +8,8 @@ pre: " <b> 5.5.1. </b> "
 
 ## Bước 1 - Xem lệnh Push Commands trên Amazon ECR Console
 
-1. Mở **Amazon ECR Console (ap-southeast-1) -> Repositories -> Private -> `travelshare-backend`**.
-2. Bấm nút **View push commands** để lấy đúng chuỗi lệnh đăng nhập, build, tag và push Docker image vào repository của tài khoản:
+1. Mở Amazon ECR Console (ap-southeast-1) -> Repositories -> Private -> travelshare-backend.
+2. Bấm nút View push commands để lấy đúng chuỗi lệnh đăng nhập, build, tag và push Docker image vào repository của tài khoản:
 
 ![Hướng dẫn View push commands trên Amazon ECR cho repository travelshare-backend](images/ecr-push-commands.png)
 

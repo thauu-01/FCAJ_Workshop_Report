@@ -23,7 +23,7 @@ pre: " <b> 1.5. </b> "
 | 3 | - Configure CloudWatch Agent on EC2 instances to harvest detailed system metrics (RAM utilization, disk metrics).<br>- Construct CloudWatch Alarms monitoring CPU thresholds exceeding 70% over consecutive evaluation periods.<br>- Build an operations dashboard consolidating comprehensive infrastructure health telemetry. |
 | 4 | - Study Elastic Load Balancing: Application Load Balancer (Layer 7), Network Load Balancer (Layer 4), and Gateway Load Balancers.<br>- Examine Target Groups, Health Checks, and Listener routing rules (path-based and host-based routing).<br>- Configure an Application Load Balancer distributing incoming traffic across compute nodes. |
 | 5 | - Study Amazon EC2 Auto Scaling: Launch Templates specifying AMI, instance sizes, user data, and security controls.<br>- Configure Multi-AZ Auto Scaling Groups (ASG) ensuring high availability and fault isolation.<br>- Evaluate scaling policy designs: Target Tracking, Step Scaling, Simple Scaling, and Scheduled actions. |
-| 6 | - **End-to-End Hands-on Integration:** Attach Auto Scaling Group to ALB Target Groups.<br>- Execute synthetic CPU load generation via `stress` utility on running EC2 nodes.<br>- Observe automated scale-out events, target registrations, and subsequent scale-in stabilization. |
+| 6 | - **End-to-End Hands-on Integration:** Attach Auto Scaling Group to ALB Target Groups.<br>- Execute synthetic CPU load generation via stress utility on running EC2 nodes.<br>- Observe automated scale-out events, target registrations, and subsequent scale-in stabilization. |
 
 ---
 

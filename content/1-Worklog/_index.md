@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-This section documents my comprehensive learning journey, research, and hands-on execution during the **12-week** **First Cloud AI Journey (FCAJ)** internship program. Throughout this program, I acquired in-depth knowledge of core **Amazon Web Services (AWS)** solutions, successfully executed complex hands-on laboratories, and developed robust competencies in architecting, automating, and operating secure cloud infrastructures adhering to the AWS Well-Architected Framework.
+This section documents my comprehensive learning journey, research, and hands-on execution during the 12-week First Cloud AI Journey (FCAJ) internship program. Throughout this program, I acquired in-depth knowledge of core Amazon Web Services (AWS) solutions, successfully executed complex hands-on laboratories, and developed robust competencies in architecting, automating, and operating secure cloud infrastructures adhering to the AWS Well-Architected Framework.
 
 ### 12-Week Curriculum Roadmap:
 

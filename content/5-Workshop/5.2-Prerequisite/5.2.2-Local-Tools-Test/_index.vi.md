@@ -33,7 +33,7 @@ pre: " <b> 5.2.2. </b> "
    # Default output format: json
    ```
 
-3. Đảm bảo **Docker Desktop** đang ở trạng thái Engine Running để sẵn sàng build image `travelshare-backend` và chạy container `public.ecr.aws/lambda/nodejs:20`.
+3. Đảm bảo Docker Desktop đang ở trạng thái Engine Running để sẵn sàng build image travelshare-backend và chạy container `public.ecr.aws/lambda/nodejs:20`.
 
 ---
 
@@ -45,4 +45,4 @@ Chạy bộ test tự động ở chế độ `USE_AWS_MOCK=true` để xác nh�
 npm --prefix backend test
 ```
 
-Kết quả kỳ vọng: **toàn bộ test cases đều pass** hoàn toàn.
+Kết quả kỳ vọng: toàn bộ test cases đều pass hoàn toàn.

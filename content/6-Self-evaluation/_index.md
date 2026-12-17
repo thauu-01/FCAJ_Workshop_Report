@@ -8,14 +8,14 @@ pre: " <b> 6. </b> "
 
 # Internship Self-Assessment Report
 
-Throughout my internship at **Amazon Web Services Vietnam Company Limited** (participating in the hands-on **Workforce Bootcamp - First Cloud AI Journey**) from **October 01, 2026** to **January 01, 2027**, I had an invaluable opportunity to hone my technical thinking, expand practical engineering competencies, and apply foundational academic knowledge to an international-standard enterprise cloud environment.
+Throughout my internship at Amazon Web Services Vietnam Company Limited (participating in the hands-on Workforce Bootcamp - First Cloud AI Journey) from October 01, 2026 to January 01, 2027, I had an invaluable opportunity to hone my technical thinking, expand practical engineering competencies, and apply foundational academic knowledge to an international-standard enterprise cloud environment.
 
 Over the course of the 12-week internship, I successfully:
-* Completed the comprehensive 12-week hands-on training roadmap (**Worklog**), mastering core AWS services (IAM, VPC, EC2, S3, RDS, DynamoDB, Lambda, ECS Fargate, CloudFront, CloudWatch).
-* Designed and authored a detailed solution proposal (**Proposal**) for *TravelShare on AWS* combining ECS Fargate, S3/CloudFront OAC, Event-Driven Lambda, Direct S3 RAG, Rekognition, Comprehend, Location Service, and SQS FIFO.
-* Authored and published **three in-depth technical blog posts** within the AWS Study Group community, receiving high engagement and positive feedback.
-* Directly attended **three major industry technology events** at the AWS Vietnam Office (26th Floor, Bitexco Financial Tower): *Kickoff FCAJ Buildrathon 2026*, the *First Cloud AI Journey Meetup*, and *AWS Student Community Day Vietnam 2026*.
-* Executed and documented the end-to-end Hands-on Workshop deploying **TravelShare on AWS** (CloudFormation, ECS Fargate, S3/CloudFront OAC, Lambda, Rekognition, Direct S3 RAG, Comprehend, Translate, Location Routes v2, SQS FIFO, SES, and CloudWatch Alarms).
+* Completed the comprehensive 12-week hands-on training roadmap (Worklog), mastering core AWS services (IAM, VPC, EC2, S3, RDS, DynamoDB, Lambda, ECS Fargate, CloudFront, CloudWatch).
+* Designed and authored a detailed solution proposal (Proposal) for *TravelShare on AWS* combining ECS Fargate, S3/CloudFront OAC, Event-Driven Lambda, Direct S3 RAG, Rekognition, Comprehend, Location Service, and SQS FIFO.
+* Authored and published three in-depth technical blog posts within the AWS Study Group community, receiving high engagement and positive feedback.
+* Directly attended three major industry technology events at the AWS Vietnam Office (26th Floor, Bitexco Financial Tower): *Kickoff FCAJ Buildrathon 2026*, the *First Cloud AI Journey Meetup*, and *AWS Student Community Day Vietnam 2026*.
+* Executed and documented the end-to-end Hands-on Workshop deploying TravelShare on AWS (CloudFormation, ECS Fargate, S3/CloudFront OAC, Lambda, Rekognition, Direct S3 RAG, Comprehend, Translate, Location Routes v2, SQS FIFO, SES, and CloudWatch Alarms).
 
 Regarding professional work ethic, I have consistently strived to deliver all assigned milestones on time, adhered strictly to program guidelines and compliance standards, proactively sought feedback from technical mentors, and fostered collaborative discussions among peers.
 
@@ -56,4 +56,4 @@ To objectively and comprehensively reflect upon my growth, I evaluate my perform
   - *Action Plan:* Continuously participate in community tech talks, proactively raise questions during panel sessions, and volunteer for internal knowledge-sharing sessions at university and developer clubs.
 * **Troubleshooting Distributed Systems at Scale:**
   - *Current Limitation:* Exposure to edge-case performance bottlenecks, distributed tracing (AWS X-Ray), and enterprise FinOps cost modeling requires further real-world production experience.
-  - *Action Plan:* Deepen research into real-world AWS enterprise case studies, conduct hands-on experiments on Multi-Region Disaster Recovery and High Availability, and pursue the **AWS Certified Solutions Architect - Associate (SAA-C03)** certification.
+  - *Action Plan:* Deepen research into real-world AWS enterprise case studies, conduct hands-on experiments on Multi-Region Disaster Recovery and High Availability, and pursue the AWS Certified Solutions Architect - Associate (SAA-C03) certification.

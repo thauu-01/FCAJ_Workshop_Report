@@ -7,23 +7,23 @@ chapter: false
 
 # Báo cáo thực tập
 ### Thông tin sinh viên:
-&emsp; **Họ và tên:** Nguyễn Trung Hậu      
+&emsp; Họ và tên: Nguyễn Trung Hậu      
 
-&emsp; **Số điện thoại:** 0388283346
+&emsp; Số điện thoại: 0388283346
 
-&emsp; **Email:** haunguyen2901.work@gmail.com
+&emsp; Email: haunguyen2901.work@gmail.com
 
-&emsp; **Trường:** Trường Đại học Công nghệ Kỹ thuật Thành phố Hồ Chí Minh
+&emsp; Trường: Trường Đại học Công nghệ Kỹ thuật Thành phố Hồ Chí Minh
 
-&emsp; **Ngành:** Công nghệ thông tin
+&emsp; Ngành: Công nghệ thông tin
 
-&emsp; **Lớp:** 23110ST1B
+&emsp; Lớp: 23110ST1B
 
-&emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
+&emsp; Công ty thực tập: Công ty TNHH Amazon Web Services Viet Nam
 
-&emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
+&emsp; Vị trí thực tập: Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Thời gian thực tập:** Từ ngày 01/10/2026 đến ngày 01/01/2027
+&emsp; Thời gian thực tập: Từ ngày 01/10/2026 đến ngày 01/01/2027
 
 ![Ảnh đại diện của bạn](images/avatar.png)
 

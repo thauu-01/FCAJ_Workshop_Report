@@ -30,7 +30,7 @@ pre: " <b> 1.6. </b> "
 ### Core Hands-on Lab & Practice:
 
 #### Building an Event-Driven Serverless Order Processing API with Lambda, API Gateway & SQS/SNS
-In this technical project, I constructed a completely serverless order pipeline. Amazon API Gateway served as the front-door HTTP endpoint handling `/orders` requests via Lambda Proxy Integration. An AWS Lambda function ingested and validated payloads, wrote state to Amazon DynamoDB, and emitted order events into an Amazon SNS Topic. Using the SNS Fan-out pattern, messages were routed concurrently into Amazon SQS queues for billing ingestion and notifications.
+In this technical project, I constructed a completely serverless order pipeline. Amazon API Gateway served as the front-door HTTP endpoint handling /orders requests via Lambda Proxy Integration. An AWS Lambda function ingested and validated payloads, wrote state to Amazon DynamoDB, and emitted order events into an Amazon SNS Topic. Using the SNS Fan-out pattern, messages were routed concurrently into Amazon SQS queues for billing ingestion and notifications.
 
 ---
 

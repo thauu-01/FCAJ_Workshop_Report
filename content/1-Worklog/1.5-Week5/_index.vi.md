@@ -23,7 +23,7 @@ pre: " <b> 1.5. </b> "
 | 3 | - Thực hành cấu hình CloudWatch Agent trên máy chủ EC2 để thu thập các số liệu chi tiết (Memory utilization, Disk space).<br>- Tạo CloudWatch Alarm giám sát ngưỡng CPU > 70% trong 2 chu kỳ liên tiếp và gửi email qua SNS.<br>- Thiết kế một CloudWatch Dashboard trực quan hóa toàn bộ chỉ số hoạt động của hạ tầng. |
 | 4 | - Tìm hiểu Elastic Load Balancing (ELB): So sánh Application Load Balancer (Layer 7), Network Load Balancer (Layer 4) và Gateway Load Balancer.<br>- Nghiên cứu Target Groups, Health Checks, Routing Rules (Path-based, Host-based routing).<br>- Cấu hình Application Load Balancer phân bổ lưu lượng truy cập tới nhiều EC2 instances. |
 | 5 | - Tìm hiểu Amazon EC2 Auto Scaling: Launch Templates (cấu hình AMI, instance type, user data, security group).<br>- Tạo Auto Scaling Group (ASG) trải dài trên nhiều Availability Zones (Multi-AZ).<br>- Cấu hình các chính sách co giãn: Target Tracking Scaling, Step Scaling, Simple Scaling và Scheduled Scaling. |
-| 6 | - **Thực hành tích hợp toàn diện:** Gắn Auto Scaling Group vào Application Load Balancer Target Group.<br>- Thực hiện stress test tải CPU trên các máy chủ EC2 bằng công cụ `stress`.<br>- Quan sát hành vi tự động khởi tạo máy chủ mới (Scale-Out) và tự động thu hồi (Scale-In) khi tải giảm. |
+| 6 | - **Thực hành tích hợp toàn diện:** Gắn Auto Scaling Group vào Application Load Balancer Target Group.<br>- Thực hiện stress test tải CPU trên các máy chủ EC2 bằng công cụ stress.<br>- Quan sát hành vi tự động khởi tạo máy chủ mới (Scale-Out) và tự động thu hồi (Scale-In) khi tải giảm. |
 
 ---
 

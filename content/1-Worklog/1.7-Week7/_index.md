@@ -20,9 +20,9 @@ pre: " <b> 1.7. </b> "
 | Day | Task |
 | :---: | :--- |
 | 2 | - Study Infrastructure as Code (IaC) principles: Repeatability, version control, automated change auditing, and human error mitigation.<br>- Dissect AWS CloudFormation template sections: Parameters, Mappings, Conditions, Resources, and Outputs.<br>- Understand the CloudFormation stack lifecycle and preview infrastructural diffs using Change Sets. |
-| 3 | - Author a modular CloudFormation template (YAML) orchestrating a complete VPC topology: Subnets, Route Tables, and Gateways.<br>- Apply intrinsic functions: `Ref`, `!Sub`, `!GetAtt`, `!Join`, and `!Select`.<br>- Execute stack provisioning and updates, testing automated rollbacks upon synthesized resource deployment failures. |
+| 3 | - Author a modular CloudFormation template (YAML) orchestrating a complete VPC topology: Subnets, Route Tables, and Gateways.<br>- Apply intrinsic functions: Ref, `!Sub`, `!GetAtt`, `!Join`, and `!Select`.<br>- Execute stack provisioning and updates, testing automated rollbacks upon synthesized resource deployment failures. |
 | 4 | - Explore AWS Cloud Development Kit (CDK): Architecture of Apps, Stacks, and L1/L2/L3 Constructs.<br>- Compare declarative YAML specifications against programmatic infrastructure definitions (TypeScript/Python).<br>- Master essential CDK CLI workflows: `cdk init`, `cdk synth`, `cdk diff`, and `cdk deploy`. |
-| 5 | - Investigate AWS Systems Manager (SSM) suite: SSM Agent, Session Manager, Parameter Store, and Run Command.<br>- Attach IAM roles with the `AmazonSSMManagedInstanceCore` policy to EC2 instances.<br>- Test keyless, zero-open-port administrative terminal access via SSM Session Manager directly in the browser. |
+| 5 | - Investigate AWS Systems Manager (SSM) suite: SSM Agent, Session Manager, Parameter Store, and Run Command.<br>- Attach IAM roles with the AmazonSSMManagedInstanceCore policy to EC2 instances.<br>- Test keyless, zero-open-port administrative terminal access via SSM Session Manager directly in the browser. |
 | 6 | - **Comprehensive IaC & Systems Management Lab:** Provision a multi-tier application stack via AWS CDK.<br>- Securely inject database credentials and app configs utilizing SSM Parameter Store (SecureString with KMS encryption).<br>- Execute remote fleet software updates across EC2 nodes using Systems Manager Run Command. |
 
 ---

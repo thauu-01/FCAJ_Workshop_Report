@@ -8,7 +8,7 @@ pre: " <b> 7. </b> "
 
 # Chia sẻ cảm nhận và Đóng góp ý kiến
 
-Lời đầu tiên, em xin gửi lời cảm ơn chân thành và sâu sắc nhất đến Ban quản trị chương trình **First Cloud AI Journey (FCAJ)**, các anh chị **Mentor**, đội ngũ **Admin** cùng **Công ty TNHH Amazon Web Services Vietnam** đã tạo điều kiện và đồng hành cùng em trong suốt hành trình thực tập 12 tuần vừa qua. 
+Lời đầu tiên, em xin gửi lời cảm ơn chân thành và sâu sắc nhất đến Ban quản trị chương trình First Cloud AI Journey (FCAJ), các anh chị Mentor, đội ngũ Admin cùng Công ty TNHH Amazon Web Services Vietnam đã tạo điều kiện và đồng hành cùng em trong suốt hành trình thực tập 12 tuần vừa qua. 
 
 Chương trình thực tập không chỉ là một kỳ học tập đơn thuần, mà thực sự là một bước ngoặt quan trọng giúp em thu hẹp khoảng cách giữa lý thuyết trên giảng đường đại học và yêu cầu kỹ thuật thực tế tại các doanh nghiệp hàng đầu trong kỷ nguyên Cloud & AI.
 
@@ -36,7 +36,7 @@ Dưới đây là những chia sẻ, đánh giá khách quan và các ý kiến 
 * **Kỹ năng mềm (Soft skills):** Kỳ thực tập rèn luyện cho em tư duy giải quyết vấn đề độc lập, kỹ năng viết báo cáo kỹ thuật chỉn chu, cách quản trị thời gian hiệu quả và khả năng kết nối, giao tiếp với các chuyên gia trong ngành.
 
 #### 5. Văn hóa cộng đồng & Tinh thần đồng đội
-* Văn hóa tại FCAJ và AWS Study Group thấm đượm tinh thần **"Pay It Forward"** (chia sẻ và lan tỏa tri thức vô điều kiện).
+* Văn hóa tại FCAJ và AWS Study Group thấm đượm tinh thần "Pay It Forward" (chia sẻ và lan tỏa tri thức vô điều kiện).
 * Tinh thần đồng đội rất cao: dù mỗi bạn có xuất phát điểm và nền tảng khác nhau, mọi người luôn sẵn sàng hỗ trợ, chia sẻ tài liệu và cùng nhau vượt qua các bài lab hóc búa, không có sự cạnh tranh tiêu cực.
 
 #### 6. Chính sách hỗ trợ và Cơ hội kết nối
@@ -54,7 +54,7 @@ Dưới đây là những chia sẻ, đánh giá khách quan và các ý kiến 
   > Ban tổ chức có thể bổ sung thêm một số buổi thảo luận nhóm trực tiếp (Offline Hands-on Jam / Mini-Hackathon) tại không gian văn phòng để tăng cường sự gắn kết giữa các thành viên, đồng thời giúp các bạn rèn luyện kỹ năng phối hợp nhóm và giải quyết sự cố theo thời gian thực (Troubleshooting under pressure).
 
 * **Nếu giới thiệu cho bạn bè, em có khuyên họ tham gia chương trình không?**
-  > Chắc chắn là **100% có**. Em sẽ nhiệt tình khuyến khích các bạn sinh viên đam mê Cloud và AI đăng ký tham gia FCAJ Bootcamp. Đây là một trong những chương trình đào tạo thực chiến chất lượng và chuyên nghiệp nhất hiện nay, nơi sinh viên không chỉ được nâng tầm kỹ năng kỹ thuật mà còn được rèn giũa tác phong kỹ sư chuyên nghiệp và gia nhập một cộng đồng công nghệ đầy nhiệt huyết.
+  > Chắc chắn là 100% có. Em sẽ nhiệt tình khuyến khích các bạn sinh viên đam mê Cloud và AI đăng ký tham gia FCAJ Bootcamp. Đây là một trong những chương trình đào tạo thực chiến chất lượng và chuyên nghiệp nhất hiện nay, nơi sinh viên không chỉ được nâng tầm kỹ năng kỹ thuật mà còn được rèn giũa tác phong kỹ sư chuyên nghiệp và gia nhập một cộng đồng công nghệ đầy nhiệt huyết.
 
 ---
 
@@ -65,5 +65,5 @@ Dưới đây là những chia sẻ, đánh giá khách quan và các ý kiến 
    * Cung cấp thêm các bài kiểm tra mẫu (Practice Exam) định hướng chứng chỉ quốc tế như *AWS Certified Solutions Architect - Associate (SAA-C03)* để tạo đà cho các bạn thi lấy chứng chỉ ngay sau kỳ thực tập.
 
 2. **Kỳ vọng và mong muốn tiếp tục đồng hành:**
-   * Sau khi hoàn thành kỳ thực tập, em rất mong muốn tiếp tục duy trì gắn kết với cộng đồng **AWS Study Group** và chương trình **FCAJ**.
+   * Sau khi hoàn thành kỳ thực tập, em rất mong muốn tiếp tục duy trì gắn kết với cộng đồng AWS Study Group và chương trình FCAJ.
    * Em mong muốn tiếp tục đồng hành cùng cộng đồng qua việc chia sẻ kinh nghiệm thực tập, viết thêm các bài hướng dẫn kỹ thuật và tích cực lan tỏa tinh thần *"Pay It Forward"* đến các bạn sinh viên khóa sau.

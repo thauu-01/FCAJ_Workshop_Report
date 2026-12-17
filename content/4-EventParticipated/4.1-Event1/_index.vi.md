@@ -21,14 +21,14 @@ pre: " <b> 4.1. </b> "
 
 ## 1. Mục đích và Ý nghĩa của sự kiện
 
-Sự kiện Kickoff là phát súng mở màn chính thức cho hành trình **FCAJ Buildrathon 2026 Season 01** - một sân chơi thực chiến kéo dài 6 tháng đầy thử thách và đột phá dành riêng cho cộng đồng AI & Cloud tại Việt Nam.
+Sự kiện Kickoff là phát súng mở màn chính thức cho hành trình FCAJ Buildrathon 2026 Season 01 - một sân chơi thực chiến kéo dài 6 tháng đầy thử thách và đột phá dành riêng cho cộng đồng AI & Cloud tại Việt Nam.
 
 Mục tiêu chính của buổi Kickoff bao gồm:
 1. **Khởi động sân chơi công nghệ:** Giới thiệu thể lệ, lộ trình thử thách 6 tháng và truyền cảm hứng đổi mới sáng tạo cho các đội thi.
 2. **Tiếp cận tư duy AI Agent thực chiến:** Chia sẻ phương pháp luận đặt nền móng kiến trúc cho một hệ thống AI Bot/Agent hoàn chỉnh trong môi trường doanh nghiệp.
 3. **Mổ xẻ các thử thách kỹ thuật:** Trực tiếp phân tích các bài toán thực tế hóc búa cùng các chuyên gia giải pháp hàng đầu.
 4. **Kết nối nghề nghiệp (Fast-track career):** Mở ra cơ hội giao lưu, kết nối 1-1 trực tiếp cùng đội ngũ chuyên gia nhân sự (HR) của CMC Global.
-5. **Lan tỏa văn hóa cộng đồng:** Tiếp nối và phát huy tinh thần **"Pay It Forward"** rực lửa của đại gia đình AWS Study Group.
+5. **Lan tỏa văn hóa cộng đồng:** Tiếp nối và phát huy tinh thần "Pay It Forward" rực lửa của đại gia đình AWS Study Group.
 
 ---
 
@@ -70,7 +70,7 @@ Tham gia buổi Kickoff tại Văn phòng AWS đã mang lại cho em nhiều gi�
 ## 4. Hình ảnh minh chứng tham gia sự kiện
 
 ### 4.1. Báo cáo tình trạng Check-in trên Hệ thống Portal
-* **Thời gian quy định:** Ca sáng, khung giờ check-in từ **08:30 - 09:00**, ngày **26/09/2026** tại Tầng 26 Bitexco.
+* **Thời gian quy định:** Ca sáng, khung giờ check-in từ 08:30 - 09:00, ngày 26/09/2026 tại Tầng 26 Bitexco.
 * **Sự cố kỹ thuật gặp phải:** Khi em có mặt tại văn phòng AWS và thực hiện thao tác check-in trên hệ thống Portal, hệ thống đã phát sinh lỗi kỹ thuật máy chủ và hiển thị thông báo:
   > *"Failed to check in: Request failed with status code 404"*
 * **Ghi nhận:** Đã check-in trực tiếp với bảo vệ. Dưới đây là ảnh chụp màn hình ghi nhận lỗi trực tiếp tại thời điểm đó:

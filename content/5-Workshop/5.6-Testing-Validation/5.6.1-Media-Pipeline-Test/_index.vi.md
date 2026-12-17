@@ -16,7 +16,7 @@ Khi đăng bài viết mới trên TravelShare, trình duyệt gọi `POST /api/
 
 ## 2. Kiểm tra 3 kích thước WebP trên Amazon S3 (processed/)
 
-Mở **Amazon S3 Console (ap-southeast-1) -> `<MediaBucketName>/processed/`** xác nhận **Lambda imageProcessor** đã tự động nén và sinh đủ 3 phiên bản kích thước 150w/, 600w/, 1200w/:
+Mở Amazon S3 Console (ap-southeast-1) -> `<MediaBucketName>/processed/` xác nhận Lambda imageProcessor đã tự động nén và sinh đủ 3 phiên bản kích thước 150w/, 600w/, 1200w/:
 
 ![Thư mục processed trên S3 Media Vault chứa 3 kích thước 150w, 600w, 1200w](images/s3-processed-folders.png)
 
@@ -32,7 +32,7 @@ Chạy lệnh `aws logs tail /aws/lambda/travelshare-image-processor-production 
 
 ## 4. Xác nhận Auto-Tagging & Kiểm duyệt trên MongoDB Atlas & Giao diện Web
 
-1. Kiểm tra bản ghi bài viết trên **MongoDB Atlas (`travelshare.posts`)** xác nhận `is_moderated: true`, `moderation_labels: []` và mảng `tags` tiếng Việt đã được **Rekognition + Amazon Translate** ghi nhận tự động:
+1. Kiểm tra bản ghi bài viết trên MongoDB Atlas (travelshare.posts) xác nhận is_moderated: true, moderation_labels: [] và mảng tags tiếng Việt đã được Rekognition + Amazon Translate ghi nhận tự động:
 
 ![MongoDB Atlas ghi nhận is_moderated và mảng tags tự động từ Rekognition](images/atlas-rekognition-tags.png)
 

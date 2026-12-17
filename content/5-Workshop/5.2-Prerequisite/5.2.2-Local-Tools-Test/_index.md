@@ -33,7 +33,7 @@ pre: " <b> 5.2.2. </b> "
    # Default output format: json
    ```
 
-3. Ensure **Docker Desktop** is running to build `travelshare-backend` and package Lambda functions with `public.ecr.aws/lambda/nodejs:20`.
+3. Ensure Docker Desktop is running to build travelshare-backend and package Lambda functions with `public.ecr.aws/lambda/nodejs:20`.
 
 ---
 
@@ -45,4 +45,4 @@ Run the backend test suite in `USE_AWS_MOCK=true` mode to validate all AWS wrapp
 npm --prefix backend test
 ```
 
-Expected output: **all automated tests pass** with zero regressions.
+Expected output: all automated tests pass with zero regressions.

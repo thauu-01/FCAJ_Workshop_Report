@@ -16,7 +16,7 @@ When publishing a new post on TravelShare, the browser fetches a 5-minute Presig
 
 ## 2. Verifying 3 WebP Variants in Amazon S3 (processed/)
 
-In **Amazon S3 Console (ap-southeast-1) -> `<MediaBucketName>/processed/`**, **Lambda imageProcessor** automatically generates 150w/, 600w/, and 1200w/ resized variants:
+In Amazon S3 Console (ap-southeast-1) -> `<MediaBucketName>/processed/`, Lambda imageProcessor automatically generates 150w/, 600w/, and 1200w/ resized variants:
 
 ![S3 Media Vault processed folders containing 150w, 600w, and 1200w variants](images/s3-processed-folders.png)
 
@@ -32,7 +32,7 @@ Running `aws logs tail /aws/lambda/travelshare-image-processor-production --sinc
 
 ## 4. Verifying Auto-Tagging & Moderation in MongoDB Atlas & Live UI
 
-1. Inspecting **MongoDB Atlas (`travelshare.posts`)** verifies `is_moderated: true`, `moderation_labels: []`, and auto-populated Vietnamese `tags` produced by **Rekognition + Amazon Translate**:
+1. Inspecting MongoDB Atlas (travelshare.posts) verifies is_moderated: true, moderation_labels: [], and auto-populated Vietnamese tags produced by Rekognition + Amazon Translate:
 
 ![MongoDB Atlas recording is_moderated and auto-generated Rekognition tags](images/atlas-rekognition-tags.png)
 

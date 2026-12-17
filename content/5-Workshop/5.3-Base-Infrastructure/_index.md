@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.3. </b> "
 ---
 
-This module covers configuring an HTTPS domain (**Route 53 / ClouDNS Free Zone + ACM us-east-1**), deploying core networking and services via **AWS CloudFormation (ap-southeast-1)**, populating **Secrets Manager**, confirming **SNS**, and verifying transactional email sending on **Amazon SES**.
+This module covers configuring an HTTPS domain (Route 53 / ClouDNS Free Zone + ACM us-east-1), deploying core networking and services via AWS CloudFormation (ap-southeast-1), populating Secrets Manager, confirming SNS, and verifying transactional email sending on Amazon SES.
 
 #### Step-by-step Sub-sections:
 1. [5.3.1. Domain DNS (Route 53 / ClouDNS) & ACM SSL (us-east-1)](5.3.1-Domain-ACM-SSL/)

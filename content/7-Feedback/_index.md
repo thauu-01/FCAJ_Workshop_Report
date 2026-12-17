@@ -8,7 +8,7 @@ pre: " <b> 7. </b> "
 
 # Personal Reflections & Program Feedback
 
-First and foremost, I would like to express my deepest gratitude to the leadership of the **First Cloud AI Journey (FCAJ)** program, our dedicated **Mentors**, the **Admin Team**, and **Amazon Web Services Vietnam Company Limited** for providing me with this invaluable opportunity and supporting me throughout my 12-week internship journey.
+First and foremost, I would like to express my deepest gratitude to the leadership of the First Cloud AI Journey (FCAJ) program, our dedicated Mentors, the Admin Team, and Amazon Web Services Vietnam Company Limited for providing me with this invaluable opportunity and supporting me throughout my 12-week internship journey.
 
 This internship was far more than an academic requirement; it was a defining milestone that effectively bridged the gap between academic theory and practical, enterprise-grade engineering competencies in the Cloud and Generative AI era.
 
@@ -36,7 +36,7 @@ Below are my comprehensive reflections, objective evaluations, and constructive 
 * **Soft Skills:** The program honed my independent problem-solving mindset, technical documentation writing skills, time management, and ability to communicate effectively with industry professionals.
 
 #### 5. Community Culture & Team Spirit
-* The culture within FCAJ and the AWS Study Group is deeply rooted in the **"Pay It Forward"** philosophy - unconditional knowledge sharing without boundaries.
+* The culture within FCAJ and the AWS Study Group is deeply rooted in the "Pay It Forward" philosophy - unconditional knowledge sharing without boundaries.
 * Despite diverse backgrounds, interns supported each other collaboratively, sharing insights and debugging tips during complex labs without unhealthy competition.
 
 #### 6. Institutional Support & Networking Opportunities
@@ -54,7 +54,7 @@ Below are my comprehensive reflections, objective evaluations, and constructive 
   > Adding occasional in-person collaborative sessions (such as an offline Hands-on Jam or Mini-Hackathon) at the office could foster stronger peer bonding and allow interns to practice real-time distributed troubleshooting under simulated pressure.
 
 * **Would you recommend this internship program to your peers?**
-  > **100% Yes, without reservation.** I will enthusiastically recommend the FCAJ Bootcamp to fellow IT students passionate about Cloud Computing and AI. It stands out as one of the most comprehensive, rigorous, and supportive practical engineering programs available in Vietnam today.
+  > 100% Yes, without reservation. I will enthusiastically recommend the FCAJ Bootcamp to fellow IT students passionate about Cloud Computing and AI. It stands out as one of the most comprehensive, rigorous, and supportive practical engineering programs available in Vietnam today.
 
 ---
 
@@ -65,5 +65,5 @@ Below are my comprehensive reflections, objective evaluations, and constructive 
    * Provide curated practice exams aligned with international certifications such as the *AWS Certified Solutions Architect - Associate (SAA-C03)* to encourage immediate post-internship certification.
 
 2. **Long-Term Aspirations:**
-   * Following the conclusion of this internship, I look forward to maintaining an active presence in the **AWS Study Group** and the **FCAJ** community.
+   * Following the conclusion of this internship, I look forward to maintaining an active presence in the AWS Study Group and the FCAJ community.
    * I look forward to staying engaged with the community by sharing my internship experiences, authoring practical technical tutorials, and continuing to champion the "Pay It Forward" ethos with incoming students.

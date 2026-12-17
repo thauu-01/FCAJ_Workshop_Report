@@ -12,11 +12,11 @@ pre: " <b> 5.6.4. </b> "
 
 ![Thanh toán gói 5 lượt VIP qua cổng VNPay Sandbox](images/vnpay-checkout.png)
 
-2. Sau khi xác nhận OTP ngân hàng test, máy chủ VNPay gọi IPN tới **API Gateway (HTTP API)** (hoặc ECS xác thực `/payment/vnpay-return`) đẩy vào **Amazon SQS FIFO** (dùng `MessageDeduplicationId = txnRef` để chống trùng lặp) cho **Lambda `travelshare-payment-worker-production`** cộng **+5 lượt AI VIP** và hiển thị **"Thanh Toán Thành Công"**:
+2. Sau khi xác nhận OTP ngân hàng test, máy chủ VNPay gọi IPN tới API Gateway (HTTP API) (hoặc ECS xác thực `/payment/vnpay-return`) đẩy vào Amazon SQS FIFO (dùng `MessageDeduplicationId = txnRef` để chống trùng lặp) cho Lambda travelshare-payment-worker-production cộng +5 lượt AI VIP và hiển thị "Thanh Toán Thành Công":
 
 ![Xác nhận thanh toán thành công và cộng 5 lượt VIP từ SQS FIFO](images/vnpay-success.png)
 
-3. Kiểm tra trang **Admin Panel -> Lịch sử giao dịch** xác nhận các giao dịch được ghi nhận đầy đủ (8 đơn - 40 lượt - 400.000 đ):
+3. Kiểm tra trang Admin Panel -> Lịch sử giao dịch xác nhận các giao dịch được ghi nhận đầy đủ (8 đơn - 40 lượt - 400.000 đ):
 
 ![Trang Admin Panel thống kê lịch sử giao dịch VNPay thành công](images/admin-transactions.png)
 
@@ -24,13 +24,13 @@ pre: " <b> 5.6.4. </b> "
 
 ## 2. Kiểm thử Gửi Email OTP & Hóa đơn Điện tử qua Amazon SES
 
-1. **Email OTP 6 số (Đăng ký & Quên mật khẩu):** Người dùng nhận mã OTP gửi từ `noreply@travelshare-vn.cloud-ip.cc` trực tiếp vào Hộp thư đến (ví dụ mã OTP `9 8 1 4 9 5`) và nhập xác thực trên giao diện web (hiệu lực 10 phút):
+1. **Email OTP 6 số (Đăng ký & Quên mật khẩu):** Người dùng nhận mã OTP gửi từ noreply@travelshare-vn.cloud-ip.cc trực tiếp vào Hộp thư đến (ví dụ mã OTP 9 8 1 4 9 5) và nhập xác thực trên giao diện web (hiệu lực 10 phút):
 
 ![Giao diện xác thực mã OTP 6 số qua Amazon SES](images/ses-otp-verify-ui.png)
 
 ![Email mã OTP đặt lại mật khẩu gửi thành công vào Hộp thư đến từ Amazon SES](images/ses-otp-email.png)
 
-2. **Email Hóa đơn Điện tử VNPay:** Ngay khi Lambda paymentWorker cộng credit thành công, hệ thống tự động gọi **Amazon SES** gửi email xác nhận giao dịch vào Hộp thư đến kèm mã đơn (ví dụ `#TS17972359497276`), số lượt AI nhận được và tổng tiền:
+2. **Email Hóa đơn Điện tử VNPay:** Ngay khi Lambda paymentWorker cộng credit thành công, hệ thống tự động gọi Amazon SES gửi email xác nhận giao dịch vào Hộp thư đến kèm mã đơn (ví dụ #TS17972359497276), số lượt AI nhận được và tổng tiền:
 
 ![Email hóa đơn giao dịch VNPay gửi tự động qua Amazon SES](images/ses-einvoice-email.png)
 

@@ -20,7 +20,7 @@ pre: " <b> 4.2. </b> "
 
 ## 1. Mục đích và Ý nghĩa của sự kiện
 
-Buổi meetup **First Cloud AI Journey** là sự kiện chuyên đề công nghệ thực chiến quy tụ các kỹ sư dày dạn kinh nghiệm và các Tech Lead đầu ngành, nhằm chia sẻ những bài học thực tế trong việc triển khai giải pháp Cloud và phát triển hệ thống AI Agent trên nền tảng AWS.
+Buổi meetup First Cloud AI Journey là sự kiện chuyên đề công nghệ thực chiến quy tụ các kỹ sư dày dạn kinh nghiệm và các Tech Lead đầu ngành, nhằm chia sẻ những bài học thực tế trong việc triển khai giải pháp Cloud và phát triển hệ thống AI Agent trên nền tảng AWS.
 
 Mục tiêu cốt lõi của buổi meetup bao gồm:
 1. **Kết nối giữa lý thuyết và thực tiễn doanh nghiệp:** Giúp sinh viên và các kỹ sư trẻ tiếp cận những bài toán hóc búa ngoài thực tế mà môi trường học đường ít có cơ hội chạm tới.
@@ -37,7 +37,7 @@ Tuy thời lượng diễn ra trong buổi sáng thứ Bảy, sự kiện đã c
 * **Diễn giả:** Anh Kiệt Trần - Revve AI
 * **Nội dung trọng tâm:**
   - **Kiến trúc Voice AI:** Phân tích quy trình tích hợp khép kín giữa các tầng công nghệ: Nhận diện giọng nói (Speech-to-Text) $\rightarrow$ Khối suy luận ngôn ngữ lớn (LLM Reasoning) $\rightarrow$ Chuyển văn bản thành giọng nói tự nhiên (Text-to-Speech) trên nền tảng đám mây AWS.
-  - **Tối ưu hóa độ trễ (Latency Optimization):** Giải quyết triệt để bài toán độ trễ phản hồi bằng cách tinh chỉnh luồng xử lý xuống chỉ còn **~1.8 giây**, tạo cảm giác đàm thoại liền mạch, tức thì và tự nhiên như người thật.
+  - **Tối ưu hóa độ trễ (Latency Optimization):** Giải quyết triệt để bài toán độ trễ phản hồi bằng cách tinh chỉnh luồng xử lý xuống chỉ còn ~1.8 giây, tạo cảm giác đàm thoại liền mạch, tức thì và tự nhiên như người thật.
   - **Live Demo thực tế:** Trình diễn trực tiếp cuộc gọi tự động của Voice AI để phỏng vấn sơ tuyển ứng viên vị trí Cloud Engineer hoàn toàn bằng tiếng Việt với ngữ điệu sinh động và khả năng đối đáp ngữ cảnh rất mượt mà.
 
 ### 2.2. Session 2: Quản trị tài nguyên đa tài khoản với AWS Resource Access Manager (RAM)
@@ -68,8 +68,8 @@ Tuy thời lượng diễn ra trong buổi sáng thứ Bảy, sự kiện đã c
   - **Ứng dụng AI Agent tự hành 24/7:** Mô hình triển khai Agent chạy ngầm liên tục để tự động kiểm tra mã nguồn (Code Review), phát hiện lỗi logic và giám sát sức khỏe của toàn bộ hệ thống.
   - **Cơ chế tạo Artifacts trực quan:** Khả năng tự động cào (crawl) dữ liệu thị trường việc làm công nghệ thực tế và dựng biểu đồ thống kê trực quan tương tác ngay trong khung chat làm việc.
   - **Quản trị Cửa sổ ngữ cảnh (Context Window Management):**
-    - Cơ chế **Auto Compact:** Tự động nén và tóm tắt lịch sử ngữ cảnh khi dung lượng token chạm ngưỡng 70% - 90% để tránh tràn context và tiết kiệm chi phí.
-    - Tính năng **Break down Context:** Bóc tách chi tiết lượng token tiêu thụ theo từng thành phần: System Prompt, Conversation History, Tool Definitions và Memory.
+    - Cơ chế Auto Compact: Tự động nén và tóm tắt lịch sử ngữ cảnh khi dung lượng token chạm ngưỡng 70% - 90% để tránh tràn context và tiết kiệm chi phí.
+    - Tính năng Break down Context: Bóc tách chi tiết lượng token tiêu thụ theo từng thành phần: System Prompt, Conversation History, Tool Definitions và Memory.
   - **Quản trị Memory & Rào chắn bảo mật (Guardrails):**
     - Thiết lập cơ chế dọn dẹp các memory cũ định kỳ nhằm ngăn chặn tình trạng phình chi phí lưu trữ và suy giảm tốc độ suy luận.
     - Cấu hình lớp kiểm soát an toàn nghiêm ngặt (Strict Guardrails), ngăn chặn tuyệt đối tình trạng Agent tự ý can thiệp xóa hạ tầng hoặc làm rò rỉ thông tin bảo mật/credentials của máy chủ.
@@ -88,6 +88,6 @@ Buổi meetup đã mang lại cho em những bước chuyển biến lớn về 
 
 ## 4. Hình ảnh minh chứng tham gia sự kiện
 
-Dưới đây là hình ảnh cá nhân của em (Nguyễn Trung Hậu) chụp trực tiếp tại khán phòng hội thảo Văn phòng AWS Việt Nam (Tầng 26 Bitexco Financial Tower) trong buổi Meetup **First Cloud AI Journey** ngày 24/10/2026:
+Dưới đây là hình ảnh cá nhân của em (Nguyễn Trung Hậu) chụp trực tiếp tại khán phòng hội thảo Văn phòng AWS Việt Nam (Tầng 26 Bitexco Financial Tower) trong buổi Meetup First Cloud AI Journey ngày 24/10/2026:
 
 ![Ảnh chứng minh tham gia sự kiện Meetup First Cloud AI Journey](images/event2-proof.jpg)

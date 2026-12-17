@@ -9,7 +9,7 @@ pre: " <b> 5.6. </b> "
 ## Minh chứng Sản phẩm Chạy Thực tế (Module 1 - Live Demo HTTPS & API)
 
 * **Website chạy trực tiếp (HTTPS / CloudFront + ACM):** [https://travelshare-vn.cloud-ip.cc](https://travelshare-vn.cloud-ip.cc) *(lưu ý: hạ tầng ECS/NAT có thể tạm dừng DesiredCount = 0 ngoài giờ demo để tối ưu chi phí)*
-* **API Health Check:** `https://travelshare-vn.cloud-ip.cc/api/health` -> trả về HTTP 200 OK qua `server: cloudfront`.
+* **API Health Check:** https://travelshare-vn.cloud-ip.cc/api/health -> trả về HTTP 200 OK qua server: cloudfront.
 * **Video Demo:** Toàn bộ quá trình triển khai và kiểm thử end-to-end 6 module đã được quay video kiểm chứng thực tế (2026-12-07, 2026-12-08, 2026-12-14, 2026-12-16 & 2026-12-17).
 
 ![Trang chủ TravelShare chạy HTTPS thực tế trên domain production qua CloudFront](images/live-https-homepage.png)

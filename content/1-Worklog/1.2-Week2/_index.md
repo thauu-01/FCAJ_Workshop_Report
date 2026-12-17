@@ -20,7 +20,7 @@ pre: " <b> 1.2. </b> "
 | Day | Task |
 | :---: | :--- |
 | 2 | - Study Amazon VPC architecture, RFC 1918 private IP spaces, and CIDR subnetting (10.0.0.0/16).<br>- Differentiate Public and Private Subnets across Multi-Availability Zones for High Availability.<br>- Examine Route Table architecture and local routing mechanisms. |
-| 3 | - Understand Internet Gateway (IGW) attachment and default egress routing (`0.0.0.0/0 -> igw`).<br>- Design Public Subnet Route Tables enabling Internet-facing traffic.<br>- Configure NAT Gateways in Public Subnets granting outbound internet access for private workloads. |
+| 3 | - Understand Internet Gateway (IGW) attachment and default egress routing (0.0.0.0/0 -> igw).<br>- Design Public Subnet Route Tables enabling Internet-facing traffic.<br>- Configure NAT Gateways in Public Subnets granting outbound internet access for private workloads. |
 | 4 | - Compare Security Groups (Layer 4 - Stateful, instance-level) against Network ACLs (Layer 3/4 - Stateless, subnet-level).<br>- Configure granular Inbound/Outbound rules for HTTP (80), HTTPS (443), and SSH (22). |
 | 5 | - Study Elastic IP (EIP) addresses and Elastic Network Interfaces (ENI).<br>- Associate and reallocate EIPs seamlessly between instances for failover resilience.<br>- Review billing implications of unattached idle Elastic IPs. |
 | 6 | - **Comprehensive Practice:** Build a custom 2-Tier VPC spanned across 2 Availability Zones.<br>- Deploy a Bastion Host in the Public Subnet and an isolated workload in the Private Subnet.<br>- Verify Bastion SSH tunneling and validate outbound package updates via NAT Gateway. |
