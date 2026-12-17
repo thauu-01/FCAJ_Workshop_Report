@@ -24,4 +24,6 @@ Below every post detail view (e.g., *Nha Trang* at /posts/21), an on-demand Phâ
 
 ![On-demand Analyze Reviews with AI button under a TravelShare post](images/review-ai-button.png)
 
-* Triggering the action translates Vietnamese comments to English via Amazon Translate, invokes Amazon Comprehend (DetectSentiment + DetectKeyPhrases in ap-southeast-1, returning isMock: false, provider: "amazon-comprehend") to extract overall sentiment, satisfaction percentage, Pros/Cons, and key phrases, then translates results back to Vietnamese via Amazon Translate (with one-click English toggle).
+* Triggering the action translates Vietnamese comments to English via Amazon Translate, invokes Amazon Comprehend (DetectSentiment + DetectKeyPhrases in ap-southeast-1, returning isMock: false, provider: "amazon-comprehend") to extract overall sentiment, satisfaction percentage, Pros/Cons, and key phrases, then translates results back to Vietnamese via Amazon Translate (with one-click English toggle):
+
+![AI Review Insights result rendered with Amazon Comprehend and DevTools analyze-reviews JSON response](images/review-ai-result.png)
