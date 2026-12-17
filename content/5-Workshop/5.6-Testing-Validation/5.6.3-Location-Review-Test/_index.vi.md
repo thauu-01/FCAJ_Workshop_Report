@@ -18,10 +18,10 @@ Trên trang **Khám phá bản đồ (`/explore`)**, người dùng chọn nhi�
 
 ---
 
-## 2. Kiểm thử Module 6 - Phân tích Đánh giá AI (Bedrock) & Amazon Translate
+## 2. Kiểm thử Module 6 - Phân tích Đánh giá AI (Amazon Comprehend & Amazon Translate)
 
 Dưới mỗi bài viết chi tiết (ví dụ bài *Nha Trang* tại `/posts/21`), hệ thống hiển thị khối **Tổng hợp cảm xúc cộng đồng bằng AI** kèm nút bấm theo yêu cầu **✨ Phân tích Đánh giá bằng AI**:
 
 ![Nút Phân tích Đánh giá bằng AI hiển thị dưới bài viết TravelShare](images/review-ai-button.png)
 
-* Khi bấm nút, Backend tổng hợp bình luận tiếng Việt qua **Amazon Bedrock** trả về JSON gồm tỷ lệ hài lòng (%), danh sách ưu điểm (Pros), nhược điểm (Cons), tóm tắt và cho phép chuyển ngữ sang tiếng Anh qua **Amazon Translate**.
+* Khi bấm nút, Backend dịch các bình luận tiếng Việt sang tiếng Anh qua **Amazon Translate**, gọi **Amazon Comprehend** (`DetectSentiment` + `DetectKeyPhrases` tại ap-southeast-1, trả về `isMock: false`, `provider: "amazon-comprehend"`) để bóc tách cảm xúc tổng thể, tỷ lệ hài lòng (%), ưu điểm (Pros), nhược điểm (Cons) và cụm từ khóa nổi bật, sau đó dịch kết quả về tiếng Việt qua **Amazon Translate** (đồng thời hỗ trợ nút chuyển đổi sang bản tiếng Anh trực tiếp).

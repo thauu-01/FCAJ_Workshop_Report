@@ -1,23 +1,27 @@
 ---
-title: "Kiểm thử Module 3 - Bedrock & Knowledge Base RAG"
+title: "Kiểm thử Module 3 - S3 RAG & Rekognition Visual Trip Planner"
 date: 2026-12-10
 weight: 2
 chapter: false
 pre: " <b> 5.6.2. </b> "
 ---
 
-## 1. Tra cứu Cẩm nang Du lịch Thực tế (Knowledge Base RAG trên S3 Vectors)
+## 1. Tra cứu Cẩm nang Du lịch Thực tế (Amazon S3 Direct RAG)
 
-Khi chọn điểm đến (ví dụ *Phú Quốc*), hệ thống truy vấn **Amazon Bedrock Knowledge Base** (`RetrieveAndGenerate` trên 12 file dữ liệu trong S3 Vectors) để hiển thị chính xác giờ mở cửa, giá vé cáp treo Hòn Thơm, giá vé Grand World / VinWonders và các món đặc sản địa phương:
+Khi chọn điểm đến trên `/trips/ai` (ví dụ *Hội An*), Backend ECS đọc trực tiếp 12 tệp cẩm nang từ **Amazon S3 (`s3://<RAGKnowledgeBucketName>/travel-guides/*.md`)** qua **S3 Gateway Endpoint** (miễn phí truyền tải nội bộ, trả về `isMock: false`, `provider: "amazon-s3-rag"`) để hiển thị chính xác giờ mở cửa, giá vé tham quan phố cổ (`80.000đ` / `120.000đ`), đặc sản Cao lầu (`35.000 - 55.000đ`) kèm nguồn trích dẫn:
 
-![Tra cứu cẩm nang thực tế từ Amazon Bedrock Knowledge Base trên TravelShare](images/bedrock-rag-ui.png)
+![Tra cứu cẩm nang thực tế từ Amazon S3 RAG trên TravelShare](images/bedrock-rag-ui.png)
 
 ---
 
-## 2. Trợ lý AI Lập Lịch trình & Trừ lượt VIP
+## 2. Trợ lý AI Lập Lịch trình & Nhận diện Địa danh từ Ảnh (Amazon Rekognition + Location)
 
-Khi khởi tạo lịch trình mới (qua văn bản hoặc ảnh chụp địa danh Vision) bằng **Amazon Bedrock (`global.anthropic.claude-haiku-4-5-20251001-v1:0`)** kèm chuỗi fallback tự động sang Gemini/Groq, hệ thống trừ đúng -1 lượt AI trong tài khoản VIP và hiển thị số lượt còn lại (VIP • Còn 5 lượt sử dụng) cùng nút + Nạp thêm lượt kết nối cổng thanh toán VNPay:
+Giao diện `/trips/ai` hiển thị số lượt sử dụng của tài khoản VIP (`VIP • Còn 13 lượt sử dụng`), nút **+ Nạp thêm lượt** kết nối VNPay và 2 chế độ tạo lịch trình (**Chọn Điểm Đến** hoặc **Ảnh Địa Danh Vision AI** dùng **Amazon Rekognition**):
 
-![Giao diện Trợ lý AI tạo lịch trình TravelShare dùng Bedrock Claude Haiku 4.5 + RAG](images/bedrock-trip-planner.png)
+![Giao diện Trợ lý AI tạo lịch trình TravelShare dùng Rekognition, Location và S3 RAG](images/bedrock-trip-planner.png)
 
-*(Có thể kiểm tra log chi tiết gọi model trên CloudWatch Log Group `/ecs/travelshare-backend-production`.)*
+Khi tải lên một bức ảnh địa danh (`.jpg` / `.png`, ví dụ ảnh cầu Rồng / thành phố Đà Nẵng), **Amazon Rekognition** (`DetectLabels` + `DetectText`) phân tích nhãn ảnh và chấm điểm có trọng số để nhận diện chính xác điểm đến **Đà Nẵng**, kết hợp cẩm nang **Amazon S3 RAG**, dữ liệu địa điểm trên **MongoDB Atlas** và **Amazon Location Service Routes v2** để tạo hành trình 3N2Đ chi tiết (và trừ đúng -1 lượt VIP):
+
+![Kết quả Hành trình Đà Nẵng 3N2Đ tạo từ ảnh bằng Amazon Rekognition và S3 RAG](images/vision-trip-rekognition-result.png)
+
+*(Có thể kiểm tra log gọi dịch vụ AWS thực tế trên CloudWatch Log Group `/ecs/travelshare-backend-production`.)*

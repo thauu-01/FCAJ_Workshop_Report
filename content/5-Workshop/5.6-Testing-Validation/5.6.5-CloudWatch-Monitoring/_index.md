@@ -38,7 +38,7 @@ CloudFormation provisions **3 CloudWatch Alarms** routing incident alerts to Adm
 | :--- | :--- | :--- | :--- |
 | **`travelshare-vnpay-dlq-not-empty-production`** | `ApproximateNumberOfMessagesVisible` (SQS DLQ) | > 0 (1 min) | Alerts Admin immediately when any VNPay message fails after 3 retries (maxReceiveCount = 3) for manual reconciliation. |
 | **`travelshare-moderation-flagged-high-production`** | Custom Metric (`ModerationFlaggedCount`) | > 5 (5 min) | Flags spikes in unsafe/NSFW uploads detected by Amazon Rekognition. |
-| **`travelshare-bedrock-high-latency-production`** | Custom Metric (`BedrockInvokeLatencyMs`) | > 5000 ms (5 min) | Monitors cross-region Bedrock inference latency to tune timeouts or trigger fallbacks. |
+| **`travelshare-bedrock-high-latency-production`** | Custom Metric (`BedrockInvokeLatencyMs` - AI Latency) | > 5000 ms (5 min) | Monitors AWS AI invocation latency (preserving the original CloudFormation Alarm/Metric name) to tune timeouts or trigger fallbacks. |
 
 ![CloudWatch Alarms Console showing all 3 alarms in OK state](images/cloudwatch-alarms-ok.png)
 
@@ -62,6 +62,7 @@ Amazon SNS immediately delivered an incident notification email to the administr
 
 | Issue Encountered | Root Cause | Applied Fix |
 | :--- | :--- | :--- |
+| Amazon Bedrock returned `429: Too many tokens per day` | Newly created / student AWS accounts hit daily Bedrock token throttling | Migrated AI features to AWS-native services (**Amazon Comprehend + Amazon Rekognition + Amazon Translate + S3 Direct RAG**) via `AI_PROVIDER = aws-native`. |
 | VNPay stuck on *"Processing transaction"* | paymentWorker enforced `REQUIRE_VNPAY_SIGNATURE=true` on ECS-verified internal SQS JSON | Set `REQUIRE_VNPAY_SIGNATURE = false` on Lambda paymentWorker. |
 | `/api/ai/routes` returned HTTP 500 | `Languages` parameter is unsupported by Location Routes v2 in ap-southeast-1 | Removed `Languages` parameter in `backend/src/aws/location.service.js`. |
 | CloudFront rewrote API 404 into 200 HTML | `CustomErrorResponses` maps 404 -> 200 /index.html for React SPA routing | Standardized `/api/*` business validation errors to return 400 Bad Request. |

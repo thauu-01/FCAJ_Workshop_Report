@@ -38,7 +38,7 @@ CloudFormation đã khởi tạo sẵn **3 CloudWatch Alarms** giám sát tự �
 | :--- | :--- | :--- | :--- |
 | **`travelshare-vnpay-dlq-not-empty-production`** | `ApproximateNumberOfMessagesVisible` (SQS DLQ) | > 0 (1 phút) | Cảnh báo ngay lập tức khi có giao dịch VNPay xử lý lỗi sau 3 lần retry (maxReceiveCount = 3) để Admin đối soát kịp thời. |
 | **`travelshare-moderation-flagged-high-production`** | Custom Metric (`ModerationFlaggedCount`) | > 5 (5 phút) | Phát hiện bất thường khi có nhiều ảnh vi phạm/nhạy cảm bị Amazon Rekognition gắn cờ liên tiếp. |
-| **`travelshare-bedrock-high-latency-production`** | Custom Metric (`BedrockInvokeLatencyMs`) | > 5000 ms (5 phút) | Theo dõi độ trễ gọi mô hình AI Cross-Region để kịp thời điều chỉnh timeout hoặc fallback. |
+| **`travelshare-bedrock-high-latency-production`** | Custom Metric (`BedrockInvokeLatencyMs` - AI Latency) | > 5000 ms (5 phút) | Theo dõi độ trễ gọi dịch vụ AI AWS (giữ tên Alarm/Metric từ template CloudFormation gốc) để kịp thời điều chỉnh timeout hoặc fallback. |
 
 ![CloudWatch Alarms Console hiển thị cả 3 alarm ở trạng thái OK](images/cloudwatch-alarms-ok.png)
 
@@ -62,6 +62,7 @@ Hệ thống Amazon SNS gửi email thông báo sự cố tức thời tới h�
 
 | Sự cố gặp phải | Nguyên nhân gốc rễ | Cách khắc phục đã áp dụng |
 | :--- | :--- | :--- |
+| Amazon Bedrock báo lỗi `429: Too many tokens per day` | Tài khoản AWS mới / sinh viên bị giới hạn quota token theo ngày trên Bedrock | Chuyển toàn bộ tính năng AI sang tổ hợp dịch vụ AWS thuần (**Amazon Comprehend + Amazon Rekognition + Amazon Translate + S3 Direct RAG**) với `AI_PROVIDER = aws-native`. |
 | Giao dịch VNPay treo ở *"Đang xử lý giao dịch"* | paymentWorker đặt `REQUIRE_VNPAY_SIGNATURE=true` từ chối JSON nội bộ từ ECS | Đặt `REQUIRE_VNPAY_SIGNATURE = false` trên Lambda paymentWorker. |
 | API `/api/ai/routes` báo lỗi 500 ở Singapore | Tham số `Languages` không được hỗ trợ bởi Location Routes v2 tại ap-southeast-1 | Loại bỏ tham số `Languages` trong `backend/src/aws/location.service.js`. |
 | CloudFront SPA biến lỗi 404 API thành 200 HTML | `CustomErrorResponses` chuyển 404 -> 200 /index.html cho React Router | Chuẩn hóa lỗi nghiệp vụ dưới `/api/*` trả 400 Bad Request thay vì 404. |
