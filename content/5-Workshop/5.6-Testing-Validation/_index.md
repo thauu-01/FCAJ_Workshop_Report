@@ -10,7 +10,7 @@ pre: " <b> 5.6. </b> "
 
 * **Live HTTPS Application (CloudFront + ACM):** [https://travelshare-vn.cloud-ip.cc](https://travelshare-vn.cloud-ip.cc) *(note: ECS/NAT infrastructure may be scaled to DesiredCount = 0 outside active demo windows to minimize hourly costs)*
 * **API Health Check:** https://travelshare-vn.cloud-ip.cc/api/health -> returns HTTP 200 OK via server: cloudfront.
-* **Demo Recordings:** End-to-end deployment and verification recordings across all 6 AWS modules (2026-12-07, 2026-12-08, 2026-12-14, 2026-12-16 & 2026-12-17).
+* **Demo Video:** [https://youtu.be/jM_YDGF3bxM](https://youtu.be/jM_YDGF3bxM)
 
 ![Live TravelShare HTTPS homepage served over CloudFront on production domain](images/live-https-homepage.png)
 
