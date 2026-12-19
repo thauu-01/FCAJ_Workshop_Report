@@ -175,10 +175,10 @@ Adhering to the Principle of Least Privilege, restrict access strictly to the ta
 
 ### 3.3. Route Mapping in Amazon API Gateway (HTTP API)
 Configure four discrete routes in API Gateway and attach them to a single Lambda Proxy Integration:
-* `GET /items` $\rightarrow$ Lists all items.
-* `GET /items/{id}` $\rightarrow$ Fetches a single item via the {id} path parameter.
-* `PUT /items` $\rightarrow$ Creates or updates an item from the JSON request body.
-* `DELETE /items/{id}` $\rightarrow$ Removes an item matching {id}.
+* `GET /items` -> Lists all items.
+* `GET /items/{id}` -> Fetches a single item via the {id} path parameter.
+* `PUT /items` -> Creates or updates an item from the JSON request body.
+* `DELETE /items/{id}` -> Removes an item matching {id}.
 
 ### 3.4. API Verification with cURL / Postman
 Upon deployment, API Gateway yields an Invoke URL structured as: `https://<api-id>.execute-api.<region>.amazonaws.com`.

@@ -177,10 +177,10 @@ Theo nguyên tắc Đặc quyền tối thiểu (Least Privilege), chỉ gán c�
 
 ### 3.3. Định tuyến trên Amazon API Gateway (HTTP API)
 Cấu hình 4 Routes trong API Gateway và trỏ tất cả về Lambda Function thông qua một Integration duy nhất:
-* `GET /items` $\rightarrow$ Lấy danh sách sản phẩm.
-* `GET /items/{id}` $\rightarrow$ Xem chi tiết sản phẩm qua tham số đường dẫn {id}.
-* `PUT /items` $\rightarrow$ Thêm mới hoặc cập nhật thông tin sản phẩm từ Request Body.
-* `DELETE /items/{id}` $\rightarrow$ Xóa sản phẩm theo {id}.
+* `GET /items` -> Lấy danh sách sản phẩm.
+* `GET /items/{id}` -> Xem chi tiết sản phẩm qua tham số đường dẫn {id}.
+* `PUT /items` -> Thêm mới hoặc cập nhật thông tin sản phẩm từ Request Body.
+* `DELETE /items/{id}` -> Xóa sản phẩm theo {id}.
 
 ### 3.4. Kiểm thử API với Postman / cURL
 Sau khi deploy, API Gateway cấp một Invoke URL dạng: `https://<api-id>.execute-api.<region>.amazonaws.com`.

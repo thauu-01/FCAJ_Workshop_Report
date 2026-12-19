@@ -36,7 +36,7 @@ Tuy thời lượng diễn ra trong buổi sáng thứ Bảy, sự kiện đã c
 ### 2.1. Session 1: Hear, Think, Speak - Xây dựng Trung tâm liên lạc Voice-AI tiếng Việt trên AWS
 * **Diễn giả:** Anh Kiệt Trần - Revve AI
 * **Nội dung trọng tâm:**
-  - **Kiến trúc Voice AI:** Phân tích quy trình tích hợp khép kín giữa các tầng công nghệ: Nhận diện giọng nói (Speech-to-Text) $\rightarrow$ Khối suy luận ngôn ngữ lớn (LLM Reasoning) $\rightarrow$ Chuyển văn bản thành giọng nói tự nhiên (Text-to-Speech) trên nền tảng đám mây AWS.
+  - **Kiến trúc Voice AI:** Phân tích quy trình tích hợp khép kín giữa các tầng công nghệ: Nhận diện giọng nói (Speech-to-Text) -> Khối suy luận ngôn ngữ lớn (LLM Reasoning) -> Chuyển văn bản thành giọng nói tự nhiên (Text-to-Speech) trên nền tảng đám mây AWS.
   - **Tối ưu hóa độ trễ (Latency Optimization):** Giải quyết triệt để bài toán độ trễ phản hồi bằng cách tinh chỉnh luồng xử lý xuống chỉ còn ~1.8 giây, tạo cảm giác đàm thoại liền mạch, tức thì và tự nhiên như người thật.
   - **Live Demo thực tế:** Trình diễn trực tiếp cuộc gọi tự động của Voice AI để phỏng vấn sơ tuyển ứng viên vị trí Cloud Engineer hoàn toàn bằng tiếng Việt với ngữ điệu sinh động và khả năng đối đáp ngữ cảnh rất mượt mà.
 

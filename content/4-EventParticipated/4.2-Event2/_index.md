@@ -36,7 +36,7 @@ Hosted at the AWS Vietnam Office, the morning meetup featured five intensive, hi
 ### 2.1. Session 1: Hear, Think, Speak - Building a Vietnamese Voice-AI Contact Center on AWS
 * **Speaker:** Mr. Kiet Tran - Revve AI
 * **Key Insights:**
-  - **Voice AI Architecture:** Architectural blueprint integrating Speech-to-Text (STT) $\rightarrow$ Large Language Model Reasoning (LLM) $\rightarrow$ Natural Text-to-Speech (TTS) pipelines hosted on AWS cloud infrastructure.
+  - **Voice AI Architecture:** Architectural blueprint integrating Speech-to-Text (STT) -> Large Language Model Reasoning (LLM) -> Natural Text-to-Speech (TTS) pipelines hosted on AWS cloud infrastructure.
   - **Latency Optimization:** Solving conversational friction by slashing end-to-end response latency down to ~1.8 seconds, ensuring fluid, interruption-free natural conversations.
   - **Live Demonstration:** Real-time automated AI voice screening interview conducted in Vietnamese for a Cloud Engineer position, showcasing responsive conversational nuance and high contextual intelligence.
 

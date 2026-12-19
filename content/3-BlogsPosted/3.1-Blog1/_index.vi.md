@@ -46,12 +46,12 @@ npm run build
 Tùy thuộc vào công cụ sử dụng, kết quả build sẽ được xuất ra thư mục dist/ (Vite) hoặc build/ (Create React App). Hãy đảm bảo file index.html và các thư mục assets/ (chứa JS, CSS, hình ảnh) đã sẵn sàng để upload lên S3.
 
 ### Bước 2: Tạo S3 Bucket và upload file
-1. Truy cập AWS Management Console $\rightarrow$ dịch vụ Amazon S3.
+1. Truy cập AWS Management Console -> dịch vụ Amazon S3.
 2. Chọn Create bucket, đặt tên bucket (tên phải là duy nhất trên toàn cầu) và chọn AWS Region phù hợp (ví dụ: ap-southeast-1 - Singapore).
 3. Sau khi bucket được tạo, chọn Upload và tải toàn bộ nội dung bên trong thư mục build (dist/ hoặc build/) lên bucket. Đảm bảo file index.html nằm ngay tại cấp gốc của bucket.
 
 ### Bước 3: Bật tính năng Static Website Hosting
-1. Truy cập tab Properties của Bucket $\rightarrow$ cuộn xuống mục Static website hosting $\rightarrow$ chọn Edit.
+1. Truy cập tab Properties của Bucket -> cuộn xuống mục Static website hosting -> chọn Edit.
 2. Chọn Enable và điền cấu hình:
    * **Hosting type:** Host a static website.
    * **Index document:** index.html.
@@ -60,8 +60,8 @@ Tùy thuộc vào công cụ sử dụng, kết quả build sẽ được xuất
 
 ### Bước 4: Cấu hình mở quyền truy cập công khai
 Mặc định S3 khóa toàn bộ truy cập từ bên ngoài. Để người dùng có thể đọc website qua S3 Website Endpoint, bạn cần:
-1. Vào tab Permissions $\rightarrow$ mục Block public access (bucket settings) $\rightarrow$ chọn Edit $\rightarrow$ bỏ chọn Block all public access $\rightarrow$ nhấn Save changes (gõ confirm để xác nhận).
-2. Cuộn xuống mục Bucket policy $\rightarrow$ chọn Edit và dán đoạn chính sách sau:
+1. Vào tab Permissions -> mục Block public access (bucket settings) -> chọn Edit -> bỏ chọn Block all public access -> nhấn Save changes (gõ confirm để xác nhận).
+2. Cuộn xuống mục Bucket policy -> chọn Edit và dán đoạn chính sách sau:
 
 ```json
 {
@@ -124,12 +124,12 @@ Do đó, phương án này chủ yếu phù hợp để học tập. Đối vớ
 Lúc này, toàn bộ tài nguyên đã được bảo vệ hoàn toàn, không ai từ Internet có thể đọc trực tiếp từ S3.
 
 #### Bước 2: Tạo CloudFront Distribution
-1. Truy cập AWS Console $\rightarrow$ dịch vụ CloudFront $\rightarrow$ chọn Create distribution.
+1. Truy cập AWS Console -> dịch vụ CloudFront -> chọn Create distribution.
 2. **Cấu hình Origin:**
    * **Origin domain:** Chọn S3 Bucket vừa tạo từ menu thả xuống.
      > ⚠️ Lưu ý đặc biệt quan trọng: Phải chọn S3 REST API Endpoint (dạng `<bucket>.s3.<region>.amazonaws.com`), tuyệt đối không sử dụng S3 Website Endpoint. OAC chỉ hoạt động với REST Endpoint.
    * **Origin access:** Chọn Origin access control settings (recommended).
-   * **Origin access control:** Nhấn Create new OAC $\rightarrow$ đặt tên và chọn Signing behavior: Sign requests (recommended).
+   * **Origin access control:** Nhấn Create new OAC -> đặt tên và chọn Signing behavior: Sign requests (recommended).
 3. **Cấu hình Default cache behavior:**
    * **Viewer protocol policy:** Chọn Redirect HTTP to HTTPS (bắt buộc mọi kết nối phải qua SSL an toàn).
    * **Allowed HTTP methods:** GET, HEAD.
@@ -142,7 +142,7 @@ Lúc này, toàn bộ tài nguyên đã được bảo vệ hoàn toàn, không 
 #### Bước 3: Cấu hình Origin Access Control (OAC) và Bucket Policy
 OAC là cơ chế cho phép CloudFront xác thực mọi request gửi đến S3 Origin bằng thuật toán chữ ký điện tử AWS Signature Version 4 (SigV4).
 
-Sau khi tạo Distribution, CloudFront sẽ hiển thị một banner màu xanh yêu cầu cập nhật Bucket Policy trên S3. Bạn chỉ cần sao chép policy đó và dán vào tab Permissions $\rightarrow$ Bucket policy của S3:
+Sau khi tạo Distribution, CloudFront sẽ hiển thị một banner màu xanh yêu cầu cập nhật Bucket Policy trên S3. Bạn chỉ cần sao chép policy đó và dán vào tab Permissions -> Bucket policy của S3:
 
 ```json
 {
@@ -190,14 +190,14 @@ Nếu thử truy cập trực tiếp bằng URL của S3, bạn sẽ nhận đư
   * Do S3 chỉ là kho lưu trữ file vật lý tĩnh thuần túy và hoàn toàn không tồn tại tệp nào tên là /profile, S3 sẽ trả về mã lỗi 403 Forbidden hoặc 404 Not Found!
 
 ### Cách xử lý: Cấu hình CloudFront Custom Error Responses
-1. Truy cập CloudFront Distribution của bạn $\rightarrow$ chuyển sang tab Error pages $\rightarrow$ chọn Create custom error response.
+1. Truy cập CloudFront Distribution của bạn -> chuyển sang tab Error pages -> chọn Create custom error response.
 2. **Cấu hình xử lý cho mã lỗi 403:**
    * **HTTP Error Code:** 403: Forbidden.
    * **Customize error response:** Yes.
    * **Response Page Path:** /index.html.
    * **HTTP Response Code:** 200: OK.
 3. **Cấu hình xử lý cho mã lỗi 404:**
-   * Làm tương tự với mã lỗi 404: Not Found $\rightarrow$ Response Page Path: /index.html $\rightarrow$ HTTP Response Code: 200: OK.
+   * Làm tương tự với mã lỗi 404: Not Found -> Response Page Path: /index.html -> HTTP Response Code: 200: OK.
 
 **Cơ chế hoạt động:**
 Khi S3 báo không tìm thấy object (403/404), CloudFront bắt được mã lỗi này và lập tức trả về nội dung tệp index.html với mã trạng thái thành công 200. Trình duyệt nhận được index.html, nạp bundle JavaScript của React, và React Router sẽ đọc URL /profile hiện tại trên thanh địa chỉ để hiển thị chính xác component tương ứng!

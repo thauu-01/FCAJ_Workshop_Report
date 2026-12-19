@@ -51,7 +51,7 @@ Depending on the bundler, static output files are generated in either dist/ (Vit
 3. Once created, open the bucket, click Upload, and upload the entire contents of your build directory (dist/ or build/). Verify that index.html is located directly at the root of the bucket.
 
 ### Step 3: Enable Static Website Hosting
-1. Go to the bucket's Properties tab $\rightarrow$ scroll to Static website hosting $\rightarrow$ click Edit.
+1. Go to the bucket's Properties tab -> scroll to Static website hosting -> click Edit.
 2. Select Enable and configure:
    * **Hosting type:** Host a static website.
    * **Index document:** index.html.
@@ -60,8 +60,8 @@ Depending on the bundler, static output files are generated in either dist/ (Vit
 
 ### Step 4: Configure Public Read Permissions
 By default, S3 activates global public access blocks. To permit public reads through the S3 Website Endpoint:
-1. Navigate to the Permissions tab $\rightarrow$ Block public access (bucket settings) $\rightarrow$ click Edit $\rightarrow$ uncheck Block all public access $\rightarrow$ click Save changes (type confirm).
-2. Scroll down to Bucket policy $\rightarrow$ click Edit and paste the following policy:
+1. Navigate to the Permissions tab -> Block public access (bucket settings) -> click Edit -> uncheck Block all public access -> click Save changes (type confirm).
+2. Scroll down to Bucket policy -> click Edit and paste the following policy:
 
 ```json
 {
@@ -139,7 +139,7 @@ This architecture aligns strictly with the AWS Well-Architected Framework: The S
 #### Step 3: Configure S3 Bucket Policy for CloudFront OAC
 OAC signs every request originating from CloudFront to S3 using AWS Signature Version 4 (SigV4).
 
-Upon distribution creation, CloudFront prompts you with a policy statement. Add this statement to your S3 bucket under Permissions $\rightarrow$ Bucket policy:
+Upon distribution creation, CloudFront prompts you with a policy statement. Add this statement to your S3 bucket under Permissions -> Bucket policy:
 
 ```json
 {
@@ -184,14 +184,14 @@ A classic obstacle when deploying React applications to static object storage in
 * Because S3 is an object store without server-side rewriting mechanisms, it finds no matching object and responds with 403 Forbidden or 404 Not Found.
 
 ### Solution: CloudFront Custom Error Responses
-1. Navigate to your CloudFront Distribution $\rightarrow$ Error pages tab $\rightarrow$ click Create custom error response.
+1. Navigate to your CloudFront Distribution -> Error pages tab -> click Create custom error response.
 2. **Handle HTTP 403 Forbidden:**
    * **HTTP Error Code:** 403: Forbidden.
    * **Customize error response:** Yes.
    * **Response Page Path:** /index.html.
    * **HTTP Response Code:** 200: OK.
 3. **Handle HTTP 404 Not Found:**
-   * Repeat the identical configuration for 404: Not Found $\rightarrow$ Map to /index.html with HTTP Code 200: OK.
+   * Repeat the identical configuration for 404: Not Found -> Map to /index.html with HTTP Code 200: OK.
 
 **Execution Lifecycle:**
 When S3 signals an object miss (403/404), CloudFront intercepts the error and returns index.html accompanied by HTTP Status 200. The browser downloads index.html, executes the React bundle, and React Router inspects window.location.pathname to render the correct view seamlessly.
